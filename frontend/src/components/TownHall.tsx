@@ -114,16 +114,15 @@ export default function TownHall() {
               backgroundImage: 'url(/assets/env_after.png)',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
-              filter: 'blur(26px) saturate(1.1) brightness(0.62)',
-              transform: 'scale(1.1)',
+              filter: 'blur(22px) saturate(1.18) brightness(0.86)',
+              transform: 'scale(1.12)',
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(130% 100% at 50% -10%, rgba(10,16,24,0.35), rgba(6,10,15,0.80))',
-              backdropFilter: 'blur(3px)',
+                'radial-gradient(130% 100% at 50% -8%, rgba(10,18,26,0.18), rgba(6,11,16,0.62))',
             }}
           />
 

@@ -125,5 +125,25 @@
     "file": "policy_go.png",
     "w": 768,
     "h": 768
+  },
+  "policy_parking": {
+    "file": "policy_parking.png",
+    "w": 768,
+    "h": 768
+  },
+  "policy_congestion": {
+    "file": "policy_congestion.png",
+    "w": 768,
+    "h": 768
+  },
+  "policy_walk": {
+    "file": "policy_walk.png",
+    "w": 768,
+    "h": 768
+  },
+  "policy_ebike": {
+    "file": "policy_ebike.png",
+    "w": 768,
+    "h": 768
   }
 }
