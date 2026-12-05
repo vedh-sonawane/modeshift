@@ -1,0 +1,13 @@
+{
+"result": {
+"title": "Higher Gas Prices (Driving Cost Increase)",
+"summary": "Raising gas prices is not a direct lever, so it is modeled as the closest equivalent, a $3 per-trip congestion charge applied across all of Oakville to raise the cost of driving.",
+"levers": [
+{
+"type": "congestion_charge",
+"charge_dollars": 3,
+"location": "all"
+}
+]
+}
+}

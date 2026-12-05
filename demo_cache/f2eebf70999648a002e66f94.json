@@ -1,0 +1,39 @@
+{
+"result": {
+"title": "Reduce Car Use Package",
+"summary": "Discourage driving in Oakville by pricing downtown congestion and GO station parking while improving Lakeshore West GO frequency, bus service on Trafalgar, and bike lanes on Lakeshore and Speers.",
+"levers": [
+{
+"type": "congestion_charge",
+"charge_dollars": 5,
+"location": "downtown"
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 12
+},
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 10
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Speers"
+],
+"zones_affected": [
+"downtown",
+"midtown"
+]
+}
+]
+}
+}

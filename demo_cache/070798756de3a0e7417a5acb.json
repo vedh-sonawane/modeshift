@@ -1,0 +1,28 @@
+{
+"result": {
+"title": "Make Driving More Expensive",
+"summary": "Raises the cost of driving through a $10 downtown congestion charge and higher parking prices at downtown, GO stations and employment areas, mapping the vague 'make cars more expensive' request to the closest supported pricing levers.",
+"levers": [
+{
+"type": "congestion_charge",
+"charge_dollars": 10,
+"location": "downtown"
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 25
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 15
+},
+{
+"type": "parking_price",
+"location": "employment",
+"price_per_day": 15
+}
+]
+}
+}

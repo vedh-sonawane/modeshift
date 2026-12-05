@@ -20,3 +20,13 @@ Retrieval date for all datasets: **2026-12-05**. $0 budget: only free/open endpo
 
 - None for the census figures (all four requested categories obtained in full).
 - **Neighbourhood polygons are approximate**, not official - a human should substitute real Town of Oakville GIS boundaries if precise shapes are needed.
+
+## 3D assets and fonts (added for the 3D city revamp)
+
+| Asset | Source | License |
+|---|---|---|
+| Car (SUV) model | Quaternius via Poly Pizza (poly.pizza/m/xsMtZhBkxL) | CC0 |
+| Bus model | "Poly by Google" via Poly Pizza (poly.pizza/m/4CPpvEmrMoF) | CC-BY |
+| Commuter train model | "Poly by Google" via Poly Pizza (poly.pizza/m/7UGWg1k6Pwp) | CC-BY |
+| Basemap vector tiles | OpenFreeMap (tiles.openfreemap.org) | Free, OpenStreetMap data (ODbL) |
+| Hanken Grotesk / Fraunces / Geist Mono | Google Fonts / Vercel via @fontsource | OFL-1.1 |

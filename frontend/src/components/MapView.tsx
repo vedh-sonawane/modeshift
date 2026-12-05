@@ -2,88 +2,77 @@ import { useEffect, useRef } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { MapboxOverlay } from '@deck.gl/mapbox';
-import { SimpleMeshLayer } from '@deck.gl/mesh-layers';
+import { ScenegraphLayer } from '@deck.gl/mesh-layers';
 import { ScatterplotLayer } from '@deck.gl/layers';
 import { AmbientLight, DirectionalLight, LightingEffect } from '@deck.gl/core';
-import { CubeGeometry } from '@luma.gl/engine';
 import { useStore } from '../store';
 import { MODE_COLORS, type Mode } from '../lib/types';
 
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const OAKVILLE = { center: [-79.672, 43.447] as [number, number], zoom: 15.0, pitch: 66, bearing: -22 };
-const N_VEHICLES = 1400;
-const SPEED = 0.00058;   // lng/lat units advanced per frame (believable city speed)
+const N_VEHICLES = 2200;
 
-const KEEP_LABELS = new Set(['label_city', 'label_town', 'label_village', 'highway-name-major']);
+// real glTF models (frontend/public/models). +Z forward, +Y up.
+const MODEL: Record<string, string> = { car: '/models/car.glb', bus: '/models/bus.glb', go: '/models/train.glb' };
+const SIZE: Record<string, number> = { car: 12, bus: 0.42, go: 0.95 };   // exaggerated so traffic reads from the flyover altitude
+// units/sec along the route per mode (lng/lat units ~ 95 km each; tuned for lively but believable motion)
+const SPEED_UPS: Record<Mode, number> = { car: 0.0034, bus: 0.0028, go: 0.0052, bike: 0.0020, walk: 0.0012 };
+const MODEL_FORWARD_OFFSET = 90;
+const bearingToYaw = (bearing: number) => 90 - bearing + MODEL_FORWARD_OFFSET;
 
-/* Turn the default OpenFreeMap style into a golden-hour architectural city model:
-   strip POIs/clutter labels, recolor to a warm palette, warm sun + atmospheric sky. */
+const KEEP_LABELS = new Set(['label_city', 'label_city_capital', 'label_town', 'label_village']);
+
 function styleCity(map: maplibregl.Map) {
   const H = 3.0;
-  const set = (id: string, prop: string, val: unknown) => { try { map.setPaintProperty(id, prop, val as never); } catch { /* layer absent */ } };
+  const set = (id: string, prop: string, val: unknown) => { try { if (map.getLayer(id)) map.setPaintProperty(id, prop, val as never); } catch { /* */ } };
   try {
     map.setLayerZoomRange('building-3d', 13, 24);
     map.setPaintProperty('building-3d', 'fill-extrusion-height', ['*', H, ['coalesce', ['get', 'render_height'], 8]] as never);
     map.setPaintProperty('building-3d', 'fill-extrusion-base', ['*', H, ['coalesce', ['get', 'render_min_height'], 0]] as never);
-    map.setPaintProperty('building-3d', 'fill-extrusion-color', '#e4ddcc');
-    map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.98);
+    map.setPaintProperty('building-3d', 'fill-extrusion-color',
+      ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, '#efe7d8', 40, '#f6efe2', 120, '#fbf6ec'] as never);
+    map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.96);
     map.setPaintProperty('building-3d', 'fill-extrusion-vertical-gradient', true);
-  } catch { /* style may vary */ }
-  // strip every POI / clutter symbol; keep only city + neighbourhood + major-street names
+  } catch { /* */ }
   for (const l of map.getStyle().layers || []) {
     if (l.type === 'symbol' && !KEEP_LABELS.has(l.id)) { try { map.removeLayer(l.id); } catch { /* */ } }
   }
-  set('background', 'background-color', '#efe8da');
-  set('water', 'fill-color', '#1c3c59');
-  set('waterway_river', 'line-color', '#2a5278');
-  for (const p of ['park', 'landcover_wood', 'landcover_grass']) set(p, 'fill-color', '#a9bd9b');
-  set('landuse_residential', 'fill-color', '#eae3d4');
+  set('background', 'background-color', '#e9e3d6');
+  set('water', 'fill-color', '#1b3a6b');
+  set('waterway_river', 'line-color', '#1b3a6b');
+  set('waterway_other', 'line-color', '#244a82');
+  set('park', 'fill-color', '#b8cba0'); set('landcover_grass', 'fill-color', '#bdd1a3'); set('landcover_wood', 'fill-color', '#a9c48a');
+  set('landuse_residential', 'fill-color', '#e4ddcc');
   for (const l of map.getStyle().layers || []) {
     if (l.type === 'line' && (l.id.startsWith('road_') || l.id.startsWith('bridge_') || l.id.startsWith('tunnel_'))) {
-      set(l.id, 'line-color', l.id.includes('casing') ? '#d8d1c2' : '#efe9dc');
+      set(l.id, 'line-color', l.id.includes('casing') ? '#b7b0a2' : '#d7d2c7');
     }
   }
-  try { map.setLight({ anchor: 'map', color: '#ffe6c2', intensity: 0.5, position: [1.4, 210, 34] }); } catch { /* */ }
+  set('building', 'fill-color', '#e8dfce');
+  try { map.setLight({ anchor: 'map', color: '#ffdfae', intensity: 0.55, position: [1.5, 300, 78] }); } catch { /* */ }
   try {
     (map as unknown as { setSky: (o: unknown) => void }).setSky({
-      'sky-color': '#8fb3dd', 'horizon-color': '#f1d7a6', 'fog-color': '#efe6d4',
-      'sky-horizon-blend': 0.7, 'horizon-fog-blend': 0.8, 'fog-ground-blend': 0.6,
-      'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 13, 0.4, 16, 0.15],
+      'sky-color': '#2a5b9e', 'horizon-color': '#f6b26b', 'fog-color': '#e8c79a',
+      'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.55, 'fog-ground-blend': 0.75,
+      'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0, 10, 0.6, 13, 1.0],
     });
-  } catch { /* older maplibre */ }
+  } catch { /* */ }
 }
 
-interface Vehicle {
-  id: number;
-  pts: [number, number][];
-  cum: number[];
-  total: number;
-  t: number;
-  mode: Mode;
-}
+interface Vehicle { id: number; pts: [number, number][]; cum: number[]; total: number; t: number; mode: Mode; }
 
-const BOX = new CubeGeometry();   // unit cube, scaled into vehicle shapes per instance
-
-// scale in metres-ish (x = travel direction length, y = width, z = height)
-const MODE_SCALE: Record<Mode, [number, number, number]> = {
-  car: [2.2, 1.1, 0.9],
-  bus: [5.0, 1.5, 1.7],
-  go: [12, 1.8, 2.0],
-  bike: [1.0, 0.5, 0.9],
-  walk: [0.7, 0.7, 1.4],
-};
-
-function pointAt(v: Vehicle): { pos: [number, number]; angle: number } {
+function pointAt(v: Vehicle): { pos: [number, number]; heading: number } {
   const d = v.t % v.total;
   let i = 1;
   while (i < v.cum.length && v.cum[i] < d) i++;
   const a = v.pts[i - 1], b = v.pts[Math.min(i, v.pts.length - 1)];
   const segLen = v.cum[i] - v.cum[i - 1] || 1;
   const f = (d - v.cum[i - 1]) / segLen;
-  const lng = a[0] + (b[0] - a[0]) * f;
   const lat = a[1] + (b[1] - a[1]) * f;
-  const angle = Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI; // bearing deg
-  return { pos: [lng, lat], angle };
+  const toRad = Math.PI / 180;
+  const dx = (b[0] - a[0]) * Math.cos(lat * toRad);
+  const heading = Math.atan2(dx, b[1] - a[1]) * 180 / Math.PI;   // CW from north
+  return { pos: [a[0] + (b[0] - a[0]) * f, lat], heading };
 }
 
 export default function MapView() {
@@ -92,6 +81,8 @@ export default function MapView() {
   const overlayRef = useRef<MapboxOverlay | null>(null);
   const vehRef = useRef<Vehicle[]>([]);
   const rafRef = useRef(0);
+  const lastRef = useRef(0);
+  const epochRef = useRef(0);
 
   const residents = useStore((s) => s.residents);
   const routePaths = useStore((s) => s.bootstrap?.routePaths);
@@ -118,31 +109,31 @@ export default function MapView() {
     });
     mapRef.current = map;
 
-    const ambient = new AmbientLight({ color: [255, 255, 255], intensity: 2.2 });
-    const sun = new DirectionalLight({ color: [255, 245, 230], intensity: 2.6, direction: [-1, -2, -1] });
+    const ambient = new AmbientLight({ color: [255, 240, 220], intensity: 2.0 });
+    const sun = new DirectionalLight({ color: [255, 223, 174], intensity: 2.4, direction: [-1, -0.4, -1] });
     const overlay = new MapboxOverlay({ interleaved: true, layers: [], effects: [new LightingEffect({ ambient, sun })] });
     map.addControl(overlay);
     overlayRef.current = overlay;
 
-    map.on('load', () => { styleCity(map); const animate = () => { step(); rafRef.current = requestAnimationFrame(animate); }; rafRef.current = requestAnimationFrame(animate); });
+    map.on('load', () => {
+      styleCity(map);
+      lastRef.current = performance.now();
+      const animate = () => { step(); rafRef.current = requestAnimationFrame(animate); };
+      rafRef.current = requestAnimationFrame(animate);
+    });
 
     return () => { cancelAnimationFrame(rafRef.current); map.remove(); mapRef.current = null; overlayRef.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // build vehicles from residents + road routes
   useEffect(() => {
     if (!residents.length) return;
     const rp = routePaths || {};
-    const pick = residents.slice(0, N_VEHICLES);
-    vehRef.current = pick.map((r) => {
-      const road = (rp[r.route] as [number, number][] | undefined);
+    vehRef.current = residents.slice(0, N_VEHICLES).map((r) => {
+      const road = rp[r.route] as [number, number][] | undefined;
       const pts: [number, number][] = road && road.length > 1 ? [r.home, ...road] : [r.home, r.work];
       const cum = [0];
-      for (let i = 1; i < pts.length; i++) {
-        const dl = pts[i][0] - pts[i - 1][0], da = pts[i][1] - pts[i - 1][1];
-        cum.push(cum[i - 1] + Math.hypot(dl, da));
-      }
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
       const total = cum[cum.length - 1] || 1;
       const seed = Math.abs(Math.sin(r.id * 12.9898) * 43758.5453) % 1;
       return { id: r.id, pts, cum, total, t: seed * total, mode: r.mode };
@@ -150,57 +141,76 @@ export default function MapView() {
   }, [residents, routePaths]);
 
   useEffect(() => { if (phaseLive === 'live' && mapRef.current) mapRef.current.easeTo({ ...OAKVILLE, duration: 2600, essential: true }); }, [phaseLive]);
-  // cinematic punch into the streets when a policy applies
   useEffect(() => {
     rippleRef.current = rippleSeq;
     if (rippleSeq > 0 && mapRef.current) {
       const m = mapRef.current;
-      m.flyTo({ center: OAKVILLE.center, zoom: 15.6, pitch: 74, bearing: OAKVILLE.bearing + 12, duration: 2200, essential: true });
-      window.setTimeout(() => m.easeTo({ ...OAKVILLE, zoom: 14.6, duration: 2600, essential: true }), 4200);
+      m.flyTo({ center: OAKVILLE.center, zoom: 16.1, pitch: 76, bearing: OAKVILLE.bearing + 14, duration: 2400, essential: true });
+      window.setTimeout(() => m.easeTo({ ...OAKVILLE, duration: 2800, essential: true }), 4600);
     }
   }, [rippleSeq]);
 
   function step() {
     const overlay = overlayRef.current; if (!overlay) return;
+    const now = performance.now();
+    const dt = Math.min((now - lastRef.current) / 1000, 0.05);
+    lastRef.current = now;
+    epochRef.current++;
+
     const modes = modesRef.current, base = baseRef.current;
     const active = policyRef.current != null;
     const vehs = vehRef.current;
-    const data = new Array(vehs.length);
+    const buckets: Record<string, unknown[]> = { car: [], bus: [], go: [] };
+    const small: unknown[] = [];
+
     for (let i = 0; i < vehs.length; i++) {
       const v = vehs[i];
-      v.t += SPEED;
-      const { pos, angle } = pointAt(v);
       const m = (modes[v.id] ?? v.mode) as Mode;
+      v.t += (SPEED_UPS[m] ?? 0.003) * dt;
+      const { pos, heading } = pointAt(v);
       const c = MODE_COLORS[m] ?? [200, 200, 200];
       const switched = active && modes[v.id] !== base[v.id];
-      const alpha = active ? (switched ? 255 : 150) : 235;
-      data[i] = { position: pos, angle, color: [c[0], c[1], c[2], alpha], scale: MODE_SCALE[m] || [1, 1, 1], id: v.id, switched };
+      const alpha = active ? (switched ? 255 : 120) : 235;
+      const row = { position: pos, heading, color: [c[0], c[1], c[2], alpha], id: v.id, switched };
+      if (m === 'car' || m === 'bus' || m === 'go') buckets[m].push(row);
+      else small.push({ position: pos, color: [c[0], c[1], c[2], alpha], id: v.id });
     }
+
+    const onClick = (info: { object?: { id: number } }) => { if (info.object) selectResident(info.object.id); };
+    const vehLayer = (mode: string, data: unknown[]) => new ScenegraphLayer({
+      id: `veh-${mode}`, data, scenegraph: MODEL[mode], sizeScale: SIZE[mode],
+      _lighting: 'pbr', _animations: { '*': { playing: false } },
+      getPosition: (d: { position: [number, number] }) => d.position,
+      getOrientation: (d: { heading: number }) => [0, bearingToYaw(d.heading), 90],
+      getColor: (d: { color: number[] }) => d.color,
+      getScale: (d: { switched: boolean }) => (d.switched ? [1.5, 1.5, 1.5] : [1, 1, 1]),
+      pickable: true, onClick,
+      updateTriggers: { getPosition: epochRef.current, getOrientation: epochRef.current, getColor: rippleRef.current, getScale: rippleRef.current },
+      parameters: { depthTest: true },
+    } as never);
 
     overlay.setProps({
       layers: [
-        new SimpleMeshLayer({
-          id: 'vehicles', data, mesh: BOX,
-          getPosition: (d: { position: [number, number] }) => d.position,
-          getColor: (d: { color: number[] }) => d.color,
-          getOrientation: (d: { angle: number }) => [0, -d.angle, 90],
-          getScale: (d: { scale: [number, number, number]; switched: boolean }) => (d.switched ? [d.scale[0] * 1.5, d.scale[1] * 1.5, d.scale[2] * 1.5] : d.scale),
-          sizeScale: 9,
-          pickable: true,
-          onClick: (info: { object?: { id: number } }) => { if (info.object) selectResident(info.object.id); },
-          updateTriggers: { getColor: [rippleRef.current], getScale: [rippleRef.current] },
-          parameters: { depthTest: true },
-        } as never) as never,
+        vehLayer('car', buckets.car), vehLayer('bus', buckets.bus), vehLayer('go', buckets.go),
         new ScatterplotLayer({
-          id: 'go', data: goRef.current,
+          id: 'small', data: small,
+          getPosition: (d: { position: [number, number] }) => d.position,
+          getFillColor: (d: { color: number[] }) => d.color as never,
+          getRadius: 14, radiusUnits: 'meters', radiusMinPixels: 2, radiusMaxPixels: 5,
+          pickable: true, onClick,
+          updateTriggers: { getPosition: epochRef.current, getFillColor: rippleRef.current },
+          parameters: { depthTest: true },
+        } as never),
+        new ScatterplotLayer({
+          id: 'go-stations', data: goRef.current,
           getPosition: (s: { lng: number; lat: number }) => [s.lng, s.lat],
-          getFillColor: [142, 123, 196, 255], getRadius: 70, radiusUnits: 'meters',
-          radiusMinPixels: 4, radiusMaxPixels: 8, stroked: true, getLineColor: [240, 240, 245, 255], lineWidthMinPixels: 1.5,
+          getFillColor: [142, 123, 196, 255], getRadius: 60, radiusUnits: 'meters',
+          radiusMinPixels: 4, radiusMaxPixels: 9, stroked: true, getLineColor: [255, 255, 255, 255], lineWidthMinPixels: 1.5,
           parameters: { depthTest: false },
-        }) as never,
+        } as never),
       ] as never,
     });
   }
 
-  return <div ref={containerRef} className="absolute inset-0" style={{ background: '#aeb7c2' }} />;
+  return <div ref={containerRef} className="absolute inset-0" style={{ background: '#c7cdd4' }} />;
 }
