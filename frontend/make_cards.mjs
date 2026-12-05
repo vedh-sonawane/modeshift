@@ -15,6 +15,43 @@ const CAR = '#E08A5B', BUS = '#56A8C9', GO = '#8E7BC4', BIKE = '#9DBE63', GOOD =
 const FONT = "'Segoe UI', 'Hanken Grotesk', system-ui, sans-serif";
 const MONO = "'Consolas', 'Geist Mono', ui-monospace, monospace";
 
+// ---- Architecture diagram (real box + arrow SVG, not text) ----
+const box = (x, y, w, h, t, s, ac) => `
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.16)"/>
+  <rect x="${x}" y="${y}" width="5" height="${h}" rx="2.5" fill="${ac}"/>
+  <text x="${x + 24}" y="${y + h / 2 - 3}" fill="#eef1f5" font-family="${FONT}" font-size="21" font-weight="600">${t}</text>
+  <text x="${x + 24}" y="${y + h / 2 + 22}" fill="#9aa6b2" font-family="${MONO}" font-size="14">${s}</text>`;
+const tag = (x, y, w, h, label, tech, ac) => `
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="${x + 24}" y="${y + 36}" fill="${ac}" font-family="${MONO}" font-size="13" letter-spacing="3">${label}</text>
+  <text x="${x + 24}" y="${y + 68}" fill="#cfd6de" font-family="${FONT}" font-size="19">${tech}</text>`;
+const line = (d, c, dash) => `<path d="${d}" stroke="${c}" stroke-width="2.5" fill="none" marker-end="url(#${dash ? 'ahg' : 'ah'})" ${dash ? 'stroke-dasharray="7 6"' : ''}/>`;
+const plain = (d) => `<path d="${d}" stroke="#7c8a99" stroke-width="2.5" fill="none"/>`;
+
+const ARCH_SVG = `<svg width="100%" viewBox="0 0 1404 540" style="margin-top:44px">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#7c8a99"/></marker>
+    <marker id="ahg" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="${GOOD}"/></marker>
+  </defs>
+  ${box(0, 40, 252, 78, 'You type a policy', 'plain English', BUS)}
+  ${box(288, 40, 252, 78, 'Claude compiler', 'to model levers', GO)}
+  ${box(576, 40, 252, 78, 'Logit engine', '4,000 residents', CAR)}
+  ${box(864, 40, 252, 78, 'Results', 'CO2, mode, cost, equity', BIKE)}
+  ${box(1152, 40, 252, 78, 'Live 3D city', 'shows who switched', BUS)}
+  ${line('M254 79 L286 79', '#7c8a99')}${line('M542 79 L574 79', '#7c8a99')}${line('M830 79 L862 79', '#7c8a99')}${line('M1118 79 L1150 79', '#7c8a99')}
+  ${plain('M1278 118 L1278 210')}${plain('M696 210 L1278 210')}
+  ${line('M696 210 L696 248', '#7c8a99')}${line('M978 210 L978 248', '#7c8a99')}${line('M1260 210 L1260 248', '#7c8a99')}
+  ${box(576, 250, 240, 66, 'Resident chat', 'explains the choice', BIKE)}
+  ${box(858, 250, 240, 66, 'Town Hall', 'helped vs hurt debate', GO)}
+  ${box(1140, 250, 240, 66, 'Autopilot', 'optimises to your goal', GOOD)}
+  ${line('M1260 318 L1260 392 L414 392 L414 122', GOOD, true)}
+  <text x="430" y="382" fill="${GOOD}" font-family="${MONO}" font-size="14">Autopilot proposes a better policy and re-runs the loop</text>
+  ${tag(0, 430, 330, 92, 'FRONTEND', 'React, deck.gl, Google 3D Tiles', BUS)}
+  ${tag(358, 430, 330, 92, 'BACKEND', 'FastAPI, NumPy', CAR)}
+  ${tag(716, 430, 330, 92, 'AI', 'Claude', GO)}
+  ${tag(1074, 430, 330, 92, 'GPU ART', 'ComfyUI FLUX, Intel Arc', BIKE)}
+</svg>`;
+
 const shell = (inner) => `<!doctype html><html><head><meta charset="utf8"><style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:${W}px;height:${H}px;overflow:hidden}
@@ -87,17 +124,8 @@ const CARDS = {
 
   '13_architecture': `
     <div class="kicker">Under the hood</div>
-    <h2>Simulation + LLM + photoreal 3D</h2>
-    <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:48px">
-      <div class="card"><div class="num" style="color:${CAR};font-size:19px;letter-spacing:.1em">SIMULATION ENGINE</div>
-        <div style="font-size:25px;margin-top:14px;line-height:1.4">FastAPI + NumPy. Vectorised multinomial-logit mode choice over 4,000 residents, full run under 300 ms.</div></div>
-      <div class="card"><div class="num" style="color:${GO};font-size:19px;letter-spacing:.1em">CLAUDE AGENTS</div>
-        <div style="font-size:25px;margin-top:14px;line-height:1.4">Policy compiler, in-character residents, Town Hall debate, and a self-revising Autopilot planner.</div></div>
-      <div class="card"><div class="num" style="color:${BUS};font-size:19px;letter-spacing:.1em">3D FRONTEND</div>
-        <div style="font-size:25px;margin-top:14px;line-height:1.4">React + deck.gl over Google Photorealistic 3D Tiles. Thousands of commuters driving the real streets.</div></div>
-      <div class="card"><div class="num" style="color:${BIKE};font-size:19px;letter-spacing:.1em">GPU ART PIPELINE</div>
-        <div style="font-size:25px;margin-top:14px;line-height:1.4">ComfyUI FLUX on an Intel Arc GPU paints the environment + policy visuals locally. $0 of paid APIs.</div></div>
-    </div>`,
+    <h2>How the pipeline fits together</h2>
+    ${ARCH_SVG}`,
 
   '14_cobenefit': `
     <div class="kicker">The number a city actually cares about</div>

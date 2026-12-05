@@ -1,0 +1,54 @@
+{
+"result": {
+"title": "More Sidewalks and Costlier Driving",
+"summary": "Expand sidewalks and pedestrian upgrades along major Oakville corridors (modeled as walkability) and make driving more expensive with a downtown congestion charge and higher parking prices at GO stations, downtown and employment areas (closest-lever mapping for 'make cars more expensive').",
+"levers": [
+{
+"type": "walkability",
+"corridor": "Lakeshore",
+"zones_affected": [
+"downtown",
+"kerr_village",
+"bronte"
+]
+},
+{
+"type": "walkability",
+"corridor": "Dundas",
+"zones_affected": [
+"uptown_core",
+"palermo",
+"north_oakville"
+]
+},
+{
+"type": "walkability",
+"corridor": "Trafalgar",
+"zones_affected": [
+"old_oakville",
+"glen_abbey"
+]
+},
+{
+"type": "congestion_charge",
+"charge_dollars": 8,
+"location": "downtown"
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 20
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 12
+},
+{
+"type": "parking_price",
+"location": "employment",
+"price_per_day": 15
+}
+]
+}
+}

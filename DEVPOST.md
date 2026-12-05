@@ -1,62 +1,67 @@
-# MODESHIFT (Devpost draft)
-
-**Tagline:** An AI digital twin of Oakville's commuters that lets a city test a transport policy
-before spending a dollar on it.
+# MODESHIFT
 
 ## Inspiration
-Cities want greener commutes, but the tools to plan them are slow and expensive. A transport
-mode-shift study takes consultants months and costs six figures, and residents rarely get a say
-until it is too late. We wanted to collapse that into a conversation: ask a question in plain
-English, watch the whole town respond, and hear directly from the people it affects.
+I've sat in traffic on the QEW more times than I can count, staring at a highway full of cars with one person in each, and wondering the same thing every time: does anyone actually know what would get these people out of their cars?
+
+It turns out, not really. Every year, cities spend millions on bus routes, bike lanes and parking changes, then wait months, sometimes years, to find out if anyone changed how they travel. Sometimes nobody does. A bike lane nobody rides cuts zero emissions and wastes every dollar spent on it. Transportation is one of the biggest sources of pollution in a suburban city like Oakville, my hometown, and the people making these decisions are essentially guessing.
+
+The tools that exist don't fix this. Cities hire consultants for traffic studies that take months and cost a fortune, and the professional modelling software behind them needs trained specialists to run. None of it lets a planner simply ask a question in plain English. And none of it lets you hear from the people a policy will actually affect.
+
+So I stopped wondering and built the thing I wished existed. Before you change a city, ask the city.
 
 ## What it does
-MODESHIFT simulates 4,000 synthetic Oakville commuters on a live 3D map. You type a policy in plain
-English ("run the Dundas bus every 10 minutes and charge $10 a day to park at the GO station").
-Claude compiles it into structured model parameters, every resident re-decides how they commute, and
-you watch annual commute CO2 fall, mode shares shift, and an equity panel reveal who is helped and
-who pays more by income band. You can click any commuter and chat with them, convene a live Town Hall
-of the most affected residents, and hand an Autopilot agent a goal so it searches for the best policy
-on its own.
+MODESHIFT is a living, fully 3D Oakville that answers back.
 
-## How we built it
-- **Backend (Python, FastAPI, NumPy):** a vectorized multinomial logit mode-choice model over car,
-  bus, GO rail, bike and walk, with per-resident level of service (time, wait, access, cost scaled by
-  income). Alternative-specific constants are calibrated to the 2021 Census until baseline mode shares
-  match exactly. A full run of the whole town takes well under 300 ms.
-- **Data:** real Oakville Transit GTFS (35 routes, 1,163 stops), real GO station coordinates, and the
-  Statistics Canada 2021 Census Profile for Oakville. Every dataset is cited in the app.
-- **AI (Claude):** a strict-JSON policy compiler, a persona chat grounded in each resident's numbers,
-  a six-way Town Hall debate with structured grievance extraction, and an Autopilot planning loop that
-  proposes, scores, reads grievances, and revises.
-- **Frontend (React, TypeScript, MapLibre, deck.gl):** a dark cinematic mission-control UI with a
-  TripsLayer of thousands of commuter particles, a staggered recolour shockwave when a policy applies,
-  and animated HUD readouts.
-- **Local GPU art:** every cinematic asset is painted on an Intel Arc GPU with a FLUX-schnell
-  diffusion pipeline through ComfyUI. No stock images, no paid art.
-- **Resilience:** every Claude response used in the demo is cached to disk, so the whole thing replays
-  offline if the venue Wi-Fi drops.
+Real buildings, real streets, real bus routes, and 4,000 residents built from real census data, each with a home, a job, a commute and a budget. Type any transportation policy in plain English, like "run the Dundas bus every 10 minutes and charge $10 a day to park at Oakville GO," and every one of them decides whether they'd change how they get to work.
 
-## Challenges we ran into
-Calibrating the logit to the census without fabricating anything, including catching a census file
-that double-counted an aggregate car row. Driving a diffusion model on an integrated Arc GPU where
-each image takes minutes, so all art had to be pre-generated in the background while we built. Keeping
-thousands of animated particles at 60 fps. And adapting to a newer Claude model that does not use
-forced tool calls, by constraining JSON output directly.
+- **Policy compiler:** you don't fill in forms or drag sliders. You just say it. AI reads your sentence and turns it into exact model parameters: which routes, how often, what price.
+- **The city reacts, and you're inside it:** the camera dives from the skyline into the streets you changed. Cars leave the road, buses fill up, GO trains run fuller, cyclists appear. Annual commute CO2, mode share, cost and the impact on every income group update live.
+- **Talk to anyone:** click a resident and the camera flies to their neighbourhood. Ask them about their commute. They know where they live, where they work, how long it takes and exactly what your policy did to their morning. Some switch. Some refuse, and tell you precisely why. Raise traffic on their highway and they'll tell you, with feeling, that it isn't funny.
+- **Town Hall:** the six residents most helped and most hurt by your policy argue about it live. They push back, build on each other's points, and sometimes negotiate a compromise you didn't think of. MODESHIFT pulls out every grievance, then the chair closes with a verdict: how the room leaned, and what the town should do next.
+- **Autopilot:** give it a goal like "cut commute emissions 20% for under $5M a year without hurting low-income residents." An AI planner proposes a policy, runs it through the city, reads the results and the complaints, and rewrites the plan, round after round, while you watch. In one run it climbed from a 1.9% cut to a 25.9% cut while spending less than half as much.
 
-## Accomplishments we are proud of
-A calibration panel that matches the real census mode shares exactly, a full town re-simulated in
-milliseconds, residents you can actually talk to who never contradict their own numbers, and a
-product that looks like something a city would pay for, built from scratch in a day.
+The AI never invents the outcome. It proposes. The model decides. The residents tell you why.
 
-## What we learned
-How real transport demand models work, how to calibrate a discrete-choice model to open census data,
-how to run a local diffusion pipeline on Intel hardware, and how to make an LLM a reliable interface to
-a quantitative model rather than a replacement for it.
+## How I built it
+I built MODESHIFT solo, in one day, from scratch.
 
-## What's next
-Calibration against a real travel survey, a transit-operations cost module, support for more cities
-starting with the rest of Halton, and a shared workspace so a planning team can compare scenarios.
+**How it works:** you type a policy, Claude compiles it into model parameters, the Python engine re-runs 4,000 residents' decisions through a census-calibrated choice model, CO2, mode share, cost and equity are recalculated, the 3D city shows exactly who switched, residents explain their choices in chat and Town Hall, and Autopilot reads the results and the complaints, proposes a better policy, and the loop runs again until it converges.
 
-## Built with
-python, fastapi, numpy, shapely, anthropic-claude, react, typescript, vite, maplibre-gl, deck.gl,
-framer-motion, zustand, tailwindcss, comfyui, flux, intel-arc.
+- **A real 3D Oakville:** the real city is rendered from Google Photorealistic 3D Tiles, with a MapLibre and deck.gl fallback, and cinematic camera flights from a town-wide view down to street level.
+- **Real vehicles on real streets:** true-to-scale 3D cars, buses and GO trains move along Oakville's actual roads, Oakville Transit's real bus routes and the GO rail line. When a resident switches modes, you see it happen.
+- **Real data:** Oakville Transit's official GTFS feed for routes, stops and frequencies, Oakville's GO stations, and the Statistics Canada 2021 Census Profile for Oakville for commuting modes, destinations and income.
+- **Synthetic population:** 4,000 residents generated from census distributions. Every one is synthetic, so no real person's data exists anywhere in the system.
+- **Discrete choice modelling:** a multinomial logit model, the same family of methods professional transportation planners use. Every resident scores every option on travel time, waiting, walking to the stop and cost, then chooses.
+- **Calibration:** I tuned the model until its baseline matched Oakville's real census mode shares, and the app shows census vs. model side by side as proof.
+- **Backend:** Python, FastAPI and numpy. The entire simulation engine is written in Python, applying the Intro to Python workshop directly.
+- **AI:** Claude powers the policy compiler, the resident personas, the Town Hall and the Autopilot agent, with every AI output grounded in the model's actual numbers.
+- **Design:** a custom design system and typography built for this project. No templates, no default components.
+- **Art:** every painted visual asset was generated locally on my own Intel Arc GPU with FLUX through ComfyUI. No stock images.
+
+## Challenges I ran into
+- **Spaghetti city:** my first version drew straight lines from every home to every workplace and looked like a bowl of spaghetti. I rebuilt it twice, first so commutes follow Oakville's actual roads, then into a full 3D city where real vehicles drive them.
+- **Cars the size of buildings:** when I first added 3D vehicles, they were scaled up to be visible from the sky, and a single GO train was bigger than a city block. I rebuilt everything at true real-world scale and designed the camera to fly down to street level instead.
+- **Matching reality:** my first model predicted 6.0% of Oakville walks to work when the census says 3.7%. It took repeated calibration to get every mode lined up with the real numbers.
+- **Believable behaviour:** an early version had a single $10 driving charge pushing 45% of drivers off the road, something no real city would ever see. I traced it to charges being applied too broadly and an oversensitive cost weight, then recalibrated so results stay realistic.
+- **Making change visible:** a strong policy might move only a few percent of people, which looked like nothing at all. I designed the camera and the city so you watch the exact people who switch, on the exact streets you changed.
+- **Residents who believed everything:** early personas would accept anything I told them, including policies that never ran. I grounded every resident in the simulation's actual state, so nobody can talk them into a fake result.
+- **Venue Wi-Fi:** the network kept killing long connections mid-build, so I built a demo cache that can replay the entire demo offline.
+- **A 4GB GPU:** each painted image took up to four minutes, so I generated the art in the background while building everything else.
+
+## Accomplishments that I'm proud of
+- A fully 3D, living model of my own town, matched to real census commuting data, built solo in a single day.
+- Residents you can genuinely argue with, who give consistent, human reasons rooted in their simulated lives, and sometimes argue back.
+- An AI planner you can watch get smarter in real time, finding better policies for less money every round.
+- Choosing depth over breadth: I went all in on transportation and built it properly instead of a shallow version of everything.
+
+## What I learned
+- How real transportation planners predict behaviour, and why calibration is the line between a forecast and a guess.
+- That AI is at its best when it proposes and explains while a transparent model does the judging.
+- How to work with open government data like GTFS feeds, OpenStreetMap and the census.
+- That design is not decoration. The exact same model felt fake or real depending entirely on how it was shown.
+
+## What's next for MODESHIFT
+- **The whole city:** home energy (heat pumps, solar) and EV adoption, using the same residents and the same engine.
+- **Every trip, not just commutes:** school, shopping and errands.
+- **Recalibrate to the 2026 census** the moment Statistics Canada releases it.
+- **A real path to cities:** MODESHIFT could be offered to municipalities like Oakville and Halton Region as a subscription planning tool, replacing months of consultant studies with seconds of simulation, and giving residents a voice before decisions are made, not after.

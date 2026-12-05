@@ -23,6 +23,7 @@ export default function App() {
   const setTownhallOpen = useStore((s) => s.setTownhallOpen);
   const setAutopilotOpen = useStore((s) => s.setAutopilotOpen);
   const autopilotOpen = useStore((s) => s.autopilotOpen);
+  const selectedResidentId = useStore((s) => s.selectedResidentId);
   const [drawer, setDrawer] = useState(false);
 
   useEffect(() => { void bootstrapApp(); }, [bootstrapApp]);
@@ -98,10 +99,13 @@ export default function App() {
               <Dossier />
             </div>
 
-            {/* GPU-painted environment projection, bottom-left */}
-            <div className="pointer-events-auto absolute bottom-20 left-6">
-              <EnviroPanel />
-            </div>
+            {/* GPU-painted environment projection, bottom-left. Hidden while a resident dossier is
+                open so the two left-column panels never overlap. */}
+            {selectedResidentId === null && (
+              <div className="pointer-events-auto absolute bottom-20 left-6">
+                <EnviroPanel />
+              </div>
+            )}
 
             {/* GPU-painted policy flash (centre, pops + fades on apply) */}
             <PolicyFlash />

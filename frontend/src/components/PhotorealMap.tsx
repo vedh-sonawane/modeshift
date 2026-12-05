@@ -110,8 +110,14 @@ export default function PhotorealMap({ url }: { url: string }) {
     for (const t of tiles) { const c = t?.content?.gltf?.json?.asset?.copyright; if (c) c.split(';').forEach((s) => uniq.add(s.trim())); }
     const next = [...uniq].filter(Boolean).join(' · ');
     if (next && next !== creditsRef.current) { creditsRef.current = next; setCredits(next); }
+    // expose tile-load stability so screenshot tooling can wait until the city is fully rendered
+    const w = window as unknown as { __tilesN?: number; __tilesStableSince?: number };
+    if (w.__tilesN !== tiles.length) { w.__tilesN = tiles.length; w.__tilesStableSince = performance.now(); }
     return tiles;
   }, []);
+
+  // dev hook: let capture tooling park the camera at a precise viewpoint before screenshotting
+  useEffect(() => { (window as unknown as { __setView?: typeof setViewState }).__setView = setViewState; }, []);
 
   const tiles = useMemo(() => new Tile3DLayer({
     id: 'google-photoreal', data: url,

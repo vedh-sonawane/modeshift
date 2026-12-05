@@ -1,0 +1,27 @@
+{
+"result": {
+"title": "Easier GO Station Connections",
+"summary": "Make it easier to reach GO by adding park-and-ride capacity at Oakville GO, running more frequent buses on Trafalgar and Kerr to feed the station, and increasing Lakeshore West GO train frequency.",
+"levers": [
+{
+"type": "park_and_ride",
+"station": "Oakville GO"
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 10
+},
+{
+"type": "bus_headway",
+"corridor": "Kerr",
+"headway_min": 10
+},
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+}
+]
+}
+}
