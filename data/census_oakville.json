@@ -1,0 +1,293 @@
+{
+  "_about": {
+    "geography": "Oakville, Town (T) [Census subdivision], Ontario",
+    "DGUID": "2021A00053524001",
+    "geo_code": "3524001",
+    "census": "2021 Census of Population (Statistics Canada)",
+    "retrieved": "2026-12-05",
+    "note": "All values are the real counts/rates published by StatCan for this CSD. Commuting figures are 25% sample data; income is 100% data. Mode shares under 'commute_mode_shares_pct' are computed by MODESHIFT as count / total * 100 (rounded 1 dp) from the official counts.",
+    "gender": "Totals are for '1: Total - Gender'."
+  },
+  "_sources": [
+    "https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/data/STC_CP,DF_CSD/A5.2021A00053524001.... (Accept: application/vnd.sdmx.data+csv;labels=both)",
+    "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/page.cfm?Lang=E&DGUIDlist=2021A00053524001",
+    "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810046101"
+  ],
+  "commute_mode_counts": [
+    {
+      "id": "2605",
+      "label": "Car, truck or van - as a driver",
+      "value": "42375",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2604",
+      "label": "Car, truck or van",
+      "value": "46305",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2607",
+      "label": "Public transit",
+      "value": "3850",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2606",
+      "label": "Car, truck or van - as a passenger",
+      "value": "3930",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2608",
+      "label": "Walked",
+      "value": "2020",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2609",
+      "label": "Bicycle",
+      "value": "250",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2610",
+      "label": "Other method",
+      "value": "1890",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2603",
+      "label": "Total - Main mode of commuting for the employed labour force aged 15 years and over with a usual place of work or no fixed workplace address - 25% sample data",
+      "value": "54320",
+      "statistic": "Counts",
+      "flag": ""
+    }
+  ],
+  "commute_mode_shares_pct": {
+    "Car, truck or van - as a driver": 78.0,
+    "Car, truck or van - as a passenger": 7.2,
+    "Public transit": 7.1,
+    "Walked": 3.7,
+    "Bicycle": 0.5,
+    "Other method": 3.5,
+    "Car, truck or van": 85.2
+  },
+  "commute_duration_counts": [
+    {
+      "id": "2613",
+      "label": "15 to 29 minutes",
+      "value": "17515",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2614",
+      "label": "30 to 44 minutes",
+      "value": "11985",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2612",
+      "label": "Less than 15 minutes",
+      "value": "14895",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2616",
+      "label": "60 minutes and over",
+      "value": "4860",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2615",
+      "label": "45 to 59 minutes",
+      "value": "5055",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2611",
+      "label": "Total - Commuting duration for the employed labour force aged 15 years and over with a usual place of work or no fixed workplace address - 25% sample data",
+      "value": "54320",
+      "statistic": "Counts",
+      "flag": ""
+    }
+  ],
+  "commute_destination_counts": [
+    {
+      "id": "2598",
+      "label": "Total - Commuting destination for the employed labour force aged 15 years and over with a usual place of work - 25% sample data",
+      "value": "46555",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2599",
+      "label": "Commute within census subdivision (CSD) of residence",
+      "value": "21685",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2601",
+      "label": "Commute to a different census subdivision (CSD) and census division (CD) within province or territory of residence",
+      "value": "19840",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2600",
+      "label": "Commute to a different census subdivision (CSD) within census division (CD) of residence",
+      "value": "4900",
+      "statistic": "Counts",
+      "flag": ""
+    },
+    {
+      "id": "2602",
+      "label": "Commute to a different province or territory",
+      "value": "130",
+      "statistic": "Counts",
+      "flag": ""
+    }
+  ],
+  "household_income_2020_counts": [
+    {
+      "id": "246",
+      "label": "Total - Household total income groups in 2020 for private households - 100% data",
+      "value": "73560",
+      "flag": ""
+    },
+    {
+      "id": "247",
+      "label": "Under $5,000",
+      "value": "940",
+      "flag": ""
+    },
+    {
+      "id": "248",
+      "label": "$5,000 to $9,999",
+      "value": "410",
+      "flag": ""
+    },
+    {
+      "id": "249",
+      "label": "$10,000 to $14,999",
+      "value": "590",
+      "flag": ""
+    },
+    {
+      "id": "250",
+      "label": "$15,000 to $19,999",
+      "value": "765",
+      "flag": ""
+    },
+    {
+      "id": "251",
+      "label": "$20,000 to $24,999",
+      "value": "1430",
+      "flag": ""
+    },
+    {
+      "id": "252",
+      "label": "$25,000 to $29,999",
+      "value": "1460",
+      "flag": ""
+    },
+    {
+      "id": "253",
+      "label": "$30,000 to $34,999",
+      "value": "1325",
+      "flag": ""
+    },
+    {
+      "id": "254",
+      "label": "$35,000 to $39,999",
+      "value": "1505",
+      "flag": ""
+    },
+    {
+      "id": "255",
+      "label": "$40,000 to $44,999",
+      "value": "1570",
+      "flag": ""
+    },
+    {
+      "id": "256",
+      "label": "$45,000 to $49,999",
+      "value": "1625",
+      "flag": ""
+    },
+    {
+      "id": "257",
+      "label": "$50,000 to $59,999",
+      "value": "3330",
+      "flag": ""
+    },
+    {
+      "id": "258",
+      "label": "$60,000 to $69,999",
+      "value": "3475",
+      "flag": ""
+    },
+    {
+      "id": "259",
+      "label": "$70,000 to $79,999",
+      "value": "3455",
+      "flag": ""
+    },
+    {
+      "id": "260",
+      "label": "$80,000 to $89,999",
+      "value": "3230",
+      "flag": ""
+    },
+    {
+      "id": "261",
+      "label": "$90,000 to $99,999",
+      "value": "3205",
+      "flag": ""
+    },
+    {
+      "id": "262",
+      "label": "$100,000 and over",
+      "value": "45250",
+      "flag": ""
+    },
+    {
+      "id": "263",
+      "label": "$100,000 to $124,999",
+      "value": "7515",
+      "flag": ""
+    },
+    {
+      "id": "264",
+      "label": "$125,000 to $149,999",
+      "value": "6580",
+      "flag": ""
+    },
+    {
+      "id": "265",
+      "label": "$150,000 to $199,999",
+      "value": "10540",
+      "flag": ""
+    },
+    {
+      "id": "266",
+      "label": "$200,000 and over",
+      "value": "20615",
+      "flag": ""
+    }
+  ],
+  "_gaps": []
+}

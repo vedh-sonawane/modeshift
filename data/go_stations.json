@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Oakville GO",
+    "lat": 43.455,
+    "lon": -79.6825,
+    "lines": ["Lakeshore West"],
+    "address": "214 Cross Avenue, Oakville, ON"
+  },
+  {
+    "name": "Bronte GO",
+    "lat": 43.41722,
+    "lon": -79.72222,
+    "lines": ["Lakeshore West"],
+    "address": "2104 Wyecroft Road, Oakville, ON"
+  },
+  {
+    "name": "Clarkson GO",
+    "lat": 43.51222,
+    "lon": -79.63472,
+    "lines": ["Lakeshore West"],
+    "address": "1110 Southdown Road, Mississauga, ON"
+  },
+  {
+    "name": "Appleby GO",
+    "lat": 43.37917,
+    "lon": -79.76139,
+    "lines": ["Lakeshore West"],
+    "address": "5095 Fairview Street, Burlington, ON"
+  },
+  {
+    "_meta": {
+      "operator": "Metrolinx / GO Transit",
+      "retrieved": "2026-12-05",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Oakville_GO_Station (verified)",
+        "https://en.wikipedia.org/wiki/Clarkson_GO_Station (verified)",
+        "https://en.wikipedia.org/wiki/Bronte_GO_Station",
+        "https://en.wikipedia.org/wiki/Appleby_GO_Station",
+        "https://www.gotransit.com/ (operator)"
+      ],
+      "note": "Coordinates are published public values. Oakville GO and Clarkson GO coordinates cross-verified via Wikipedia WebFetch on 2026-12-05. All four stations are stops on the GO Transit Lakeshore West rail line.",
+      "verified_stations": ["Oakville GO", "Clarkson GO"]
+    }
+  }
+]

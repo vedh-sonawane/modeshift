@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/.env
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.log
+
+# Data raw downloads (large); keep processed JSON in data/
+data/raw/
+
+# Keep demo cache + generated assets in the repo (demo must replay offline)
+!demo_cache/
+!assets/generated/

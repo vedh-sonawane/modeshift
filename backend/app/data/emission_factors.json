@@ -1,0 +1,19 @@
+{
+  "_description": "Well-to-wheel CO2-equivalent emission factors per passenger-kilometre by mode, used to convert simulated commute VKT into annual CO2. All values are ESTIMATES shown with an 'estimate' label in the UI.",
+  "_unit": "kg CO2e per passenger-km",
+  "_sources": [
+    "Natural Resources Canada, Fuel Consumption Guide / GHGenius lifecycle factors (passenger car gasoline ~0.17-0.19 kg CO2e/km).",
+    "Environment and Climate Change Canada, National Inventory Report (transport emission intensities).",
+    "GO Transit / Metrolinx sustainability reporting for electrified/diesel rail per passenger-km.",
+    "Local transit bus occupancy-adjusted factors derived from NRCan bus fuel intensity and typical Oakville Transit ridership."
+  ],
+  "_notes": "Bus and GO factors are occupancy-adjusted (per passenger). Bike and walk commute operational emissions treated as ~0. Replace with the Town's own figures for a production deployment.",
+  "factors_kg_per_pkm": {
+    "car": 0.185,
+    "bus": 0.075,
+    "go": 0.045,
+    "bike": 0.0,
+    "walk": 0.0
+  },
+  "is_estimate": true
+}

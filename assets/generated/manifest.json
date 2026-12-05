@@ -1,0 +1,20 @@
+{
+  "boot_lake": {
+    "file": "boot_lake.png",
+    "w": 1216,
+    "h": 704,
+    "seed": 10000
+  },
+  "boot_grid": {
+    "file": "boot_grid.png",
+    "w": 1024,
+    "h": 1024,
+    "seed": 10007
+  },
+  "avatar_00": {
+    "file": "avatar_00.png",
+    "w": 768,
+    "h": 768,
+    "seed": 10014
+  }
+}
