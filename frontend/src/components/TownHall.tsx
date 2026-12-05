@@ -114,7 +114,7 @@ export default function TownHall() {
               backgroundImage: 'url(/assets/env_after.png)',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
-              filter: 'blur(22px) saturate(1.18) brightness(0.86)',
+              filter: 'blur(20px) saturate(1.22) brightness(1.0)',
               transform: 'scale(1.12)',
             }}
           />
@@ -122,7 +122,7 @@ export default function TownHall() {
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(130% 100% at 50% -8%, rgba(10,18,26,0.18), rgba(6,11,16,0.62))',
+                'radial-gradient(135% 110% at 50% -6%, rgba(10,18,26,0.10), rgba(6,11,16,0.52))',
             }}
           />
 
