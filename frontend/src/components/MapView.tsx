@@ -99,6 +99,7 @@ export default function MapView() {
   const policyRef = useRef(policy); policyRef.current = policy;
   const goRef = useRef(goStations); goRef.current = goStations;
   const rippleRef = useRef(rippleSeq);
+  const waveRef = useRef<{ t0: number } | null>(null);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -144,6 +145,7 @@ export default function MapView() {
   useEffect(() => {
     rippleRef.current = rippleSeq;
     if (rippleSeq > 0 && mapRef.current) {
+      waveRef.current = { t0: performance.now() };   // start the mode-shift wave
       const m = mapRef.current;
       m.flyTo({ center: OAKVILLE.center, zoom: 16.1, pitch: 76, bearing: OAKVILLE.bearing + 14, duration: 2400, essential: true });
       window.setTimeout(() => m.easeTo({ ...OAKVILLE, duration: 2800, essential: true }), 4600);
@@ -163,15 +165,25 @@ export default function MapView() {
     const buckets: Record<string, unknown[]> = { car: [], bus: [], go: [] };
     const small: unknown[] = [];
 
+    // mode-shift wave: a radius expanding from the city centre; a vehicle keeps its OLD
+    // mode (and model) until the wave reaches it, then flips to its new mode.
+    let waveR = Infinity;
+    const wv = waveRef.current;
+    if (wv) { const prog = (now - wv.t0) / 1900; waveR = prog * 0.12; if (prog > 1.5) waveRef.current = null; }
+    const cx = OAKVILLE.center[0], cy = OAKVILLE.center[1];
+
     for (let i = 0; i < vehs.length; i++) {
       const v = vehs[i];
-      const m = (modes[v.id] ?? v.mode) as Mode;
-      v.t += (SPEED_UPS[m] ?? 0.003) * dt;
+      const cur = (modes[v.id] ?? v.mode) as Mode;
+      v.t += (SPEED_UPS[cur] ?? 0.003) * dt;
       const { pos, heading } = pointAt(v);
+      const baseM = (base[v.id] ?? cur) as Mode;
+      const passed = Math.hypot(pos[0] - cx, pos[1] - cy) <= waveR;
+      const m = (active && !passed) ? baseM : cur;   // show old mode until the wave arrives
+      const justSwitched = active && cur !== baseM && passed;
       const c = MODE_COLORS[m] ?? [200, 200, 200];
-      const switched = active && modes[v.id] !== base[v.id];
-      const alpha = active ? (switched ? 255 : 120) : 235;
-      const row = { position: pos, heading, color: [c[0], c[1], c[2], alpha], id: v.id, switched };
+      const alpha = active ? (justSwitched ? 255 : cur !== baseM ? 150 : 115) : 235;
+      const row = { position: pos, heading, color: [c[0], c[1], c[2], alpha], id: v.id, switched: justSwitched };
       if (m === 'car' || m === 'bus' || m === 'go') buckets[m].push(row);
       else small.push({ position: pos, color: [c[0], c[1], c[2], alpha], id: v.id });
     }
@@ -185,7 +197,7 @@ export default function MapView() {
       getColor: (d: { color: number[] }) => d.color,
       getScale: (d: { switched: boolean }) => (d.switched ? [1.5, 1.5, 1.5] : [1, 1, 1]),
       pickable: true, onClick,
-      updateTriggers: { getPosition: epochRef.current, getOrientation: epochRef.current, getColor: rippleRef.current, getScale: rippleRef.current },
+      updateTriggers: { getPosition: epochRef.current, getOrientation: epochRef.current, getColor: epochRef.current, getScale: epochRef.current },
       parameters: { depthTest: true },
     } as never);
 
@@ -198,7 +210,7 @@ export default function MapView() {
           getFillColor: (d: { color: number[] }) => d.color as never,
           getRadius: 14, radiusUnits: 'meters', radiusMinPixels: 2, radiusMaxPixels: 5,
           pickable: true, onClick,
-          updateTriggers: { getPosition: epochRef.current, getFillColor: rippleRef.current },
+          updateTriggers: { getPosition: epochRef.current, getFillColor: epochRef.current },
           parameters: { depthTest: true },
         } as never),
         new ScatterplotLayer({

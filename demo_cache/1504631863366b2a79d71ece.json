@@ -1,0 +1,13 @@
+{
+"result": {
+"title": "Placeholder: Trafalgar Bus Frequency",
+"summary": "No transport policy was recognized in the request, so the closest default intervention was modeled: buses every 15 minutes on the Trafalgar corridor. Please describe a policy to replace it.",
+"levers": [
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 15
+}
+]
+}
+}

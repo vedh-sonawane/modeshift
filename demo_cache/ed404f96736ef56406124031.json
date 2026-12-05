@@ -1,0 +1,42 @@
+{
+"result": {
+"title": "Sidewalks and Bike Lanes Expansion",
+"summary": "Expand the pedestrian network with new sidewalks (modeled as a walkability upgrade) and add protected bike lanes along key Oakville corridors.",
+"levers": [
+{
+"type": "walkability",
+"corridor": "Lakeshore",
+"zones_affected": [
+"Downtown Oakville",
+"Kerr Village",
+"Bronte"
+]
+},
+{
+"type": "walkability",
+"corridor": "Dundas",
+"zones_affected": [
+"Uptown Core",
+"Palermo",
+"River Oaks"
+]
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Dundas",
+"Speers",
+"Kerr"
+],
+"zones_affected": [
+"Downtown Oakville",
+"Kerr Village",
+"Bronte",
+"Uptown Core",
+"River Oaks"
+]
+}
+]
+}
+}

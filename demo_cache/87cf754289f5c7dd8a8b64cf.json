@@ -1,0 +1,13 @@
+{
+"result": {
+"title": "Placeholder: Trafalgar Bus Frequency",
+"summary": "No specific transport policy was stated, so this models a modest default of 15-minute bus service on the Trafalgar corridor as the closest placeholder intervention; please describe a policy to replace it.",
+"levers": [
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 15
+}
+]
+}
+}

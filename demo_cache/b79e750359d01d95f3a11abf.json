@@ -1,0 +1,25 @@
+{
+"result": {
+"title": "Expanded Sidewalk Network",
+"summary": "Add new sidewalks and pedestrian upgrades along key Oakville corridors, modeled as a walkability lever since sidewalks map most closely to walkability improvements.",
+"levers": [
+{
+"type": "walkability",
+"corridor": "Dundas",
+"zones_affected": [
+"Dundas",
+"Trafalgar",
+"Lakeshore"
+]
+},
+{
+"type": "walkability",
+"corridor": "Speers",
+"zones_affected": [
+"Speers",
+"Kerr"
+]
+}
+]
+}
+}
