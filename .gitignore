@@ -17,3 +17,13 @@ data/raw/
 # Keep demo cache + generated assets in the repo (demo must replay offline)
 !demo_cache/
 !assets/generated/
+
+# transient junk inside demo_cache (keep only the Claude response cache *.json)
+demo_cache/edgeprofile*/
+demo_cache/*.log
+demo_cache/shot*.png
+demo_cache/backend.*
+demo_cache/frontend.*
+demo_cache/pip_install.*
+demo_cache/comfy_server.*
+demo_cache/paint.*
