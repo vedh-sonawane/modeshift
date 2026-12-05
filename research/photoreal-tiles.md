@@ -1,4 +1,4 @@
-# Photoreal 3D Tiles for MODESHIFT — deck.gl v9 + Cesium ion
+# Photoreal 3D Tiles for MODESHIFT - deck.gl v9 + Cesium ion
 
 Goal: render **Google Photorealistic 3D Tiles** of Oakville as the whole world, with
 `ScenegraphLayer` vehicles + overlays drawn on top with correct occlusion, authenticated by
@@ -12,13 +12,13 @@ Verified Dec 2026 against deck.gl v9 docs, loaders.gl v4, and the official visgl
 ## 1. Does it work with just a Cesium ion token? YES.
 
 - Google Photorealistic 3D Tiles are published on Cesium ion as **asset id `2275207`**.
-  This asset is **already in every ion account** — you do not add it, you just reference it.
+  This asset is **already in every ion account** - you do not add it, you just reference it.
 - Your ion **Default Token** (the `eyJ…` string in `CESIUM_ION_TOKEN`) already has read access
   to all assets on the account, including `2275207`. **No Google Maps Platform API key, no
   billing card, no extra sign-up.** This is the $0 path. Confirmed by Cesium community docs.
 - Mechanism: ion gives you an authorized tileset endpoint + a `_CREDITS` session token, and
   **ion itself carries Google's licensing**. You still must *display* Google's attribution
-  (see §5) — that is a hard requirement of the tiles, independent of how you authenticate.
+  (see §5) - that is a hard requirement of the tiles, independent of how you authenticate.
 
 Two valid auth paths, pick ONE:
 
@@ -38,7 +38,7 @@ Pass `data: 'https://assets.cesium.com/2275207/tileset.json'` and the asset id i
 
 ---
 
-## 2. Packages (already installed — verify only)
+## 2. Packages (already installed - verify only)
 
 Your `frontend/node_modules` already contains, at versions matched to `deck.gl ^9`:
 
@@ -48,7 +48,7 @@ Your `frontend/node_modules` already contains, at versions matched to `deck.gl ^
 @loaders.gl/tiles     4.5.5   (tileset traversal, pulled transitively)
 ```
 
-deck.gl 9.4.x pins loaders.gl 4.5.x — do **not** mix a different loaders.gl major or you get
+deck.gl 9.4.x pins loaders.gl 4.5.x - do **not** mix a different loaders.gl major or you get
 `Tile3DLayer: Failed to render layer of type cmpt` / loader-mismatch errors. If you ever need to
 install explicitly:
 
@@ -59,7 +59,7 @@ npm i @deck.gl/geo-layers@9.4.2 @loaders.gl/3d-tiles@4.5.5 @loaders.gl/tiles@4.5
 
 Also already present and used here: `@deck.gl/core`, `@deck.gl/mesh-layers`, `@deck.gl/layers`,
 `@deck.gl/react`. For the photoreal path we move OFF `@deck.gl/mapbox` (MapboxOverlay) to a
-standalone `<DeckGL>` with a `MapView` (no MapLibre basemap underneath — the tiles ARE the world).
+standalone `<DeckGL>` with a `MapView` (no MapLibre basemap underneath - the tiles ARE the world).
 
 ---
 
@@ -68,7 +68,7 @@ standalone `<DeckGL>` with a `MapView` (no MapLibre basemap underneath — the t
 The ion token lives in `backend/.env` as `CESIUM_ION_TOKEN`. The browser needs *a* token to call
 ion, so expose it through a tiny backend endpoint rather than hardcoding it in frontend source.
 
-**Backend (FastAPI) — add to a router:**
+**Backend (FastAPI) - add to a router:**
 
 ```python
 # backend/app/routers/tiles.py
@@ -107,7 +107,7 @@ import { ScenegraphLayer } from '@deck.gl/mesh-layers';
 import { ScatterplotLayer } from '@deck.gl/layers';
 import { CesiumIonLoader } from '@loaders.gl/3d-tiles';
 
-// Oakville downtown, pitched cinematic view. zoom ~16–17 is street level for photoreal tiles.
+// Oakville downtown, pitched cinematic view. zoom ~16-17 is street level for photoreal tiles.
 const INITIAL_VIEW_STATE = {
   longitude: -79.672,
   latitude: 43.447,
@@ -122,7 +122,7 @@ const GOOGLE_3D_TILES_ASSET = 2275207;
 // placeholder data URL; CesiumIonLoader rewrites it using the asset endpoint + token
 const ION_TILESET_URL = `https://assets.cesium.com/${GOOGLE_3D_TILES_ASSET}/tileset.json`;
 
-// deck lighting — Google tiles already bake real lighting/shadows, so keep deck light soft and
+// deck lighting - Google tiles already bake real lighting/shadows, so keep deck light soft and
 // only enough to shade the glTF vehicles; too much washes the tiles.
 const lighting = new LightingEffect({
   ambient: new AmbientLight({ color: [255, 250, 244], intensity: 1.3 }),
@@ -195,7 +195,7 @@ export default function PhotorealMap({ token }: { token: string }) {
 }
 ```
 
-### Vehicles on top with correct depth/occlusion — the rules
+### Vehicles on top with correct depth/occlusion - the rules
 - The `Tile3DLayer` MUST have `operation: 'terrain+draw'`. This writes the photoreal mesh into the
   depth buffer (`terrain`) **and** renders it (`draw`). Everything after it depth-tests against it.
 - Each `ScenegraphLayer`/`ScatterplotLayer` stays a normal `draw` layer with
@@ -206,19 +206,19 @@ export default function PhotorealMap({ token }: { token: string }) {
 - The vehicles are positioned in lng/lat only (z=0 ground). Photoreal tiles are true-height, so a
   flat-z car sits at ellipsoid height 0 and can float/sink on slopes. Oakville is near-flat so this
   is acceptable for the demo. For exactness, sample tile height via the terrain picking
-  (`deck.pickObject({x,y})` → `.coordinate[2]`) and add it to `getPosition` z — optional polish.
+  (`deck.pickObject({x,y})` → `.coordinate[2]`) and add it to `getPosition` z - optional polish.
 - Keep `ScenegraphLayer` TRUE-SCALE values from the existing `MapView.tsx` (`SIZE`, `sizeMinPixels`)
-  — they are unchanged; photoreal tiles are also true-scale so cars read correctly.
+  - they are unchanged; photoreal tiles are also true-scale so cars read correctly.
 
 ---
 
-## 5. Attribution — mandatory, do not skip
+## 5. Attribution - mandatory, do not skip
 
 Google's Photorealistic 3D Tiles licence requires the **copyright string returned in each tile**
 to be shown to the user, aggregated and updated as the camera moves. The `onTraversalComplete`
 handler above reads `tile.content.gltf.json.asset.copyright`, dedupes, and renders it in the
 bottom overlay. Keep it visible (bottom-right strip). This applies whether you authenticate via
-ion or via a Google key — it is a tiles requirement, not an auth one. Also keep a small "Imagery
+ion or via a Google key - it is a tiles requirement, not an auth one. Also keep a small "Imagery
 © Google / Cesium ion" note in your Evidence panel for the judges.
 
 ---
@@ -260,15 +260,15 @@ and, after N consecutive ion errors, flip a state that re-renders `<MapView />`.
 ## 7. Performance knobs for 60fps on a laptop
 
 Set on `loadOptions.tileset`:
-- `maximumScreenSpaceError`: the master dial. **16** is a good demo default. Lower (8–10) = crisper
-  but more tiles/VRAM; higher (20–24) = faster. Raise it during camera flights, drop it at rest.
-- `memoryAdjustedScreenSpaceError: true` — lets deck raise SSE automatically under memory pressure
+- `maximumScreenSpaceError`: the master dial. **16** is a good demo default. Lower (8-10) = crisper
+  but more tiles/VRAM; higher (20-24) = faster. Raise it during camera flights, drop it at rest.
+- `memoryAdjustedScreenSpaceError: true` - lets deck raise SSE automatically under memory pressure
   so it degrades gracefully instead of stuttering.
-- `maximumMemoryUsage`: tile cache budget in MB (≈300–500 for a laptop). Bigger = less re-fetching
+- `maximumMemoryUsage`: tile cache budget in MB (≈300-500 for a laptop). Bigger = less re-fetching
   when you orbit, more VRAM.
 - Keep `minZoom`≈2 so a boot fly-in from altitude doesn't request the whole planet at full detail.
 - Vehicle count: your `N_VEHICLES = 1500` is fine; photoreal tiles are the heavier cost. If frames
-  drop, lower vehicle count before touching SSE — the tiles are what the judges came to see.
+  drop, lower vehicle count before touching SSE - the tiles are what the judges came to see.
 - During the autopilot/boot camera animation, bump `maximumScreenSpaceError` to ~24 then ease back
   to 16 when the camera settles (set it via a `useState` that feeds the memo dep) for smooth flights.
 
@@ -276,14 +276,14 @@ Set on `loadOptions.tileset`:
 
 ## 8. Gotchas verified
 
-- **Don't** use `_GlobeView` for a street-level Oakville demo — use `MapView`; GlobeView is for
+- **Don't** use `_GlobeView` for a street-level Oakville demo - use `MapView`; GlobeView is for
   whole-earth zoomed-out views and makes near-ground navigation awkward.
 - `loadOptions['cesium-ion'].accessToken` is the exact key; `assetId` alongside it. Passing the
-  token under `fetch.headers` is the *Google-key* path (Path B) — don't mix them.
-- If you see `type cmpt` render errors, your `@loaders.gl/*` versions drifted from 4.5.x — reinstall
+  token under `fetch.headers` is the *Google-key* path (Path B) - don't mix them.
+- If you see `type cmpt` render errors, your `@loaders.gl/*` versions drifted from 4.5.x - reinstall
   to match (§2).
 - The bare `https://assets.cesium.com/2275207/tileset.json` URL will 401 without the loader doing
-  the endpoint handshake — that's expected; `CesiumIonLoader` performs the handshake using the
+  the endpoint handshake - that's expected; `CesiumIonLoader` performs the handshake using the
   token, so always pass `loader: CesiumIonLoader`.
 - MapLibre is still a dependency for the fallback; keep it installed.
 
@@ -291,9 +291,9 @@ Set on `loadOptions.tileset`:
 
 ## Sources
 - [deck.gl Tile3DLayer](https://deck.gl/docs/api-reference/geo-layers/tile-3d-layer)
-- [deck.gl — Using with 3D Tiles (attribution, operation terrain+draw)](https://deck.gl/docs/developer-guide/base-maps/using-with-3d-tiles)
+- [deck.gl - Using with 3D Tiles (attribution, operation terrain+draw)](https://deck.gl/docs/developer-guide/base-maps/using-with-3d-tiles)
 - [visgl/deck.gl google-3d-tiles example (onTraversalComplete, operation, views)](https://github.com/visgl/deck.gl/blob/master/examples/website/google-3d-tiles/app.jsx)
 - [loaders.gl CesiumIonLoader](https://loaders.gl/docs/modules/3d-tiles/api-reference/cesium-ion-loader)
-- [Cesium community — Google Photorealistic tiles asset 2275207 available to every account, default token has access](https://community.cesium.com/t/options-terrainassetid-2275207-is-not-found/29283)
-- [Cesium community — Google Photorealistic tiles copyright attribution requirement](https://community.cesium.com/t/google-photorealistic-tiles-copyright-attribution/23999)
-- [Google — Photorealistic 3D Tiles API (attribution policy)](https://developers.google.com/maps/documentation/tile/3d-tiles)
+- [Cesium community - Google Photorealistic tiles asset 2275207 available to every account, default token has access](https://community.cesium.com/t/options-terrainassetid-2275207-is-not-found/29283)
+- [Cesium community - Google Photorealistic tiles copyright attribution requirement](https://community.cesium.com/t/google-photorealistic-tiles-copyright-attribution/23999)
+- [Google - Photorealistic 3D Tiles API (attribution policy)](https://developers.google.com/maps/documentation/tile/3d-tiles)

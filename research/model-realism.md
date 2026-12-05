@@ -1,12 +1,12 @@
-# MODESHIFT — Transport Model Realism & Calibration
+# MODESHIFT - Transport Model Realism & Calibration
 
 **Purpose:** fix a credibility bug. A "make driving more expensive" policy produced **-46% CO2** with **45% of commuters switching mode** (car share 88% -> 45%). That is wildly unrealistic. This doc gives real-world elasticities and value-of-time (VOT) numbers so we can (a) set a defensible `b_cost` / `b_ivt` ratio, (b) know the plausible mode-shift magnitude for each policy lever, and (c) flag impossible results.
 
-> **Headline fix:** A single transport policy realistically moves citywide mode share by **a few percentage points — rarely more than ~10-15 points even for aggressive pricing.** An 88% -> 45% car-share collapse from one policy is off by roughly an order of magnitude and should be hard-capped.
+> **Headline fix:** A single transport policy realistically moves citywide mode share by **a few percentage points - rarely more than ~10-15 points even for aggressive pricing.** An 88% -> 45% car-share collapse from one policy is off by roughly an order of magnitude and should be hard-capped.
 
 ---
 
-## 1. Value of Time (VOT) — the anchor for `b_cost` vs `b_ivt`
+## 1. Value of Time (VOT) - the anchor for `b_cost` vs `b_ivt`
 
 VOT is what the model implies a traveller will pay to save an hour. It equals `b_time / b_cost`. In a logit utility `U = ... + b_ivt·IVT(min) + b_cost·cost($)`, with IVT in **minutes** and cost in **dollars**:
 
@@ -25,7 +25,7 @@ VOT ($/hour) = (b_ivt per minute / b_cost per dollar) × 60
 | Transport Canada | business time −25% if productive en route | affects business, not commute |
 | USDOT air personal (context only) | $47.70/hr | long-distance, NOT applicable to local commute |
 
-**For a mid-income Oakville commuter (~$35-45/hr gross wage), 50% of wage => VOT ≈ $17-22/hr.** Use **VOT ≈ $18/hr** as the central calibration target (lower-income bands lower, higher-income higher — this is exactly what income-scaling the cost term already does).
+**For a mid-income Oakville commuter (~$35-45/hr gross wage), 50% of wage => VOT ≈ $17-22/hr.** Use **VOT ≈ $18/hr** as the central calibration target (lower-income bands lower, higher-income higher - this is exactly what income-scaling the cost term already does).
 
 ### Recommended coefficient ratio
 
@@ -90,7 +90,7 @@ What a **single** citywide policy actually does. Use these as both calibration t
 | **Bike lanes** (corridor) | Bike mode share gains are **real but modest citywide (often <1-3 points)**; concentrated near the corridor. High modeled shares (~24%) only occur in bike-dominant contexts, not typical N. American suburbs | VTPI; JTLU bike-lane studies |
 | **Congestion cordon / charge** ($5-15/day) | **Affected vehicle trips −10 to −30%**; London: cordon car traffic **−22%**, of the reduced car trips **~55-60% shifted to transit**. Citywide car *mode share* over years fell ~46%→36% (a long-run, multi-measure trajectory, not one instant jump) | TfL; VTPI |
 
-### Gold-standard calibration table — VTPI / Washbrook, Haider & Jaccard (2006), Vancouver commuters
+### Gold-standard calibration table - VTPI / Washbrook, Haider & Jaccard (2006), Vancouver commuters
 
 Drive-alone mode share under combined **road toll × parking fee** (survey-based stated preference). This is the single best realism yardstick because it is *combined aggressive pricing* and still does not collapse car share the way our bug did:
 
@@ -102,11 +102,11 @@ Drive-alone mode share under combined **road toll × parking fee** (survey-based
 | **$6** | 56% | 52% | 43% | 31% | 21% |
 | **$9** | 50% | 46% | 37% | 26% | 17% |
 
-Read this carefully: a **$9/day parking charge alone** (top row, right) only drops drive-alone from **83% → 49%** — and that is a very steep, upper-bound stated-preference result. A realistic **$6 parking charge alone → ~62%** (≈ −21 points). To crush car share below ~20% you need **$9 parking AND a $9 road toll simultaneously.**
+Read this carefully: a **$9/day parking charge alone** (top row, right) only drops drive-alone from **83% → 49%** - and that is a very steep, upper-bound stated-preference result. A realistic **$6 parking charge alone → ~62%** (≈ −21 points). To crush car share below ~20% you need **$9 parking AND a $9 road toll simultaneously.**
 
-### Parking cash-out (Shoup, 8 case studies — strong real-world revealed data)
+### Parking cash-out (Shoup, 8 case studies - strong real-world revealed data)
 - Solo driving to work fell **~17%**; commute VMT fell **~12%** (range 5-24% across firms).
-- Per 100 commuters: carpool +64%, transit +50%, walk/bike +33% — but off small bases; the *net* drive-alone drop is the ~17% figure.
+- Per 100 commuters: carpool +64%, transit +50%, walk/bike +33% - but off small bases; the *net* drive-alone drop is the ~17% figure.
 
 ---
 
@@ -134,12 +134,12 @@ Run these perturbation tests; the model should reproduce roughly:
 
 ## 5. Sources
 
-- VTPI — *Understanding Transport Demands and Elasticities* (Litman): https://www.vtpi.org/elasticities.pdf
-- VTPI — *Transit Elasticities* / TDM Encyclopedia Transportation Elasticities: https://www.vtpi.org/tranelas.pdf , https://www.vtpi.org/tdm/tdm11.htm
-- Washbrook, Haider & Jaccard (2006), Vancouver commuter pricing SP study — reported in VTPI elasticities doc (Table 23).
-- Frank et al. (2011) parking-fee VMT/emissions result — via VTPI.
+- VTPI - *Understanding Transport Demands and Elasticities* (Litman): https://www.vtpi.org/elasticities.pdf
+- VTPI - *Transit Elasticities* / TDM Encyclopedia Transportation Elasticities: https://www.vtpi.org/tranelas.pdf , https://www.vtpi.org/tdm/tdm11.htm
+- Washbrook, Haider & Jaccard (2006), Vancouver commuter pricing SP study - reported in VTPI elasticities doc (Table 23).
+- Frank et al. (2011) parking-fee VMT/emissions result - via VTPI.
 - Shoup / Evaluating the Effects of Parking Cash Out: Eight Case Studies: https://escholarship.org/uc/item/5nc6w2dj ; summary: https://accessmagazine.org/spring-1993/cashing-out-employer-paid-parking/
 - Steimetz & Brownstone, *Estimating Commuters' Value of Time with Noisy Data* (mixed logit, ~$21/hr median): https://sites.socsci.uci.edu/~dbrownst/Steimetz.pdf
-- USDOT — *Benefit-Cost Analysis Guidance* (50% of wage for local/commute VOT): https://www.transportation.gov/sites/dot.gov/files/2024-11/Benefit%20Cost%20Analysis%20Guidance%202025%20Update%20%28Final%29.pdf ; *The Value of Saving Travel Time*: https://www.transportation.gov/sites/dot.gov/files/docs/USDOT%20VOT%20Guidance_0.pdf
-- TfL — London congestion charge impacts (car traffic −22%, 55-60% of reduced trips → transit): https://content.tfl.gov.uk/impacts-monitoring-report-2.pdf
+- USDOT - *Benefit-Cost Analysis Guidance* (50% of wage for local/commute VOT): https://www.transportation.gov/sites/dot.gov/files/2024-11/Benefit%20Cost%20Analysis%20Guidance%202025%20Update%20%28Final%29.pdf ; *The Value of Saving Travel Time*: https://www.transportation.gov/sites/dot.gov/files/docs/USDOT%20VOT%20Guidance_0.pdf
+- TfL - London congestion charge impacts (car traffic −22%, 55-60% of reduced trips → transit): https://content.tfl.gov.uk/impacts-monitoring-report-2.pdf
 - CMAP Transit Ridership Growth Study (single policy ~0.75-3.58% transit-share gains): https://cmap.illinois.gov/wp-content/uploads/Transit-Ridership-Growth-Study_final.pdf

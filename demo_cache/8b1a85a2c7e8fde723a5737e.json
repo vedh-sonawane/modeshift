@@ -1,0 +1,13 @@
+{
+"result": {
+"title": "More Frequent Off-Peak and Evening GO Service",
+"summary": "Increase Lakeshore West GO train frequency to a train every 15 minutes, with a particular focus on off-peak and evening periods; the model applies one headway value, so this is approximated as a general frequency improvement on the line.",
+"levers": [
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+}
+]
+}
+}

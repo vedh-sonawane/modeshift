@@ -57,7 +57,7 @@ export default function ResultCard() {
         {equityLine && <div className="mt-3 border-t border-hairline pt-3 text-[12px] text-txt-secondary">{equityLine}</div>}
         {sim!.high_shift_flag && (
           <div className="mt-2 text-[11px]" style={{ color: 'var(--caution)' }}>
-            Large modelled shift ({sim!.mode_shift_pct.toFixed(0)}%) — treat as an upper bound.
+            Large modelled shift ({sim!.mode_shift_pct.toFixed(0)}%). Treat as an upper bound.
           </div>
         )}
       </motion.div>

@@ -1,12 +1,12 @@
-# MODESHIFT — AAA Synthesis Plan (copy-ready)
+# MODESHIFT - AAA Synthesis Plan (copy-ready)
 
 Decisive synthesis of `research/aaa-fidelity.md`, `research/traffic-realism.md`, `research/product-grade.md`, grounded against the current `frontend/src/components/MapView.tsx`. Apply Part 1 verbatim, then build Part 2 in the Part 3 order.
 
-The two root bugs the reports agree on: (1) **scale lie** — cars rendered bigger than buildings, "fixed" by inflating `sizeScale`; real fix is true-scale models + fly closer. (2) **flat light** — near-overhead sun + ambient 2.0 washes out all contrast; golden hour needs a LOW sun + low ambient. Everything else is polish and product.
+The two root bugs the reports agree on: (1) **scale lie** - cars rendered bigger than buildings, "fixed" by inflating `sizeScale`; real fix is true-scale models + fly closer. (2) **flat light** - near-overhead sun + ambient 2.0 washes out all contrast; golden hour needs a LOW sun + low ambient. Everything else is polish and product.
 
 ---
 
-## PART 1 — MapView settings to apply RIGHT NOW
+## PART 1 - MapView settings to apply RIGHT NOW
 
 ### 1.1 Camera / zoom / fly-in
 
@@ -14,10 +14,10 @@ Current `OAKVILLE.zoom=15.6` renders a 4.5 m car at ~2.4 px (a speck). That is w
 
 ```ts
 const OAKVILLE = { center: [-79.672, 43.447] as [number, number], zoom: 16.6, pitch: 62, bearing: -22 };
-const STREET   = { zoom: 17.4, pitch: 68 };   // was 17.2 / 80 — 80° smears the far field into sky
+const STREET   = { zoom: 17.4, pitch: 68 };   // was 17.2 / 80 - 80° smears the far field into sky
 ```
 - Hero pitch **62** (not 63/66): below 70° keeps the far field readable; reserve 70°+ for the brief ripple push only.
-- At zoom 16.6 a real car is ~3.5 px, at 17.4 ~6 px — legible without inflating geometry.
+- At zoom 16.6 a real car is ~3.5 px, at 17.4 ~6 px - legible without inflating geometry.
 
 **Street fly-in (resident click / dive): three-stage eased dive, not a single flyTo.**
 ```ts
@@ -35,7 +35,7 @@ function diveTo(map: maplibregl.Map, target:[number,number]) {
 
 ### 1.2 Vehicle true-scale (the amateur-tell fix)
 
-Current `SIZE = { car: 1.07, bus: 0.076, go: 0.22 }` is ALREADY close to correct — keep it, but add pixel clamps and verify on screen. These are the authoritative numbers (model units car 4.21 / bus 157 / train 115 → target 4.5 / 12 / 26 m):
+Current `SIZE = { car: 1.07, bus: 0.076, go: 0.22 }` is ALREADY close to correct - keep it, but add pixel clamps and verify on screen. These are the authoritative numbers (model units car 4.21 / bus 157 / train 115 → target 4.5 / 12 / 26 m):
 
 ```ts
 const SIZE: Record<string, number> = { car: 1.069, bus: 0.0764, go: 0.2261 };
@@ -47,11 +47,11 @@ sizeMaxPixels: 40,
 ```
 Verify by eye: one car next to a ~20 m building footprint must be ~1/4 its length. If a car is longer than a house, the number is still too high. Bus must read ~2.7× a car; train ~5.8×.
 
-**Reduce fleet, add glow.** 1700 oversized boxes read as bugs. Drop `N_VEHICLES` to ~700–900 close-camera hero vehicles; let distant ones fall to the 2-D particle layer. The two-layer philosophy (photoreal Scenegraph in real colors + abstract mode-colored particles) is itself the premium look AND the perf fallback.
+**Reduce fleet, add glow.** 1700 oversized boxes read as bugs. Drop `N_VEHICLES` to ~700-900 close-camera hero vehicles; let distant ones fall to the 2-D particle layer. The two-layer philosophy (photoreal Scenegraph in real colors + abstract mode-colored particles) is itself the premium look AND the perf fallback.
 
 ### 1.3 Colour palettes (exact hex)
 
-**Private cars — real NA distribution (iSeeCars 2024), desaturated paint, +/-6/channel jitter at spawn.** Replace the flat `CAR_COLORS` array with weighted buckets:
+**Private cars - real NA distribution (iSeeCars 2024), desaturated paint, +/-6/channel jitter at spawn.** Replace the flat `CAR_COLORS` array with weighted buckets:
 ```ts
 const CAR_PALETTE = [
   { p:0.26, rgb:[237,237,235] }, // white  #EDEDEB
@@ -66,28 +66,28 @@ function pickCarColor(){ let r=Math.random(),a=0; for(const c of CAR_PALETTE){a+
 const jitter = (rgb:number[]) => rgb.map(c=>Math.max(0,Math.min(255,c+((Math.random()*12)|0)-6)));
 // assign ONCE per vehicle at spawn (store on the Vehicle), not per frame.
 ```
-**Transit liveries (fixed):** Oakville bus body `#F2F3F3` + teal accent `#00857C`; GO train green `#00853F` + white + dark skirt `#09622A`. If the glTF is textured, use `getColor:[255,255,255,255]` so the texture shows — verify whether bus/train models are textured before tinting.
+**Transit liveries (fixed):** Oakville bus body `#F2F3F3` + teal accent `#00857C`; GO train green `#00853F` + white + dark skirt `#09622A`. If the glTF is textured, use `getColor:[255,255,255,255]` so the texture shows - verify whether bus/train models are textured before tinting.
 
 **Two mode palettes (product-grade #6):** keep the MUTED palette for chart/HUD fills; use a HOT emissive variant only on the vehicles/trails DURING the ripple so the hero moment is the brightest event: car hot amber `#ff7a2f`, bus electric cyan `#2fd6ff`, GO violet `#8e7bc4`, bike acid lime `#b6ff3c`, walk white. Switched vehicles flare white ~400 ms before settling into the hot colour.
 
-### 1.4 Lighting — setLight (LOW WEST sun)
+### 1.4 Lighting - setLight (LOW WEST sun)
 
-Current `position:[1.5,285,80]` is nearly overhead (polar 80 ≈ flat). MapLibre polar: 0°=overhead, 90°=horizon — a low golden sun is polar ~83.
+Current `position:[1.5,285,80]` is nearly overhead (polar 80 ≈ flat). MapLibre polar: 0°=overhead, 90°=horizon - a low golden sun is polar ~83.
 ```ts
 map.setLight({ anchor:'map', position:[1.5, 285, 83], color:'#ffcf8f', intensity:0.65 });
 ```
-azimuth **285° (WSW)** glows SW faces, shades NE — the late-afternoon NH golden look.
+azimuth **285° (WSW)** glows SW faces, shades NE - the late-afternoon NH golden look.
 
 **deck.gl lights must MATCH and ambient must DROP (biggest single win):**
 ```ts
-const ambient = new AmbientLight({ color:[255,241,224], intensity:1.15 });   // was 2.1 — 2.0+ kills all shadow
+const ambient = new AmbientLight({ color:[255,241,224], intensity:1.15 });   // was 2.1 - 2.0+ kills all shadow
 const sun = new DirectionalLight({ color:[255,207,143], intensity:2.0, direction:[1.0,0.45,-0.85], _shadow:true });
 ```
 Interleaved common space is Z-up; `direction` is where light travels (from WSW-low toward ENE & down → `z=-0.85`). Keep deck sun color == MapLibre `#ffcf8f` so PBR highlights agree. If `x` lights the wrong faces on screen, flip its sign to match the MapLibre building shading. If shadows tank FPS with the fleet, disable `_shadow` on vehicles and use soft contact-shadow blobs instead (see 2.3 cheap wins).
 
 ### 1.5 Sky + haze (desaturated dusk, crisp foreground)
 
-Current sky `#3b6aa6` is too saturated and `atmosphere-blend` INCREASES with zoom (fogs the foreground — backwards).
+Current sky `#3b6aa6` is too saturated and `atmosphere-blend` INCREASES with zoom (fogs the foreground - backwards).
 ```ts
 map.setSky({
   'sky-color': '#5a7fb5',        // dusty desaturated blue (not navy)
@@ -102,7 +102,7 @@ map.setSky({
 
 ### 1.6 Building colour ramp + height rule
 
-Current `H=1.15` is fine (keep or drop to 1.0 — Oakville is low-rise). Widen the stone ramp latitude so lit/shade reads; current ramp is too uniformly bright + slightly cool at the low end.
+Current `H=1.15` is fine (keep or drop to 1.0 - Oakville is low-rise). Widen the stone ramp latitude so lit/shade reads; current ramp is too uniformly bright + slightly cool at the low end.
 ```ts
 const H = 1.0;
 map.setPaintProperty('building-3d','fill-extrusion-height', ['*',H,['coalesce',['get','render_height'],8]]);
@@ -153,32 +153,32 @@ map.addControl(new maplibregl.AttributionControl({ compact:true }), 'bottom-righ
 
 ---
 
-## PART 2 — Signature product moves (ranked)
+## PART 2 - Signature product moves (ranked)
 
-### #1 — Flight Recorder (hands-free cinematic auto-demo) — BUILD FIRST
-One key / "▶ Cinematic" button runs the whole scripted story autonomously off the **demo cache** (so venue Wi-Fi can't kill it): fly in over the lake → auto-type the Dundas policy → compiler card snaps in → hot recolour ripple sweeps the city → CO2 counter rolls down → `diveTo` into the Dundas corridor → one resident's dossier pins with their grounded line → autopilot timeline lights node-by-node → pull back to hero wide shot with final CO2 + Named Insight. ~45–60 s.
+### #1 - Flight Recorder (hands-free cinematic auto-demo) - BUILD FIRST
+One key / "▶ Cinematic" button runs the whole scripted story autonomously off the **demo cache** (so venue Wi-Fi can't kill it): fly in over the lake → auto-type the Dundas policy → compiler card snaps in → hot recolour ripple sweeps the city → CO2 counter rolls down → `diveTo` into the Dundas corridor → one resident's dossier pins with their grounded line → autopilot timeline lights node-by-node → pull back to hero wide shot with final CO2 + Named Insight. ~45-60 s.
 *Sketch:* a timed array `[{at:ms, fn}]` sequencing calls that already exist (`compilePolicy`, `simulate`, the ripple trigger, `easeTo`/`flyTo`/`diveTo`). Drives the real store so visuals are identical to live. De-risks the demo (judges' #1 killer is a demo that doesn't run) and lets the founder narrate over a guaranteed-perfect reel.
 
-### #2 — Named Insight engine — NEARLY FREE, do SECOND
+### #2 - Named Insight engine - NEARLY FREE, do SECOND
 Claude returns ONE punchy falsifiable headline per sim, derived from the actual numbers, rendered huge above the result card: *"70% of the CO2 win comes from one corridor."* / *"This plan pays for itself in 3.1 years, then it's pure revenue."* During autopilot, one insight per iteration so the agent narrates its own reasoning.
-*Sketch:* one extra string field in the compiler/sim JSON response + one big headline component above `ResultCard`. ~1 field end-to-end. Also wire resident chat answers to cite their own before/after numbers inline (P(bus) 14%→61%, 38→22 min) with those probabilities pinned in the dossier — converts "cute chatbot" into "defensible evidence."
+*Sketch:* one extra string field in the compiler/sim JSON response + one big headline component above `ResultCard`. ~1 field end-to-end. Also wire resident chat answers to cite their own before/after numbers inline (P(bus) 14%→61%, 38→22 min) with those probabilities pinned in the dossier - converts "cute chatbot" into "defensible evidence."
 
-### #3 — Council Brief export — FUNDABILITY CLINCHER, do if 45 min spare
-One-click shareable council-ready page (and auto at autopilot convergence): policy in plain English, parsed levers, CO2 t/yr saved, $/tonne, annual cost/revenue, equity-by-income line, top 3 Town Hall grievances, map snapshot, footed with real sources (GTFS mdb-725, StatCan 2021, emission factors). Claude writes the 3-sentence exec summary. Render to `/brief` route or PNG via hidden canvas. This is the artifact that turns "cool sim" into "thing the Town of Oakville buys" — aimed straight at the municipal judges in the room.
+### #3 - Council Brief export - FUNDABILITY CLINCHER, do if 45 min spare
+One-click shareable council-ready page (and auto at autopilot convergence): policy in plain English, parsed levers, CO2 t/yr saved, $/tonne, annual cost/revenue, equity-by-income line, top 3 Town Hall grievances, map snapshot, footed with real sources (GTFS mdb-725, StatCan 2021, emission factors). Claude writes the 3-sentence exec summary. Render to `/brief` route or PNG via hidden canvas. This is the artifact that turns "cool sim" into "thing the Town of Oakville buys" - aimed straight at the municipal judges in the room.
 
 ---
 
-## PART 3 — Build order (ROI-ordered, top-down until out of time)
+## PART 3 - Build order (ROI-ordered, top-down until out of time)
 
-1. **(10 min) Vehicle scale + pixel clamps + fewer vehicles** — stops the amateur tell. (1.2)
-2. **(10 min) Lighting: setLight polar 83 + deck ambient 1.15 + matched sun** — flat → volumetric, the single biggest look upgrade. (1.4)
+1. **(10 min) Vehicle scale + pixel clamps + fewer vehicles** - stops the amateur tell. (1.2)
+2. **(10 min) Lighting: setLight polar 83 + deck ambient 1.15 + matched sun** - flat → volumetric, the single biggest look upgrade. (1.4)
 3. **(10 min) Sky desaturate + atmosphere-blend inversion + warm water/ground + building ramp/H + opacity 1.0.** (1.5, 1.6)
 4. **(10 min) Camera: zoom 16.6/pitch 62, STREET pitch 68, three-stage `diveTo`.** (1.1)
-5. **(15 min) Slow idle auto-orbit** ~2.2°/s in the existing rAF `step()`, stop on `mousedown`/`wheel`/`touchstart`, resume 4 s after last interaction — turns map into flyover. (cheap win)
+5. **(15 min) Slow idle auto-orbit** ~2.2°/s in the existing rAF `step()`, stop on `mousedown`/`wheel`/`touchstart`, resume 4 s after last interaction - turns map into flyover. (cheap win)
 6. **(15 min) Real car-color buckets + jitter at spawn; hot emissive ripple palette + white switch-flare.** (1.3)
 7. **(10 min) Commit art-direction: dark-glass panels** `rgba(14,14,18,0.72)` + `backdrop-filter:blur(16px)`, kill the white pills; move attribution bottom-right. (1.7, product coherence)
 8. **(20 min) Named Insight** end-to-end (Part 2 #2).
-9. **(45–60 min) Flight Recorder** off demo cache (Part 2 #1).
+9. **(45-60 min) Flight Recorder** off demo cache (Part 2 #1).
 10. **(45 min, only if time) Council Brief** (Part 2 #3).
 
 Cheap wins to fold in while touching the above: soft contact-shadow blob under each vehicle (dark ScatterplotLayer ellipse, ~30% alpha, offset ENE away from sun) to kill the floating-model feel; verify interleaved depth occlusion (a car must disappear behind a tall building); CSS vignette + 2% grain overlay on the map container; optional lake sun-glitter streak `#ffe3b0` ~20% alpha.

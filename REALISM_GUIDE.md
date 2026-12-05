@@ -1,4 +1,4 @@
-# MODESHIFT — Realism Guide: Premium Architectural Golden-Hour City
+# MODESHIFT - Realism Guide: Premium Architectural Golden-Hour City
 
 Turn the current `frontend/src/components/MapView.tsx` (CubeGeometry boxes on the default liberty style) into an **Apple-Maps-flyover-grade architectural city model at golden hour, with real moving glTF vehicles**.
 
@@ -8,15 +8,15 @@ Three `.glb` models are already downloaded and verified in `frontend/public/mode
 
 ---
 
-## 1. Vehicle models — assets, orientation, ScenegraphLayer
+## 1. Vehicle models - assets, orientation, ScenegraphLayer
 
 ### 1.1 Files (verified binary glTF 2.0, in `frontend/public/models/`)
 
 | Mode | URL | Model size (X,Y,Z) | Forward / Up | Real length | `sizeScale` | License |
 |---|---|---|---|---|---|---|
-| Car (SUV, Quaternius) | `/models/car.glb` | 2.11, 1.53, **4.21** | +Z / +Y, flat on Y=0 | ~4.5 m | **1.0** (→1.1 for 4.5 m) | **CC0** — no credit |
-| Bus (Poly by Google) | `/models/bus.glb` | 50.1, 48.8, **157.5** | +Z / +Y, flat on Y≈0 | ~12 m | **0.076** | **CC-BY** — credit required |
-| Train (Poly by Google) | `/models/train.glb` | 26.0, 41.9, **115.1** | +Z / +Y, flat on Y=0 | ~25 m (one coach) | **0.22** | **CC-BY** — credit required |
+| Car (SUV, Quaternius) | `/models/car.glb` | 2.11, 1.53, **4.21** | +Z / +Y, flat on Y=0 | ~4.5 m | **1.0** (→1.1 for 4.5 m) | **CC0** - no credit |
+| Bus (Poly by Google) | `/models/bus.glb` | 50.1, 48.8, **157.5** | +Z / +Y, flat on Y≈0 | ~12 m | **0.076** | **CC-BY** - credit required |
+| Train (Poly by Google) | `/models/train.glb` | 26.0, 41.9, **115.1** | +Z / +Y, flat on Y=0 | ~25 m (one coach) | **0.22** | **CC-BY** - credit required |
 
 All three: **+Z forward, +Y up, rest flat on the ground plane.** Because all share this convention, one orientation formula serves all three.
 
@@ -26,7 +26,7 @@ All three: **+Z forward, +Y up, rest flat on the ground plane.** Because all sha
 
 (If you want a zero-attribution fleet, swap bus/train for Quaternius CC0 packs: Cars-Bundle-FE5IWe6OMk, Modular-Train-Pack-jYEybkFVr1.)
 
-### 1.2 Orientation — heading → deck yaw (the load-bearing formula)
+### 1.2 Orientation - heading → deck yaw (the load-bearing formula)
 
 `getOrientation` returns **`[pitch, yaw, roll]` in degrees**. deck yaw rotates about +Z (up), **CCW from +X (east)**. Map/compass bearing is **CW from north (+Y)**. You must convert frames AND correct for the model's nose axis.
 
@@ -49,7 +49,7 @@ Because the models are **+Y up**, you must lay them flat with a **+90° pitch**,
 getOrientation: (d) => [0, bearingToYaw(d.heading), 90]   // pitch 90 lays Y-up model flat; yaw steers; roll 0
 ```
 
-> Current code already computes a CW-from-N bearing in `pointAt`: `angle = atan2(b0-a0, b1-a1)*180/π`. That `angle` IS the bearing — feed it straight into `bearingToYaw`.
+> Current code already computes a CW-from-N bearing in `pointAt`: `angle = atan2(b0-a0, b1-a1)*180/π`. That `angle` IS the bearing - feed it straight into `bearingToYaw`.
 
 Compute bearing between consecutive lng/lat points (equirect approx, fine at city scale):
 
@@ -63,7 +63,7 @@ function headingBetween(a: [number, number], b: [number, number]): number {
 }
 ```
 
-### 1.3 ScenegraphLayer — three layers, one per model, stable ids
+### 1.3 ScenegraphLayer - three layers, one per model, stable ids
 
 ScenegraphLayer uses **one scenegraph per layer**, so render one layer per model type (3 draw calls, each GPU-instanced). **Never change a layer `id`** or the glTF re-fetches and FPS dies. Update by rebuilding the layer object with the same id + `updateTriggers`.
 
@@ -92,15 +92,15 @@ function vehicleLayer(mode: keyof typeof MODEL, data: VehRow[], epoch: number) {
 }
 ```
 
-**Multiple types:** bucket `data` by mode each tick and emit 3 ScenegraphLayers. bike/walk have no glb — keep them as the existing small `SimpleMeshLayer`/`ScatterplotLayer`, or map bike→car.glb scaled tiny. Lift vehicles ~0.1 m if z-fighting the road: `getTranslation: [0,0,0.1]`.
+**Multiple types:** bucket `data` by mode each tick and emit 3 ScenegraphLayers. bike/walk have no glb - keep them as the existing small `SimpleMeshLayer`/`ScatterplotLayer`, or map bike→car.glb scaled tiny. Lift vehicles ~0.1 m if z-fighting the road: `getTranslation: [0,0,0.1]`.
 
 **Perf:** mutate vehicle objects in place; bump a primitive `epoch` counter each frame to force attribute re-upload (cheaper than deep-diffing 1400 objects). Keep a **separate `colorEpoch`** that only bumps during a policy-recolour ripple so color isn't re-uploaded every frame.
 
 ---
 
-## 2. MapLibre golden-hour setup — light, sky, de-clutter, recolor
+## 2. MapLibre golden-hour setup - light, sky, de-clutter, recolor
 
-**Call order (after `load` / `style.load`): declutter → recolor → setLight → setSky.** MapLibre v5 has **no `setFog`** — haze lives entirely inside `setSky` (`fog-color`, `*-fog-blend`). Calling `setFog` throws.
+**Call order (after `load` / `style.load`): declutter → recolor → setLight → setSky.** MapLibre v5 has **no `setFog`** - haze lives entirely inside `setSky` (`fog-color`, `*-fog-blend`). Calling `setFog` throws.
 
 ### 2.1 Light + sky (golden hour + distance haze)
 
@@ -125,9 +125,9 @@ map.setSky({
 });
 ```
 
-Reads best at **pitch ≥ 45, zoom 13–16** (your default is pitch 66 / zoom 15 — good). Sweep `azimuthal` with the boot-sequence bearing to keep the sun cinematic.
+Reads best at **pitch ≥ 45, zoom 13-16** (your default is pitch 66 / zoom 15 - good). Sweep `azimuthal` with the boot-sequence bearing to keep the sun cinematic.
 
-> Interleaved-overlay caveat: `setLight` shades `building-3d` only, NOT deck.gl layers. Your deck vehicles are lit by the deck.gl `LightingEffect` (section 3) — match its DirectionalLight azimuth/altitude to the sky sun so both agree.
+> Interleaved-overlay caveat: `setLight` shades `building-3d` only, NOT deck.gl layers. Your deck vehicles are lit by the deck.gl `LightingEffect` (section 3) - match its DirectionalLight azimuth/altitude to the sky sun so both agree.
 
 ### 2.2 De-clutter predicate (liberty has 25 symbol layers; 111 total)
 
@@ -148,7 +148,7 @@ function declutterLiberty(map: maplibregl.Map) {
 ```
 
 - **REMOVE (verified ids):** `poi_r20`, `poi_r7`, `poi_r1`, `poi_transit`, `airport`, `highway-name-path/minor/major`, `highway-shield-non-us`, `highway-shield-us-interstate`, `road_shield_us`, `road_one_way_arrow(_opposite)`, `waterway_line_label`, `water_name_point_label`, `water_name_line_label`, `label_other`, `label_state`, `label_country_1/2/3`.
-- **KEEP:** `label_city(_capital)`, `label_town`, `label_village` (liberty's closest thing to neighbourhood labels — there is no `place_suburb` layer id; keep by id, not source-layer).
+- **KEEP:** `label_city(_capital)`, `label_town`, `label_village` (liberty's closest thing to neighbourhood labels - there is no `place_suburb` layer id; keep by id, not source-layer).
 
 ### 2.3 Architectural recolor (verified liberty layer ids)
 
@@ -192,14 +192,14 @@ The map stays golden-hour; the **mode-shift ripple recolors the vehicles**, not 
 
 ---
 
-## 3. Conversion steps — current `MapView.tsx` → premium model
+## 3. Conversion steps - current `MapView.tsx` → premium model
 
 The file already does ~80% right (interleaved overlay, declutter, warm recolor, sky, box vehicles with correct `[0,-angle,90]` orientation). Make these exact changes:
 
-1. **Import ScenegraphLayer** — already importing from `@deck.gl/mesh-layers`; add `ScenegraphLayer` to that import and drop `SimpleMeshLayer` + `CubeGeometry` once boxes are gone.
+1. **Import ScenegraphLayer** - already importing from `@deck.gl/mesh-layers`; add `ScenegraphLayer` to that import and drop `SimpleMeshLayer` + `CubeGeometry` once boxes are gone.
 
 2. **Upgrade the golden-hour values** (current look is pale/washed). In `styleCity`, replace the `setLight`/`setSky` calls with section 2.1 exactly (`position:[1.5,300,78]`, intensity `0.55`, the deep-blue/amber sky). Replace the flat `building-3d` color `'#e4ddcc'` with the section 2.3 height gradient and set opacity `0.96`. Optionally adopt the fuller water/park/road palette from 2.3 (current single-green `#a9bd9b` → split grass/wood/park).
-   - Keep your `H = 3.0` height exaggeration and `setLayerZoomRange('building-3d',13,24)` — good for the flyover.
+   - Keep your `H = 3.0` height exaggeration and `setLayerZoomRange('building-3d',13,24)` - good for the flyover.
 
 3. **Match the deck LightingEffect to the sky sun.** Change the `DirectionalLight` so its direction mirrors the MapLibre sun (low, warm, from the NW). e.g. `new DirectionalLight({ color:[255,223,174], intensity:2.2, direction:[-1,-0.4,-1] })` and warm the ambient slightly. This makes the glTF vehicles catch the same golden light as the buildings.
 

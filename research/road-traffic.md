@@ -1,6 +1,6 @@
-# Realistic Road Traffic for MODESHIFT — deck.gl / MapLibre
+# Realistic Road Traffic for MODESHIFT - deck.gl / MapLibre
 
-Goal: ~1000–1500 vehicles that read as **real traffic** — on-road only, correct direction,
+Goal: ~1000-1500 vehicles that read as **real traffic** - on-road only, correct direction,
 drive-on-the-right, follow the network, slow/stop at intersections and route ends, never
 overlap, never clip buildings/parks/water, no teleport, no jitter, true scale, time-of-day
 density. Everything below drops into the existing `MapView.tsx` step loop and reuses your
@@ -19,9 +19,9 @@ Today each vehicle advances by `v.t += SPEED_UPS[mode] * dt`. `t` is **route-fra
 
 - Speed is in "degrees/sec", so a car and a bus on the same road move at speeds unrelated to
   real m/s; nothing is calibrated.
-- There is **no interaction** between vehicles — two cars on the same route key sit exactly on
+- There is **no interaction** between vehicles - two cars on the same route key sit exactly on
   top of each other (same polyline, only phase `t` differs), and nothing stops them merging.
-- No slowing at intersections / ends — they wrap instantly (teleport) at `t % total`.
+- No slowing at intersections / ends - they wrap instantly (teleport) at `t % total`.
 
 The whole realism upgrade is: **work in metres along the polyline (arc-length `s`), give each
 vehicle a real speed `v_mps`, sort vehicles per road, and clamp each one's speed so it keeps a
@@ -69,7 +69,7 @@ oncoming and same-direction traffic sit in separate lanes, Canada-correct.
 
 ---
 
-## 2. Precompute arc-length in METRES (not degrees) — do this once per vehicle
+## 2. Precompute arc-length in METRES (not degrees) - do this once per vehicle
 
 Change the per-vehicle build so `cum` is in metres and store a real speed. This replaces the
 `useEffect([residents, routePaths])` body.
@@ -96,7 +96,7 @@ function segMetres(a: [number, number], b: [number, number]): number {
   return Math.hypot(ex, ny);
 }
 
-// speed targets by context (m/s). 50 km/h ≈ 13.9, 40 ≈ 11.1, arterial residential ≈ 8–11.
+// speed targets by context (m/s). 50 km/h ≈ 13.9, 40 ≈ 11.1, arterial residential ≈ 8-11.
 // Oakville arterials ~50 km/h; we jitter per vehicle so a platoon isn't lockstep.
 const FREEFLOW_MPS: Record<Mode, number> = {
   car: 12.5, // ~45 km/h effective w/ signals
@@ -138,13 +138,13 @@ physical and comparable across modes.
 
 ---
 
-## 3. Sample position from arc-length, with the lane offset — rewritten `pointAt`
+## 3. Sample position from arc-length, with the lane offset - rewritten `pointAt`
 
 ```ts
 function pointAt(v: Vehicle): { pos: [number, number]; heading: number } {
   // clamp into [0,total); do NOT modulo-teleport mid-road (see §6 for wrap handling)
   const d = Math.min(Math.max(v.s, 0), v.totalM - 0.001);
-  // binary search the segment (cumM is sorted) — faster than the while-loop at 1500 veh
+  // binary search the segment (cumM is sorted) - faster than the while-loop at 1500 veh
   let lo = 1, hi = v.cumM.length - 1;
   while (lo < hi) { const mid = (lo + hi) >> 1; if (v.cumM[mid] < d) lo = mid + 1; else hi = mid; }
   const i = lo;
@@ -162,7 +162,7 @@ function pointAt(v: Vehicle): { pos: [number, number]; heading: number } {
 ```
 
 Heading now comes from the **segment** (stable), not from a tiny `f`-interpolated delta, which
-removes orientation jitter at segment joins — a big visual-realism fix.
+removes orientation jitter at segment joins - a big visual-realism fix.
 
 ---
 
@@ -261,7 +261,7 @@ cheapest first:
 
 ## 5. Time-of-day density + direction + speed
 
-One scalar `hour` (0–24) drives three things. Expose it in the store (a slider or auto-advancing
+One scalar `hour` (0-24) drives three things. Expose it in the store (a slider or auto-advancing
 clock reads great on stage).
 
 ```ts
@@ -278,16 +278,16 @@ function todProfile(hour: number) {
 }
 ```
 
-- **Density:** render only `Math.round(N_VEHICLES * demand)` vehicles. Do NOT rebuild the array —
+- **Density:** render only `Math.round(N_VEHICLES * demand)` vehicles. Do NOT rebuild the array -
   keep a stable `visibleCount` and only push the first `visibleCount` vehicles (your `s` seeds are
   already random, so the visible subset is spatially uniform). Hidden vehicles skip the follower
   loop too, saving CPU at midday.
 - **Direction:** assign `dir` once per vehicle from `reverseShare` using the per-id hash so it's
   stable within a phase (flipping `dir` every frame would teleport them). Re-assign only when the
   hour band changes (AM↔midday↔PM), and when you flip, set `v.s = v.totalM - v.s` so the vehicle
-  stays at the same physical point and just reverses — no jump.
+  stays at the same physical point and just reverses - no jump.
 - **Speed:** `todFactor` scales `baseMps` (done in §4 step 1). In rush hour cars crawl and queues
-  form naturally via the follower model — exactly the story your sim is telling.
+  form naturally via the follower model - exactly the story your sim is telling.
 
 Drive `hour` from the sim's departure windows for honesty, or auto-advance
 `hour = (hour + dt * 0.3) % 24` for a cinematic day/night loop during the pitch.
@@ -309,14 +309,14 @@ function wrapOrRecycle(v: Vehicle) {
 ```
 
 The origin is the resident's **home** (first polyline point), i.e. off in a neighbourhood, so a
-recycle pops in at the city edge, not in the camera centre — it reads as "another commuter
+recycle pops in at the city edge, not in the camera centre - it reads as "another commuter
 leaving home", not a teleport. If even that bothers you, hide a vehicle for ~1 s after wrap
 (`v.hidden = true; setTimeout`) and skip it in the render push. The mode-shift **wave** you
-already have is unaffected — it keys off screen distance to centre, independent of `s`.
+already have is unaffected - it keys off screen distance to centre, independent of `s`.
 
 ---
 
-## 7. 60 fps with 1000–1500 glTF instances
+## 7. 60 fps with 1000-1500 glTF instances
 
 The expensive thing is **not** the math (the whole follower pass is < 1 ms for 1500 veh); it's
 telling deck.gl to re-upload attributes and how you structure layers. Rules:
@@ -352,7 +352,7 @@ const carLayer = new ScenegraphLayer({
 });
 ```
 
-   With `data:{length}` you avoid allocating 1500 row objects per frame (which you do now — that's
+   With `data:{length}` you avoid allocating 1500 row objects per frame (which you do now - that's
    real GC pressure). If staying with object rows is simpler, at least **reuse** the row objects
    (keep them on the Vehicle and mutate `.position`/`.heading`) instead of `{...}` literals.
 
@@ -370,18 +370,18 @@ const useMesh = z >= 15.3;
    Also cull offscreen: compute the map bounds once per frame
    (`map.getBounds()`), and skip vehicles whose `pos` is outside a small padding. Offscreen
    vehicles still integrate `s` (so they're correct when they re-enter) but you don't push a
-   render row for them. At a tight street zoom this can cut rendered instances by 3–5×.
+   render row for them. At a tight street zoom this can cut rendered instances by 3-5×.
 
-4. **sizeMinPixels, not mesh inflation** — you already do this. Keep true scale; `sizeMinPixels`
+4. **sizeMinPixels, not mesh inflation** - you already do this. Keep true scale; `sizeMinPixels`
    keeps distant cars clickable/visible without lying about size.
 
-5. **One LightingEffect, `_animations` off** — you already do both. Playing glTF animations on
+5. **One LightingEffect, `_animations` off** - you already do both. Playing glTF animations on
    1500 instances would tank it.
 
 6. **Pickability cost:** picking 1500 meshes is fine on click (it's not per-frame), but if you see
    hitches, set `pickable` only on the mesh layers, not the far-dot layer.
 
-Budget sanity: follower math ~0.5–1 ms, attribute fill ~0.5 ms, GPU draw of ~500–900 visible
+Budget sanity: follower math ~0.5-1 ms, attribute fill ~0.5 ms, GPU draw of ~500-900 visible
 instanced glTFs with simple PBR ~a few ms on the Intel Arc. The three wins that matter most, in
 order: **(a) `data:{length}` + mutated typed arrays**, **(b) don't `new` layers every frame**,
 **(c) dot-LOD + viewport cull when zoomed out.**
@@ -399,19 +399,19 @@ order: **(a) `data:{length}` + mutated typed arrays**, **(b) don't `new` layers 
 5. Perf pass: create the 3 mesh layers once, feed `data:{length}` + typed arrays, add the
    dot-LOD + viewport cull (§7).
 
-Steps 1–3 alone (arc-length + car-following + lane offset) already deliver separated lanes,
-platoons, queues, slowing at ends, and zero overlap — the core of "real traffic". 4 adds the
+Steps 1-3 alone (arc-length + car-following + lane offset) already deliver separated lanes,
+platoons, queues, slowing at ends, and zero overlap - the core of "real traffic". 4 adds the
 rush-hour story that lands your sustainability pitch; 5 protects the frame rate on stage.
 
 ---
 
 ## 9. Notes / honesty for the pitch
 
-- Routes are **real osmnx drivable shortest paths** on the OSM network — say that; it's why cars
+- Routes are **real osmnx drivable shortest paths** on the OSM network - say that; it's why cars
   never clip buildings or water. The follower model is a **standard IDM** (cite: Treiber, Hennecke
-  & Helbing 2000, the textbook car-following model) run in arc-length — a legit "complexity" point
+  & Helbing 2000, the textbook car-following model) run in arc-length - a legit "complexity" point
   for the rubric, and defensible under Q&A ("what's AI vs math": this traffic is deterministic
   physics; the AI is the policy compiler / residents / autopilot).
 - Lane offset and drive-on-right are geometric, not from per-edge one-way tags, so a few two-way
-  centre-line cases won't be perfect — fine at this zoom; don't claim lane-accurate.
+  centre-line cases won't be perfect - fine at this zoom; don't claim lane-accurate.
 - Nothing here needs a paid API; it's all client-side off data you already generate. $0 intact.

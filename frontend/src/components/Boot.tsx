@@ -39,7 +39,7 @@ export default function Boot() {
         transition={{ delay: 0.5, duration: 0.8 }}
         className="mt-3 text-[13px] text-txt-dim"
       >
-        {bootError ? `Could not reach the simulation core — ${bootError}` : 'An AI digital twin of Oakville’s commute'}
+        {bootError ? `Could not reach the simulation core: ${bootError}` : 'An AI digital twin of Oakville’s commute'}
       </motion.div>
 
       <div className="mt-10 h-px w-40 overflow-hidden" style={{ background: 'var(--hairline)' }}>
