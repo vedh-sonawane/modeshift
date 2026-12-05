@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from './store';
 
 import Boot from './components/Boot';
-import MapView from './components/MapView';
+import Scene from './components/Scene';
 import CommandBar from './components/CommandBar';
 import HeroCO2 from './components/HeroCO2';
 import ModeBar from './components/ModeBar';
@@ -28,7 +28,7 @@ export default function App() {
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-base text-txt-primary">
-      <MapView />
+      <Scene />
 
       <AnimatePresence>
         {live && (

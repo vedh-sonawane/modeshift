@@ -132,6 +132,30 @@ async def health() -> dict:
             "has_key": config.HAS_KEY, "demo_mode": config.DEMO_MODE}
 
 
+@app.get("/api/tiles-token")
+async def tiles_token() -> dict:
+    """Resolve Google Photorealistic 3D Tiles (Cesium ion asset 2275207) server-side and
+    hand the client the ready Google root.json URL + attributions. Our ion token stays on
+    the server. enabled=false -> frontend uses the MapLibre OSM fallback."""
+    tok = config.CESIUM_ION_TOKEN
+    if not tok:
+        return {"enabled": False}
+    try:
+        import httpx
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            r = await client.get(
+                f"https://api.cesium.com/v1/assets/2275207/endpoint?access_token={tok}")
+            r.raise_for_status()
+            d = r.json()
+        url = (d.get("options") or {}).get("url") or d.get("url") or ""
+        attrib = []
+        for a in d.get("attributions", []):
+            attrib.append(a.get("html") or a.get("text") or "")
+        return {"enabled": bool(url), "url": url, "attributions": attrib}
+    except Exception as e:  # pragma: no cover
+        return {"enabled": False, "error": str(e)[:120]}
+
+
 # Serve the AI-painted assets (and manifest) at /assets.
 config.ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/assets", StaticFiles(directory=str(config.ASSETS_DIR)), name="assets")
