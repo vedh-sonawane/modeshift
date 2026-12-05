@@ -1,0 +1,5 @@
+2026/12/05-11:35:05.930 31bc Creating DB C:\Users\sonaw\Projects\modeshift\demo_cache\edgeprofile2\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/12/05-11:35:05.946 31bc Reusing MANIFEST C:\Users\sonaw\Projects\modeshift\demo_cache\edgeprofile2\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/12/05-11:35:09.056 e6c Level-0 table #5: started
+2026/12/05-11:35:09.064 e6c Level-0 table #5: 683284 bytes OK
+2026/12/05-11:35:09.067 e6c Delete type=0 #3
