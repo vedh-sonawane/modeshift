@@ -27,3 +27,4 @@ demo_cache/frontend.*
 demo_cache/pip_install.*
 demo_cache/comfy_server.*
 demo_cache/paint.*
+demo_cache/pup*
