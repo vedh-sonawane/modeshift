@@ -1,4 +1,4 @@
-# MODESHIFT — Build Brief for Claude Code
+# MODESHIFT - Build Brief for Claude Code
 
 You are building my hackathon project from scratch, today, solo. Read this whole file before writing any code, then make a short plan and start immediately. This project has to win 1st place. Treat every decision through that lens: does it work in the live demo, does it look stunning, does it score on the rubric.
 
@@ -20,16 +20,16 @@ You are building my hackathon project from scratch, today, solo. Read this whole
 - **Hackathon:** Hack the Ridge 2026, Iroquois Ridge High School, Oakville, Ontario. High school hackathon, ~12 hours.
 - **Theme (exact):** "City Sustainability: Build something that creates a greener future for our communities."
 - **Sponsors in the room:** Town of Oakville, Halton Environmental Network, Emkal (cloud/data-ownership security company), Shopify, TMU, Geotab, Deloitte, University of Waterloo. A tool that helps the Town of Oakville plan greener transport is directly on-theme for the people judging.
-- **Judging format:** Project Fair in the gym, 6:10–7:00 PM. I get **3.5 minutes to present + 1.5 minutes of judge Q&A**. Judges only award points for **objective evidence shown**, so everything impressive must be visible and working in the demo.
+- **Judging format:** Project Fair in the gym, 6:10-7:00 PM. I get **3.5 minutes to present + 1.5 minutes of judge Q&A**. Judges only award points for **objective evidence shown**, so everything impressive must be visible and working in the demo.
 - **Official rubric (100 pts):**
-  - Completeness 20 — top band = "ready for commercial product launch". Polish matters.
-  - Innovation 15 — top band = "not a descendant of existing technology".
-  - Theme Adjacency 15 — top band = "theme incorporated in all aspects of the project".
-  - Impact 10 — top band = "life or industry-transforming".
-  - Practical Viability 10 — top band = "clear capitalizable profitability".
-  - Complexity 10 — top band = "super complex".
+  - Completeness 20 - top band = "ready for commercial product launch". Polish matters.
+  - Innovation 15 - top band = "not a descendant of existing technology".
+  - Theme Adjacency 15 - top band = "theme incorporated in all aspects of the project".
+  - Impact 10 - top band = "life or industry-transforming".
+  - Practical Viability 10 - top band = "clear capitalizable profitability".
+  - Complexity 10 - top band = "super complex".
   - Pitch 10
-  - Workshop Attendance 5, Workshop Implementation 5 (one workshop must be visibly implemented: the backend is in **Python**, which covers the "Intro to Python" workshop; keeping everything synthetic/local with no personal data also ties to Emkal's data-ownership talk — mention this in the README).
+  - Workshop Attendance 5, Workshop Implementation 5 (one workshop must be visibly implemented: the backend is in **Python**, which covers the "Intro to Python" workshop; keeping everything synthetic/local with no personal data also ties to Emkal's data-ownership talk - mention this in the README).
 - **Design principle for judges:** they should clearly understand ~80% (AI simulates Oakville, you see pollution drop) and be amazed by ~20% they can't fully follow (calibrated discrete-choice model, LLM policy compiler, self-improving planning agent). The 20% must still be visibly working, never hand-waved.
 
 ---
@@ -46,7 +46,7 @@ The demo flow (build everything to serve this exact sequence):
 4. **Simulation runs:** every simulated resident re-decides how to commute. Particles recolour on the map in a staggered wave (cars turning into buses/bikes). The CO₂ counter rolls down. Mode-share bars morph. Equity panel shows who benefits by income band. Cost + payback estimate appears.
 5. **Click any particle → talk to that resident.** Each resident is a live AI character grounded in their simulated data (home, job, commute, income band, before/after choice probabilities). The judge can ask them questions. Their answers must stay consistent with the model's numbers.
 6. **Town Hall:** the 6 residents most affected (most helped + most hurt) debate the policy live, streamed. Their complaints are extracted as structured grievances.
-7. **Autopilot:** I give a goal ("cut commute emissions 20% for under $5M a year, without hurting low-income residents"). An agent loop proposes a policy → runs the simulation → reads results + grievances → revises → repeats 6–8 times, live on a timeline. It converges on the best plan. Final CO₂ number is the closing line of my pitch.
+7. **Autopilot:** I give a goal ("cut commute emissions 20% for under $5M a year, without hurting low-income residents"). An agent loop proposes a policy → runs the simulation → reads results + grievances → revises → repeats 6-8 times, live on a timeline. It converges on the best plan. Final CO₂ number is the closing line of my pitch.
 
 ---
 
@@ -64,17 +64,17 @@ The demo flow (build everything to serve this exact sequence):
 ## 4. Data (real wherever possible)
 
 1. **Oakville Transit GTFS** (official open feed, listed on MobilityDatabase as feed mdb-725 and on Transitland as `f-dpxr-oakvilletransit`; license via the Town of Oakville open data page). Download it, parse stops, routes, shapes, and compute route headways. Draw real routes on the map. Use stop locations for transit access times.
-2. **GO stations** serving Oakville (Oakville GO, Bronte GO, Appleby GO is in Burlington, Clarkson GO in Mississauga) — use real coordinates; GO Transit also publishes GTFS if needed.
-3. **Census:** Statistics Canada 2021 Census Profile for Oakville (Town, CSD) — commuting main mode shares, commute duration, commuting destination (within Oakville / other CSD), income distribution. Try to fetch the real numbers. If you cannot reach StatCan from here, STOP and ask me to look them up and paste them; do not invent them. Store in `data/census_oakville.json` with source URLs.
-4. **Neighbourhood zones:** ~8–10 polygons (Glen Abbey, Bronte, Old Oakville, Iroquois Ridge North/South, Joshua Creek, River Oaks, Uptown Core, Palermo/West Oak Trails, Clearview/College Park). Prefer real boundaries from OpenStreetMap via the free Overpass API; if unavailable, hand-draw approximate polygons and label them approximate.
+2. **GO stations** serving Oakville (Oakville GO, Bronte GO, Appleby GO is in Burlington, Clarkson GO in Mississauga) - use real coordinates; GO Transit also publishes GTFS if needed.
+3. **Census:** Statistics Canada 2021 Census Profile for Oakville (Town, CSD) - commuting main mode shares, commute duration, commuting destination (within Oakville / other CSD), income distribution. Try to fetch the real numbers. If you cannot reach StatCan from here, STOP and ask me to look them up and paste them; do not invent them. Store in `data/census_oakville.json` with source URLs.
+4. **Neighbourhood zones:** ~8-10 polygons (Glen Abbey, Bronte, Old Oakville, Iroquois Ridge North/South, Joshua Creek, River Oaks, Uptown Core, Palermo/West Oak Trails, Clearview/College Park). Prefer real boundaries from OpenStreetMap via the free Overpass API; if unavailable, hand-draw approximate polygons and label them approximate.
 5. **Emission factors** per passenger-km by mode (car, bus, GO train, bike, walk). Use a citable Canadian or widely used public source and record it in SOURCES.md. Show "estimate" labels.
 6. **Cost figures** for policy levers (bus service hours, bike lanes per km, parking pricing revenue) are rough estimates; label them as such, cite where possible.
 
 ---
 
-## 5. Simulation engine (the "20%" — make it real)
+## 5. Simulation engine (the "20%" - make it real)
 
-- **Synthetic population:** 3,000–5,000 residents. Each: home zone (point sampled inside polygon, weighted by zone population), work destination (within Oakville, Mississauga, Toronto, Burlington/Hamilton, others — weighted by census commuting destination), income band, car availability, departure time window, and distances. All synthetic: no real personal data exists anywhere in the system.
+- **Synthetic population:** 3,000-5,000 residents. Each: home zone (point sampled inside polygon, weighted by zone population), work destination (within Oakville, Mississauga, Toronto, Burlington/Hamilton, others - weighted by census commuting destination), income band, car availability, departure time window, and distances. All synthetic: no real personal data exists anywhere in the system.
 - **Level-of-service per resident per mode:** car (distance × circuity factor / speed + parking cost + operating cost/km), local bus (walk to nearest real GTFS stop + wait = headway/2 + in-vehicle time + transfer penalty + fare), GO train for Toronto/Mississauga commuters (access + wait + ride + fare), bike (distance / speed, penalty above ~8 km, bonus on bike-lane corridors), walk (distance / speed, only viable under ~3 km).
 - **Mode choice: multinomial logit.** Utility_m = ASC_m + β_ivt·IVT + β_wait·wait + β_access·walk_access + β_cost·cost/income_scale (+ mode-specific terms). Use reasonable literature-style coefficients, documented in code with a note that they are assumptions.
 - **Calibration:** iteratively adjust ASCs (ASC_m += ln(target_share_m / predicted_share_m)) until baseline mode shares match the census. Show a **Calibration panel** in the UI: census target vs model output per mode. This is our strongest "objective evidence".
@@ -98,12 +98,12 @@ Each lever has a documented mapping to level-of-service changes and a cost estim
 
 1. **Policy compiler** (above). Fast, strict JSON.
 2. **Resident chat:** persona system prompt built from the resident's record + before/after probabilities + which levers affected them. They speak like real people, briefly, in first person, and never contradict their numbers. Streaming.
-3. **Town Hall:** select the 3 most helped + 3 most hurt residents (largest change in utility/generalized cost, ensure income diversity). Stream a debate (~8–12 turns). Then extract `grievances[]` as structured JSON (who, what problem, what fix they want).
-4. **Autopilot agent:** inputs = goal text, budget, equity constraint. Loop 6–8 iterations: Claude proposes levers (with reasoning), engine scores it (CO₂ cut, cost, equity penalty), Claude sees full history + latest grievances, revises. Stream each iteration to a timeline: node per attempt with CO₂ saved, cost, score, and a one-line rationale. Highlight the best plan; "Apply" button loads it onto the map.
+3. **Town Hall:** select the 3 most helped + 3 most hurt residents (largest change in utility/generalized cost, ensure income diversity). Stream a debate (~8-12 turns). Then extract `grievances[]` as structured JSON (who, what problem, what fix they want).
+4. **Autopilot agent:** inputs = goal text, budget, equity constraint. Loop 6-8 iterations: Claude proposes levers (with reasoning), engine scores it (CO₂ cut, cost, equity penalty), Claude sees full history + latest grievances, revises. Stream each iteration to a timeline: node per attempt with CO₂ saved, cost, score, and a one-line rationale. Highlight the best plan; "Apply" button loads it onto the map.
 
 ---
 
-## 7. Design — NO COMPROMISE
+## 7. Design - NO COMPROMISE
 
 This must look like the most expensive product in the building, like a mission-control system a city would pay six figures for, not a student dashboard. Specific direction:
 
@@ -120,24 +120,24 @@ This must look like the most expensive product in the building, like a mission-c
   - Town Hall: full-width overlay with portraits as abstract generated avatars (initials/geometric, not photos), speaking indicator, streamed transcript, grievances chips extracted at the end.
 - **Typography:** one sharp grotesk for UI (e.g. Inter Tight, Geist, or Space Grotesk) + a monospace for all numbers and data labels (e.g. JetBrains Mono / Geist Mono). Tight letter-spacing on headings, small caps-style labels for HUD sections.
 - **Motion:** everything eases (no instant jumps), numbers count, panels slide, but keep it tasteful and 60 fps. Respect performance: if particles drop frames, reduce count or trail length.
-- **Responsiveness:** optimised for a 13–16" laptop screen at the project fair. Must look perfect at 1440×900 and 1920×1080.
+- **Responsiveness:** optimised for a 13-16" laptop screen at the project fair. Must look perfect at 1440×900 and 1920×1080.
 - After building the UI, screenshot it (or ask me to) and critique it ruthlessly against this section. Iterate until it would make judges stop walking.
 
 ---
 
-## 8. Build order (with time boxes — protect the deadline)
+## 8. Build order (with time boxes - protect the deadline)
 
 Commit + push after each step.
 
-1. **10:15–10:45** Repo, backend + frontend scaffolds, dark 3D map of Oakville rendering, README skeleton.
-2. **10:45–11:45** Data: GTFS parsed + routes drawn; zones; census JSON (ask me if blocked); synthetic population; particles flowing on map.
-3. **11:45–1:00** Mode-choice engine + calibration panel + CO₂ outputs; right-panel HUD with live counter.
-4. **1:00–2:00** Policy compiler + apply policy → ripple recolour + animated metrics + equity + cost.
-5. **2:00–2:45** Resident click → dossier + streaming chat.
-6. **2:45–3:30** Town Hall + grievance extraction.
-7. **3:30–4:30** Autopilot agent + timeline + Apply best plan.
-8. **4:30–5:00** Boot sequence, design polish pass, demo cache recording of the full scripted demo, bug fixes.
-9. **5:00–5:15** Final README (what it does, how it works, model + calibration explanation, data sources, architecture diagram in Mermaid, workshop implementation note, run instructions, screenshots), push, and draft my Devpost text (Inspiration / What it does / How we built it / Challenges / Accomplishments / What we learned / What's next) in `DEVPOST.md`.
+1. **10:15-10:45** Repo, backend + frontend scaffolds, dark 3D map of Oakville rendering, README skeleton.
+2. **10:45-11:45** Data: GTFS parsed + routes drawn; zones; census JSON (ask me if blocked); synthetic population; particles flowing on map.
+3. **11:45-1:00** Mode-choice engine + calibration panel + CO₂ outputs; right-panel HUD with live counter.
+4. **1:00-2:00** Policy compiler + apply policy → ripple recolour + animated metrics + equity + cost.
+5. **2:00-2:45** Resident click → dossier + streaming chat.
+6. **2:45-3:30** Town Hall + grievance extraction.
+7. **3:30-4:30** Autopilot agent + timeline + Apply best plan.
+8. **4:30-5:00** Boot sequence, design polish pass, demo cache recording of the full scripted demo, bug fixes.
+9. **5:00-5:15** Final README (what it does, how it works, model + calibration explanation, data sources, architecture diagram in Mermaid, workshop implementation note, run instructions, screenshots), push, and draft my Devpost text (Inspiration / What it does / How we built it / Challenges / Accomplishments / What we learned / What's next) in `DEVPOST.md`.
 
 **If behind schedule, cut in this order:** zone breakdown → cost/payback detail → Town Hall (keep grievances simple) → boot sequence polish. **Never cut:** the map + particles, policy compiler → recolour, the CO₂ counter, resident chat, Autopilot.
 

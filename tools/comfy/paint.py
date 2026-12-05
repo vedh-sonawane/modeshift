@@ -1,5 +1,5 @@
 """
-MODESHIFT — headless ComfyUI FLUX-schnell (GGUF) asset painter for the Intel Arc GPU.
+MODESHIFT - headless ComfyUI FLUX-schnell (GGUF) asset painter for the Intel Arc GPU.
 
 Drives the already-running ComfyUI server (http://127.0.0.1:8188) over its HTTP API:
 builds a FLUX-schnell GGUF graph, queues one prompt per asset, polls /history, and
@@ -46,7 +46,7 @@ def avatar(i: int, accent: str, descriptor: str):
             f"premium generative identity art, matte, {STYLE}")
 
 ASSETS = []
-# 1) Boot cinematic — the camera fly-in backdrop over the lake.
+# 1) Boot cinematic - the camera fly-in backdrop over the lake.
 ASSETS.append(("boot_lake", "boot_lake",
     "aerial night view flying low over a vast dark lake toward a luminous lakeside town, "
     "glowing transit arteries threading through the grid, cold teal and amber city light, "
@@ -54,7 +54,7 @@ ASSETS.append(("boot_lake", "boot_lake",
 ASSETS.append(("boot_grid", "boot_grid",
     "top-down abstract map of a coastal town at night, thin luminous road network, "
     "glowing nodes, dark cartographic data-viz, subtle contour lines, " + STYLE, (1024, 1024)))
-# 2) Resident avatars — 12 archetypes, mode-accent coloured, abstract (never photos).
+# 2) Resident avatars - 12 archetypes, mode-accent coloured, abstract (never photos).
 RESIDENTS = [
     "young commuter", "office worker", "retiree", "student", "parent", "nurse",
     "tradesperson", "teacher", "small-business owner", "tech worker",

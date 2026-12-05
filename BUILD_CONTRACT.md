@@ -1,16 +1,16 @@
-# MODESHIFT — BUILD CONTRACT (read before writing any code)
+# MODESHIFT - BUILD CONTRACT (read before writing any code)
 
 This is the shared interface spec so independently-built modules integrate on the first try.
-The product vision is in `CLAUDE.md` — read §7 (design) and §5 (simulation) especially.
+The product vision is in `CLAUDE.md` - read §7 (design) and §5 (simulation) especially.
 **Design mandate: this must look like a six-figure municipal mission-control system, NOT a
 student dashboard or a default Tailwind/shadcn template. Dark, cinematic, precise.**
 
 ## Repo layout
 ```
 backend/app/
-  config.py          # DONE — MODEL const, paths, DEMO_MODE, COMFY_URL, N_RESIDENTS
-  schemas.py         # DONE — Mode, IncomeBand, Resident, Policy+Levers, SimResult, etc.
-  ai/claude_client.py# DONE — complete_json(), stream_text(), complete_text() w/ demo cache
+  config.py          # DONE - MODEL const, paths, DEMO_MODE, COMFY_URL, N_RESIDENTS
+  schemas.py         # DONE - Mode, IncomeBand, Resident, Policy+Levers, SimResult, etc.
+  ai/claude_client.py# DONE - complete_json(), stream_text(), complete_text() w/ demo cache
   data/emission_factors.json # DONE
   data_loaders/loaders.py    # load gtfs/census/zones/go/emissions -> typed python
   sim/population.py          # build_population() -> list[Resident]
@@ -93,7 +93,7 @@ async def extract_grievances(transcript, participants) -> list[Grievance]
 async def stream_autopilot(simulator, goal, budget_annual, protect_low_income) -> AsyncIterator[dict]
 ```
 
-## Simulation requirements (the scored "20%", make it real — CLAUDE.md §5)
+## Simulation requirements (the scored "20%", make it real - CLAUDE.md §5)
 - Synthetic pop N=4000, deterministic (seed=42). No real personal data anywhere.
 - Multinomial logit mode choice. Utility_m = ASC_m + β_ivt·IVT + β_wait·wait + β_access·access
   + β_cost·(cost/income_scale) + mode terms. Literature-style β, documented in code as assumptions.
@@ -102,7 +102,7 @@ async def stream_autopilot(simulator, goal, budget_annual, protect_low_income) -
   generalized cost (equity), annual policy cost estimate, cost per tonne CO2 saved.
 - Lever→level-of-service mapping documented per lever with a cost estimate. Label estimates.
 
-## DESIGN TOKENS (frontend — use these EXACTLY, same palette everywhere)
+## DESIGN TOKENS (frontend - use these EXACTLY, same palette everywhere)
 ```
 Base bg:        #05070A (near-black, never pure #000)
 Panel:          rgba(14,18,24,0.72) + backdrop-blur, 1px border rgba(255,255,255,0.08)
@@ -111,12 +111,12 @@ Text primary:   #E6EDF3   secondary: #8B98A8   dim: #55606E
 Mode palette (map + charts + legend, identical to schemas MODE_COLORS):
   car  #FF8A4C   bus #3CDCF0   go #A878FF   bike #B0F050   walk #E2E8F0
 Positive/good: #3CDCF0 (cyan)   Warning/bad: #FF8A4C (amber)   CO2-down: lime
-Fonts (bundle via @fontsource — NO external CDN, demo must work offline):
+Fonts (bundle via @fontsource - NO external CDN, demo must work offline):
   UI:      "Space Grotesk" (@fontsource-variable/space-grotesk)
   Numbers/labels/mono: "JetBrains Mono" (@fontsource-variable/jetbrains-mono)
   Headings: tight letter-spacing (-0.02em). HUD section labels: 11px, uppercase, letter-spacing 0.12em, dim.
 Numbers: ALWAYS tabular mono (font-variant-numeric: tabular-nums), animated count/roll.
-Motion:  everything eases (cubic-bezier(0.22,1,0.36,1)), 180–420ms; panels slide+fade in;
+Motion:  everything eases (cubic-bezier(0.22,1,0.36,1)), 180-420ms; panels slide+fade in;
          numbers roll; NO instant jumps; 60fps. framer-motion.
 Map:     CARTO Dark Matter style https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json
          (free, no key). pitch ~50°, slight bearing, Lake Ontario in frame. Attribution required.
@@ -124,7 +124,7 @@ Particles: deck.gl TripsLayer, thousands of commuters along home->work, fading t
          coloured by mode. On policy apply: staggered recolour ripple outward from affected corridor.
 NO: purple "AI" gradients, emojis, cartoonish gradients, generic card grids, default component library look.
 ```
-Center of the map is sacred — HUD panels float at edges, never cover it.
+Center of the map is sacred - HUD panels float at edges, never cover it.
 
 ## Frontend deps (package.json)
 react, react-dom, maplibre-gl, deck.gl (@deck.gl/core @deck.gl/layers @deck.gl/react @deck.gl/geo-layers),

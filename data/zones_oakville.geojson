@@ -1,0 +1,362 @@
+{
+  "type": "FeatureCollection",
+  "_meta": {
+    "retrieved": "2026-12-05",
+    "note": "All polygons are APPROXIMATE (properties.approximate=true). OpenStreetMap had no neighbourhood/suburb polygons or admin_level 9/10 boundaries for Oakville on 2026-12-05 (Overpass queries returned 0 elements). Rectangles are derived from each neighbourhood's rough extent using major Oakville roads, Sixteen Mile Creek, the QEW and the Lake Ontario shore. Use for visualization only; replace with official Town of Oakville GIS boundaries if higher fidelity is needed.",
+    "overpass_endpoint_used": "https://overpass.osm.ch/api/interpreter",
+    "real_boundaries_found": 0,
+    "approximate_boundaries": 10
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bronte",
+        "approximate": true,
+        "source": "MODESHIFT approximate bounding area (not an official boundary)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.73,
+              43.39
+            ],
+            [
+              -79.705,
+              43.39
+            ],
+            [
+              -79.705,
+              43.42
+            ],
+            [
+              -79.73,
+              43.42
+            ],
+            [
+              -79.73,
+              43.39
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Glen Abbey",
+        "approximate": true,
+        "source": "MODESHIFT approximate bounding area (not an official boundary)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.71,
+              43.428
+            ],
+            [
+              -79.68,
+              43.428
+            ],
+            [
+              -79.68,
+              43.47
+            ],
+            [
+              -79.71,
+              43.47
+            ],
+            [
+              -79.71,
+              43.428
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "West Oak Trails / Palermo",
+        "approximate": true,
+        "source": "MODESHIFT approximate bounding area (not an official boundary)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.76,
+              43.43
+            ],
+            [
+              -79.71,
+              43.43
+            ],
+            [
+              -79.71,
+              43.48
+            ],
+            [
+              -79.76,
+              43.48
+            ],
+            [
+              -79.76,
+              43.43
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Old Oakville",
+        "approximate": true,
+        "source": "MODESHIFT approximate bounding area (not an official boundary)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.685,
+              43.435
+            ],
+            [
+              -79.655,
+              43.435
+            ],
+            [
+              -79.655,
+              43.47
+            ],
+            [
+              -79.685,
+              43.47
+            ],
+            [
+              -79.685,
+              43.435
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "College Park / Clearview",
+        "approximate": true,
+        "source": "MODESHIFT approximate bounding area (not an official boundary)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.705,
+              43.455
+            ],
+            [
+              -79.675,
+              43.455
+            ],
+            [
+              -79.675,
+              43.485
+            ],
+            [
+              -79.705,
+              43.485
+            ],
+            [
+              -79.705,
+              43.455
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "River Oaks",
+        "approximate": true,
+        "source": "MODESHIFT approximate bounding area (not an official boundary)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.7,
+              43.47
+            ],
+            [
+              -79.67,
+              43.47
+            ],
+            [
+              -79.67,
+              43.5
+            ],
+            [
+              -79.7,
+              43.5
+            ],
+            [
+              -79.7,
+              43.47
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Uptown Core",
+        "approximate": true,
+        "source": "MODESHIFT approximate bounding area (not an official boundary)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.68,
+              43.465
+            ],
+            [
+              -79.655,
+              43.465
+            ],
+            [
+              -79.655,
+              43.49
+            ],
+            [
+              -79.68,
+              43.49
+            ],
+            [
+              -79.68,
+              43.465
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Iroquois Ridge South",
+        "approximate": true,
+        "source": "MODESHIFT approximate bounding area (not an official boundary)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.67,
+              43.455
+            ],
+            [
+              -79.635,
+              43.455
+            ],
+            [
+              -79.635,
+              43.485
+            ],
+            [
+              -79.67,
+              43.485
+            ],
+            [
+              -79.67,
+              43.455
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Iroquois Ridge North",
+        "approximate": true,
+        "source": "MODESHIFT approximate bounding area (not an official boundary)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.675,
+              43.48
+            ],
+            [
+              -79.635,
+              43.48
+            ],
+            [
+              -79.635,
+              43.51
+            ],
+            [
+              -79.675,
+              43.51
+            ],
+            [
+              -79.675,
+              43.48
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Joshua Creek",
+        "approximate": true,
+        "source": "MODESHIFT approximate bounding area (not an official boundary)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.645,
+              43.455
+            ],
+            [
+              -79.615,
+              43.455
+            ],
+            [
+              -79.615,
+              43.49
+            ],
+            [
+              -79.645,
+              43.49
+            ],
+            [
+              -79.645,
+              43.455
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

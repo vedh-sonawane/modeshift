@@ -1,6 +1,6 @@
 """
-Shared data contracts for MODESHIFT. Every module — sim engine, AI features,
-API layer, and (mirrored in TS) the frontend — speaks these types.
+Shared data contracts for MODESHIFT. Every module - sim engine, AI features,
+API layer, and (mirrored in TS) the frontend - speaks these types.
 
 Mode palette (used EVERYWHERE: map, charts, legend):
   car = warm amber/red | bus = cyan | go = violet | bike = acid lime | walk = soft white
@@ -33,14 +33,14 @@ MODE_COLORS: dict[str, list[int]] = {
 
 class IncomeBand(str, Enum):
     LOW = "low"          # < $50k household
-    MID = "mid"          # $50k–$100k
-    HIGH = "high"        # $100k–$150k
+    MID = "mid"          # $50k-$100k
+    HIGH = "high"        # $100k-$150k
     VHIGH = "vhigh"      # > $150k
 
 
 # ---- Synthetic resident ----------------------------------------------------
 class Resident(BaseModel):
-    """One synthetic commuter. No real personal data — all sampled from census
+    """One synthetic commuter. No real personal data - all sampled from census
     distributions. See sim/population.py for how each field is generated."""
     id: int
     home_zone: str
@@ -136,7 +136,7 @@ class SimResult(BaseModel):
     equity: list[EquityRow] = Field(default_factory=list)
     annual_cost_dollars: float = 0.0         # estimated annual policy cost
     cost_per_tonne: Optional[float] = None   # $ / tonne CO2 saved (None if no saving)
-    is_estimate: bool = True                 # cost/emissions are estimates — show label
+    is_estimate: bool = True                 # cost/emissions are estimates - show label
 
 
 class CalibrationRow(BaseModel):

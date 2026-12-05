@@ -1,0 +1,249 @@
+/* ============================================================================
+   MODESHIFT - design system
+   Dark cinematic mission-control. Tokens are the single source of truth and
+   mirror BUILD_CONTRACT.md "DESIGN TOKENS" + schemas.py MODE_COLORS verbatim.
+   Fonts bundled via @fontsource (NO external CDN - demo must run offline).
+   ========================================================================== */
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ---- surfaces ---------------------------------------------------------- */
+  --base: #05070a;
+  --panel: rgba(14, 18, 24, 0.72);
+  --panel-solid: #0e1218;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.14);
+
+  /* ---- text -------------------------------------------------------------- */
+  --text-primary: #e6edf3;
+  --text-secondary: #8b98a8;
+  --text-dim: #55606e;
+
+  /* ---- mode palette (identical everywhere) ------------------------------- */
+  --mode-car: #ff8a4c; /* warm amber */
+  --mode-bus: #3cdcf0; /* cyan */
+  --mode-go: #a878ff; /* violet */
+  --mode-bike: #b0f050; /* acid lime */
+  --mode-walk: #e2e8f0; /* soft white */
+
+  /* ---- semantic ---------------------------------------------------------- */
+  --good: #3cdcf0;
+  --warn: #ff8a4c;
+  --co2-down: #b0f050;
+
+  /* ---- glow -------------------------------------------------------------- */
+  --glow-cyan: rgba(60, 220, 240, 0.1);
+
+  /* ---- motion ------------------------------------------------------------ */
+  --ease-shift: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 280ms;
+  --dur-slow: 420ms;
+
+  /* ---- type -------------------------------------------------------------- */
+  --font-ui: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  color-scheme: dark;
+}
+
+/* ---- base ---------------------------------------------------------------- */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--base);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-feature-settings: 'ss01' on, 'cv01' on;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow: hidden; /* full-bleed map app */
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    margin: 0;
+  }
+  /* numeric data is always tabular mono */
+  .num,
+  tt {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+  ::selection {
+    background: rgba(60, 220, 240, 0.25);
+    color: #fff;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--hairline-strong);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ---- components / utilities --------------------------------------------- */
+@layer components {
+  /* Glass HUD panel - thin hairline, blur, soft depth. */
+  .glass {
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  }
+  .glass-active {
+    border-color: rgba(60, 220, 240, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 0 0 1px rgba(60, 220, 240, 0.14),
+      0 24px 60px -20px rgba(0, 0, 0, 0.85),
+      0 0 40px -8px var(--glow-cyan);
+  }
+
+  /* HUD section label - 11px uppercase tracked dim caps. */
+  .hud-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  /* Big tabular readout number. */
+  .readout {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  /* Fine corner tick decoration for HUD frames. */
+  .tick-frame {
+    position: relative;
+  }
+  .tick-frame::before,
+  .tick-frame::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: var(--hairline-strong);
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+  }
+  .tick-frame::before {
+    top: 7px;
+    left: 7px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+  .tick-frame::after {
+    bottom: 7px;
+    right: 7px;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .ease-shift {
+    transition-timing-function: var(--ease-shift);
+  }
+  .text-dim {
+    color: var(--text-dim);
+  }
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+  /* faint scanline/grid overlay used behind the boot sequence */
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+}
+
+/* ---- keyframes ----------------------------------------------------------- */
+@keyframes shift-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes shift-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes shift-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  52% {
+    opacity: 1;
+  }
+}
+
+.anim-pulse {
+  animation: shift-pulse 2.4s var(--ease-shift) infinite;
+}
+.anim-flicker {
+  animation: shift-flicker 4s steps(1) infinite;
+}
+
+/* MapLibre attribution - keep required, style to match the HUD. */
+.maplibregl-ctrl-attrib,
+.maplibregl-ctrl-attrib a {
+  background: rgba(5, 7, 10, 0.55) !important;
+  color: var(--text-dim) !important;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
