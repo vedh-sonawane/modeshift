@@ -1,0 +1,44 @@
+{
+"result": {
+"title": "Cut Car Emissions Package",
+"summary": "A broad mode-shift package to reduce car emissions: a $10 downtown congestion charge, higher GO station parking prices, 15-minute Lakeshore West GO service, 10-minute Trafalgar buses, protected bike lanes on Lakeshore and Speers, and a $500 e-bike subsidy.",
+"levers": [
+{
+"type": "congestion_charge",
+"charge_dollars": 10,
+"location": "downtown"
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 12
+},
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 10
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Speers"
+],
+"zones_affected": [
+"downtown",
+"south_oakville",
+"central_oakville"
+]
+},
+{
+"type": "ebike_subsidy",
+"amount_dollars": 500
+}
+]
+}
+}

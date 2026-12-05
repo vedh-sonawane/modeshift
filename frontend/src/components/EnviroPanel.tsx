@@ -31,10 +31,10 @@ export default function EnviroPanel() {
           style={{ background: 'rgba(6,9,14,0.6)', color: '#dfe3e8' }}>
           AI-painted projection · Intel Arc
         </div>
-        {policy && (
+        {policy && delta !== 0 && (
           <div className="absolute bottom-2 right-2.5 rounded-md px-2 py-1 text-[11px] font-semibold num"
-            style={{ background: 'rgba(6,9,14,0.65)', color: t > 0.05 ? '#5fd39a' : '#cfd4db' }}>
-            {Math.round(t * 100)}% cleaner
+            style={{ background: 'rgba(6,9,14,0.65)', color: delta < 0 ? '#5fd39a' : '#ff9a8f' }}>
+            {delta < 0 ? '↓' : '↑'} {Math.abs(delta).toFixed(1)}% commute CO₂
           </div>
         )}
       </div>

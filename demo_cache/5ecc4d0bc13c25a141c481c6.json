@@ -1,0 +1,23 @@
+{
+"result": {
+"title": "More GO Trains and Costlier Car Travel",
+"summary": "Increase Lakeshore West GO train frequency to every 15 minutes and make driving more expensive by raising GO station parking to $15/day and adding a $10 downtown congestion charge (car costs modeled via parking price and congestion charge levers).",
+"levers": [
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 15
+},
+{
+"type": "congestion_charge",
+"charge_dollars": 10,
+"location": "downtown"
+}
+]
+}
+}

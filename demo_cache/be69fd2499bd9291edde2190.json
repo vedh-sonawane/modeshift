@@ -1,0 +1,23 @@
+{
+"result": {
+"title": "Cheaper Driving via Lower Parking Costs",
+"summary": "Car ownership and purchase prices aren't a lever in the model, so this is mapped to the closest one, cutting daily parking prices at GO stations, downtown and employment areas to lower the cost of driving.",
+"levers": [
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 2
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 4
+},
+{
+"type": "parking_price",
+"location": "employment",
+"price_per_day": 2
+}
+]
+}
+}

@@ -1,0 +1,25 @@
+{
+"result": {
+"title": "More Bikes in Oakville",
+"summary": "Interpreting 'add more bikes' as increasing cycling uptake, this adds protected bike lanes on Lakeshore, Speers, and Kerr and a $500 e-bike purchase subsidy, since bike-share fleets aren't a supported lever.",
+"levers": [
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Speers",
+"Kerr"
+],
+"zones_affected": [
+"Downtown Oakville",
+"Kerr Village",
+"Bronte"
+]
+},
+{
+"type": "ebike_subsidy",
+"amount_dollars": 500
+}
+]
+}
+}

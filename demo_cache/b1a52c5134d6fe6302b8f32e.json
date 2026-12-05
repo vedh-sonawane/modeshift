@@ -1,0 +1,12 @@
+{
+"result": {
+"title": "Electrify Personal Travel (Closest Match)",
+"summary": "Fleet-wide electric car conversion isn't a supported lever, so this is mapped to the closest one, an e-bike subsidy of $1,000 per person that shifts short car trips to electric travel.",
+"levers": [
+{
+"type": "ebike_subsidy",
+"amount_dollars": 1000
+}
+]
+}
+}

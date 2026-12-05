@@ -1,0 +1,17 @@
+{
+"result": {
+"title": "Mandatory Electric Vehicle Transition (Proxy)",
+"summary": "The twin can't model a ban on gas-powered cars or vehicle fuel type, so this is approximated as a town-wide congestion charge on driving paired with an e-bike subsidy to push trips toward electric options.",
+"levers": [
+{
+"type": "congestion_charge",
+"charge_dollars": 5,
+"location": "all"
+},
+{
+"type": "ebike_subsidy",
+"amount_dollars": 500
+}
+]
+}
+}

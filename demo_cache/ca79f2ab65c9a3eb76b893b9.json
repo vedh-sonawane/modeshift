@@ -1,0 +1,28 @@
+{
+"result": {
+"title": "Free Low-Income Transit, Lakeshore Bike Lanes & 2-Day Remote Work",
+"summary": "Make transit free for low-income residents, add bike lanes along Lakeshore, and enable remote work two days per week.",
+"levers": [
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore"
+],
+"zones_affected": [
+"Lakeshore",
+"Downtown Oakville",
+"Bronte"
+]
+},
+{
+"type": "remote_work",
+"days_per_week": 2
+}
+]
+}
+}

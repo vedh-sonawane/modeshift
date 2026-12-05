@@ -14,7 +14,10 @@ const N_VEHICLES = 900;
 const terrainExt = new TerrainExtension();   // drape vehicles onto the real 3D-tile surface
 
 const MODEL: Record<string, string> = { car: '/models/car.glb', bus: '/models/bus.glb', go: '/models/train.glb' };
-const SIZE: Record<string, number> = { car: 1.07, bus: 0.0764, go: 0.226 };   // true metres (getScale)
+// getScale factors. Models are boxy (bus 157x50x49, train 115x42x26 units); uniform scale by
+// longest axis over-inflates width/height, so factors are tuned to realistic cross-sections:
+// car ~4.5m, bus ~8m long / 2.5m wide / 2.5m tall, train ~8.3m long / 3m tall (no giant blocks).
+const SIZE: Record<string, number> = { car: 1.07, bus: 0.051, go: 0.072 };
 const SPEED_UPS: Record<Mode, number> = { car: 0.0028, bus: 0.0022, go: 0.0044, bike: 0.0017, walk: 0.0011 };
 const CAR_PALETTE: { p: number; rgb: number[] }[] = [
   { p: 0.26, rgb: [237, 237, 235] }, { p: 0.23, rgb: [21, 23, 26] }, { p: 0.23, rgb: [110, 114, 119] },
@@ -27,7 +30,7 @@ function carColorFor(id: number): number[] {
   const j = (k: number) => Math.max(0, Math.min(255, base[k] + (Math.floor(Math.abs(Math.sin(id * (k + 3) * 12.9)) * 12) - 6)));
   return [j(0), j(1), j(2)];
 }
-const BUS_COLOR = [242, 243, 243], GO_COLOR = [20, 118, 74];
+const BUS_COLOR = [22, 170, 128], GO_COLOR = [20, 118, 74];   // Oakville Transit teal-green; GO forest green
 const MODEL_FORWARD_OFFSET = 90;
 const bearingToYaw = (bearing: number) => 90 - bearing + MODEL_FORWARD_OFFSET;
 
@@ -75,9 +78,14 @@ export default function PhotorealMap({ url }: { url: string }) {
   useEffect(() => {
     if (!residents.length) return;
     const rp = routePaths || {};
-    vehRef.current = residents.slice(0, N_VEHICLES).map((r) => {
+    // only residents with a real road polyline spawn a vehicle, so every vehicle rides an
+    // actual street (no straight lines crossing yards, buildings or rooftops)
+    const onRoad = residents.filter((r) => {
       const road = rp[r.route] as [number, number][] | undefined;
-      const pts: [number, number][] = road && road.length > 1 ? [r.home, ...road] : [r.home, r.work];
+      return road && road.length > 1;
+    }).slice(0, N_VEHICLES);
+    vehRef.current = onRoad.map((r) => {
+      const pts = rp[r.route] as [number, number][];
       const cum = [0];
       for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
       const total = cum[cum.length - 1] || 1;
@@ -136,7 +144,7 @@ export default function PhotorealMap({ url }: { url: string }) {
       }
       const onClick = (info: { object?: { id: number } }) => { if (info.object) selectResident(info.object.id); };
       const vehLayer = (mode: string, data: unknown[]) => new ScenegraphLayer({
-        id: `veh-${mode}`, data, scenegraph: MODEL[mode], sizeScale: 1, sizeMinPixels: mode === 'car' ? 6 : 9,
+        id: `veh-${mode}`, data, scenegraph: MODEL[mode], sizeScale: 1, sizeMinPixels: mode === 'car' ? 3.5 : mode === 'bus' ? 4 : 5,
         _lighting: 'pbr', _animations: { '*': { playing: false } },
         getPosition: (d: { position: [number, number] }) => d.position,
         getOrientation: (d: { heading: number }) => [0, bearingToYaw(d.heading), 90],
@@ -162,6 +170,8 @@ export default function PhotorealMap({ url }: { url: string }) {
         viewState={viewState as never}
         onViewStateChange={(e: { viewState: Record<string, unknown> }) => setViewState(e.viewState)}
         effects={[lighting]}
+        pickingRadius={14}
+        getCursor={({ isHovering }: { isHovering: boolean }) => (isHovering ? 'pointer' : 'grab')}
         layers={[tiles, ...vehLayers] as never}
       />
       <div style={{ position: 'absolute', bottom: 3, right: 10, font: '10px/1.3 system-ui', color: 'rgba(255,255,255,0.8)', textShadow: '0 1px 2px rgba(0,0,0,0.9)', pointerEvents: 'none', maxWidth: '60vw', textAlign: 'right' }}>

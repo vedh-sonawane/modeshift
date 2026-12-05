@@ -19,6 +19,10 @@ UNET, T5, CLIP_L, VAE = "flux1-schnell-Q5_K_S.gguf", "t5-v1_1-xxl-encoder-Q5_K_M
 
 STYLE = ("cinematic, photoreal painterly, golden hour, highly detailed, atmospheric, "
          "no text, no watermark")
+# policy pop-ups: hand-drawn editorial illustration (NOT photoreal)
+ILLO = ("loose editorial illustration, hand-drawn ink and watercolour, bold confident strokes, "
+        "soft limited palette, clean off-white background, iconographic, minimal, flat, "
+        "poster art, no text, no watermark")
 
 ASSETS = [
     # environment panel: the same lakeside town, polluted -> clean (crossfaded live by CO2)
@@ -27,16 +31,15 @@ ASSETS = [
     ("env_after", "aerial view of the same Canadian lakeside town with crystal clear blue sky, "
      "lush green tree-lined streets, people biking and walking, calm clean streets, hopeful, "
      "vibrant, " + STYLE, (1216, 704)),
-    # per-policy pop-up cards (appear briefly when a matching lever is applied)
-    ("policy_bike", "a protected green bike lane on a sunny tree-lined street, a cyclist, "
-     "fresh and hopeful, " + STYLE, (768, 768)),
-    ("policy_bus", "a sleek modern electric city bus on a leafy street, clean, sunny, " + STYLE, (768, 768)),
-    ("policy_go", "a green and white GO commuter train arriving at a station platform, " + STYLE, (768, 768)),
-    ("policy_parking", "a downtown parking meter with cars and a price sign, urban, " + STYLE, (768, 768)),
-    ("policy_congestion", "a downtown street with an overhead congestion-charge toll gantry, " + STYLE, (768, 768)),
-    ("policy_walk", "a wide sunny sidewalk with pedestrians, benches and street trees, " + STYLE, (768, 768)),
-    ("policy_ebike", "a person riding an e-bike up a hill effortlessly, sunny park, " + STYLE, (768, 768)),
-    ("policy_remote", "a cozy home office desk by a bright window with a laptop and coffee, " + STYLE, (768, 768)),
+    # per-policy pop-up cards (hand-drawn illustration style)
+    ("policy_bike", "a single bicycle with a green bike-lane stripe, " + ILLO, (768, 768)),
+    ("policy_bus", "a friendly city transit bus, teal and white livery, " + ILLO, (768, 768)),
+    ("policy_go", "a commuter train, green and white, " + ILLO, (768, 768)),
+    ("policy_parking", "a parked car with a bold dollar sign price tag above it, " + ILLO, (768, 768)),
+    ("policy_congestion", "a car and a road toll gantry with a dollar sign, " + ILLO, (768, 768)),
+    ("policy_walk", "a person walking on a wide leafy sidewalk, " + ILLO, (768, 768)),
+    ("policy_ebike", "a person riding an e-bike with a small lightning bolt, " + ILLO, (768, 768)),
+    ("policy_remote", "a cozy laptop and coffee mug by a window, work from home, " + ILLO, (768, 768)),
 ]
 
 

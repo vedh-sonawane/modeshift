@@ -1,0 +1,13 @@
+{
+"result": {
+"title": "More Frequent Lakeshore West GO Trains",
+"summary": "Increase GO train service on the Lakeshore West line by cutting the headway to 15 minutes, since the request did not specify a frequency.",
+"levers": [
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+}
+]
+}
+}

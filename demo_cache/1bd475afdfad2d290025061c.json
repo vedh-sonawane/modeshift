@@ -1,0 +1,50 @@
+{
+"result": {
+"title": "Reduce Car Use Package",
+"summary": "A broad mode-shift package that makes driving costlier and more constrained while improving transit, cycling, and park-and-ride alternatives along Oakville's main corridors and the Lakeshore West GO line.",
+"levers": [
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 12
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 15
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 10
+},
+{
+"type": "bus_headway",
+"corridor": "Dundas",
+"headway_min": 10
+},
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Speers",
+"Kerr"
+],
+"zones_affected": [
+"downtown",
+"south_oakville",
+"midtown"
+]
+},
+{
+"type": "ebike_subsidy",
+"amount_dollars": 500
+}
+]
+}
+}

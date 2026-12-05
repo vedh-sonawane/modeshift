@@ -1,0 +1,18 @@
+{
+"result": {
+"title": "Make Driving Easier (Add Cars)",
+"summary": "Adding cars isn't a direct lever, so this is mapped to the closest one: free daily parking at Oakville GO stations and downtown, which makes driving cheaper and draws more car trips.",
+"levers": [
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 0
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 0
+}
+]
+}
+}
