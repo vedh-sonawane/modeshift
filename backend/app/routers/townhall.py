@@ -7,7 +7,8 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from ..schemas import Policy
-from ..ai.town_hall import select_participants, stream_townhall, extract_grievances
+from ..ai.town_hall import (select_participants, stream_townhall, extract_grievances,
+                            compute_sentiment, summarize_townhall)
 
 router = APIRouter(tags=["townhall"])
 
@@ -43,6 +44,9 @@ async def townhall(body: TownHallBody, request: Request) -> StreamingResponse:
         transcript = "".join(transcript_parts)
         grievances = await extract_grievances(transcript, participants)
         yield _sse({"grievances": [g.model_dump() for g in grievances]})
+        stats = compute_sentiment(residents, before_after)
+        verdict = await summarize_townhall(transcript, participants, body.policy, stats, grievances)
+        yield _sse({"verdict": verdict})
         yield _sse({"done": True})
 
     return StreamingResponse(gen(), media_type="text/event-stream")

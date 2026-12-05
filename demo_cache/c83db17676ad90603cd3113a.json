@@ -1,0 +1,54 @@
+{
+"result": {
+"title": "Oakville Low-Cost Demand Shift: Parking Pricing, Remote Work, and Low-Income Fare Relief",
+"summary": "Relies mainly on low-cost or revenue-positive demand levers instead of expensive service expansion. Parking charges at GO stations and employment sites, plus a two-day remote work norm, cut car commuting. Parking revenue helps fund free fares for low-income riders and a modest GO frequency improvement. A targeted e-bike subsidy and a few bike lane corridors add active-travel options. Low-income residents are protected through free transit and a limited bus headway improvement.",
+"rationale": "The previous attempt cost $14.85M and raised low-income generalized cost by 13.1%; this one drops the costly service expansion, uses parking and remote work to cut CO2 at near-zero or negative cost, and offsets the price impact on low-income residents with free fares and better bus service.",
+"levers": [
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 8
+},
+{
+"type": "parking_price",
+"location": "employment",
+"price_per_day": 6
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 5
+},
+{
+"type": "remote_work",
+"days_per_week": 2
+},
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar Rd",
+"headway_min": 15
+},
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "ebike_subsidy",
+"amount_dollars": 400
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore Rd",
+"Kerr St"
+]
+}
+]
+}
+}

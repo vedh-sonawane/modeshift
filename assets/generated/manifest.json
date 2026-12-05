@@ -115,5 +115,15 @@
     "file": "policy_bike.png",
     "w": 768,
     "h": 768
+  },
+  "policy_bus": {
+    "file": "policy_bus.png",
+    "w": 768,
+    "h": 768
+  },
+  "policy_go": {
+    "file": "policy_go.png",
+    "w": 768,
+    "h": 768
   }
 }

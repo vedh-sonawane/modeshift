@@ -155,6 +155,67 @@ _GRIEVANCE_SCHEMA = {
 }
 
 
+def compute_sentiment(residents, before_after: dict) -> dict:
+    """Objective room rating from the simulation itself: of the residents who drove at
+    baseline, how many this policy actually won over to a greener mode. No LLM guessing."""
+    by_id = {r.id: r for r in residents}
+    base_car = switched = 0
+    for rid, after_mode in before_after.items():
+        r = by_id.get(rid)
+        if r is None or (r.base_mode or "car") != "car":
+            continue
+        base_car += 1
+        if after_mode != "car":
+            switched += 1
+    support_pct = round(100 * switched / base_car) if base_car else 0
+    if support_pct >= 40:
+        label = "Majority in favour"
+    elif support_pct >= 18:
+        label = "Mixed reception"
+    else:
+        label = "Little appetite"
+    return {"support_pct": support_pct, "sentiment": label,
+            "drivers_won_over": switched, "drivers_total": base_car}
+
+
+_VERDICT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "statement": {"type": "string"},
+        "next_steps": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["statement", "next_steps"],
+}
+
+
+async def summarize_townhall(transcript: str, participants: list[dict], policy: Policy,
+                             stats: dict, grievances: list[Grievance]) -> dict:
+    """Closing chair's verdict: one grounded final statement plus 2-3 concrete next steps
+    that respond to the grievances. The numeric rating comes from compute_sentiment (above)."""
+    verdict = {"sentiment": stats["sentiment"], "support_pct": stats["support_pct"],
+               "statement": "", "next_steps": []}
+    griev_lines = "\n".join(f"- {g.who}: {g.problem} (wants: {g.requested_fix})" for g in grievances) or "(none)"
+    system = (
+        "You are the impartial chair closing an Oakville town-hall on a transport policy. "
+        f"Of {stats['drivers_total']} residents who drove to work, {stats['drivers_won_over']} were "
+        f"won over to a greener mode under this policy ({stats['support_pct']}%); the room reads as "
+        f"\"{stats['sentiment']}\". Write a 'statement': two calm, balanced sentences summarising where "
+        "the room landed and the main tension. Then 'next_steps': 2 to 3 short, concrete actions the "
+        "Town should take next that directly address the grievances below. No emojis, no dashes.")
+    user = f"Policy: {policy.title}. {policy.summary}\n\nGrievances raised:\n{griev_lines}\n\nTranscript:\n{transcript[:2500]}"
+    try:
+        data = await complete_json(system, user, _VERDICT_SCHEMA, tool_name="verdict", max_tokens=500)
+        verdict["statement"] = data.get("statement", "").strip()
+        verdict["next_steps"] = [s.strip() for s in data.get("next_steps", [])[:3] if s.strip()]
+    except Exception:
+        verdict["statement"] = (f"The room was {stats['sentiment'].lower()}: {stats['drivers_won_over']} "
+                                f"of {stats['drivers_total']} drivers said they would switch, while others "
+                                "raised real concerns about cost and access.")
+        verdict["next_steps"] = ["Review the grievances above before any rollout.",
+                                 "Pilot the policy on one corridor and measure the response."]
+    return verdict
+
+
 async def extract_grievances(transcript: str, participants: list[dict]) -> list[Grievance]:
     if not transcript.strip():
         return []

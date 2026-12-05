@@ -1,0 +1,23 @@
+{
+"result": {
+"title": "Frequent Dundas/Trafalgar Buses + $10 GO Parking",
+"summary": "Run buses on the Dundas and Trafalgar corridors every 10 minutes and set daily parking at Oakville GO station to $10.",
+"levers": [
+{
+"type": "bus_headway",
+"corridor": "Dundas",
+"headway_min": 10
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 10
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 10
+}
+]
+}
+}

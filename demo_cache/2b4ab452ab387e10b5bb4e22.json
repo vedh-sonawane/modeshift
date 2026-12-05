@@ -1,0 +1,32 @@
+{
+"result": {
+"title": "Free Transit, Frequent Buses & Downtown Charge",
+"summary": "Make Oakville Transit fare-free, run buses every 10 minutes on Dundas, Trafalgar and Lakeshore, and apply a $10 per-day driving charge in downtown Oakville.",
+"levers": [
+{
+"type": "transit_fare",
+"delta_dollars": -999
+},
+{
+"type": "bus_headway",
+"corridor": "Dundas",
+"headway_min": 10
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 10
+},
+{
+"type": "bus_headway",
+"corridor": "Lakeshore",
+"headway_min": 10
+},
+{
+"type": "congestion_charge",
+"charge_dollars": 10,
+"location": "downtown"
+}
+]
+}
+}

@@ -276,10 +276,17 @@ export interface ChatEvent {
   delta?: string;
   done?: boolean;
 }
+export interface TownHallVerdict {
+  sentiment: string;
+  support_pct: number;
+  statement: string;
+  next_steps: string[];
+}
 export interface TownHallEvent {
   speaker?: { id: number; name: string };
   delta?: string;
   grievances?: Grievance[];
+  verdict?: TownHallVerdict;
   done?: boolean;
 }
 export interface AutopilotEvent {

@@ -1,0 +1,47 @@
+{
+"result": {
+"title": "Oakville Low-Cost Shift v3: Free Low-Income Transit, Employment Parking Pricing, and Remote Work",
+"summary": "Make transit free for low-income riders to offset any cost increases. Add moderate parking charges at GO stations and employment sites, pair them with a 2-day remote work policy, and run a small e-bike subsidy. Skip costly infrastructure such as new bus routes and GO frequency upgrades. Parking revenue helps cover the fare relief and subsidy costs.",
+"rationale": "The best-emission attempt (-18.6%) failed on budget and low-income cost, so this keeps its cheap demand levers (parking and remote work), drops the expensive items, and makes fares free for low-income riders to cancel the cost burden while staying under $5M.",
+"levers": [
+{
+"type": "remote_work",
+"days_per_week": 2,
+"zones_affected": [
+"employment",
+"downtown"
+]
+},
+{
+"type": "parking_price",
+"location": "employment",
+"price_per_day": 8
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 7
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 10
+},
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 15
+},
+{
+"type": "ebike_subsidy",
+"amount_dollars": 300,
+"group": "low_income"
+}
+]
+}
+}
