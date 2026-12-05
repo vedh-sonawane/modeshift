@@ -33,6 +33,10 @@ export default function App() {
       <AnimatePresence>
         {live && (
           <div key="ui" className="pointer-events-none absolute inset-0">
+            {/* legibility scrims over the bright 3D city (centre stays clear) */}
+            <div className="absolute inset-x-0 top-0 h-44" style={{ background: 'linear-gradient(to bottom, rgba(6,8,12,0.55), transparent)' }} />
+            <div className="absolute inset-x-0 bottom-0 h-60" style={{ background: 'linear-gradient(to top, rgba(6,8,12,0.65), transparent)' }} />
+
             {/* hero CO2, top-left, no box */}
             <motion.div
               initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}

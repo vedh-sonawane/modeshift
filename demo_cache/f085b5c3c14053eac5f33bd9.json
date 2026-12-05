@@ -1,0 +1,51 @@
+{
+"result": {
+"title": "Reduce Car Use Package",
+"summary": "A broad mode-shift package that cuts car trips by making transit more frequent, raising downtown and GO station parking prices, adding a downtown congestion charge, and building bike lanes on key Oakville corridors.",
+"levers": [
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 10
+},
+{
+"type": "bus_headway",
+"corridor": "Dundas",
+"headway_min": 10
+},
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 12
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 15
+},
+{
+"type": "congestion_charge",
+"charge_dollars": 5,
+"location": "downtown"
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Speers",
+"Kerr"
+],
+"zones_affected": [
+"downtown",
+"midtown",
+"kerr_village"
+]
+}
+]
+}
+}

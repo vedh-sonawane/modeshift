@@ -1,0 +1,18 @@
+{
+"result": {
+"title": "Frequent Dundas Bus + Oakville GO Parking Charge",
+"summary": "Increase Dundas bus service to a bus every 10 minutes and set daily parking at Oakville GO station to $10.",
+"levers": [
+{
+"type": "bus_headway",
+"corridor": "Dundas",
+"headway_min": 10
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 10
+}
+]
+}
+}
