@@ -28,19 +28,21 @@ export default function HeroCO2() {
   const rolled = useRoll(co2);
   const down = delta <= 0;
 
+  // dark text with a soft white halo so it reads over sky, buildings or water
+  const halo = '0 1px 1px rgba(255,255,255,0.9), 0 2px 18px rgba(255,255,255,0.75)';
   return (
-    <div>
-      <div className="hud-label">Oakville annual commute CO₂</div>
-      <div className="mt-2 flex items-end gap-3">
-        <span className="hero-number text-txt-primary" style={{ fontSize: 84 }}>
+    <div style={{ textShadow: halo }}>
+      <div className="text-[13px] font-medium" style={{ color: '#3a3f47' }}>Oakville annual commute CO₂</div>
+      <div className="mt-1 flex items-end gap-3">
+        <span className="hero-number" style={{ fontSize: 86, color: '#15181d' }}>
           {Math.round(rolled).toLocaleString()}
         </span>
-        <span className="num mb-2 text-sm text-txt-dim">t CO₂ / yr</span>
+        <span className="num mb-2 text-sm" style={{ color: '#5b616b' }}>t CO₂ / yr</span>
       </div>
       {delta !== 0 && (
-        <div className="num mt-2 text-[15px]" style={{ color: down ? 'var(--positive)' : 'var(--negative)' }}>
+        <div className="num mt-1.5 text-[15px] font-medium" style={{ color: down ? '#2f7d52' : '#b4473f' }}>
           {down ? '▼' : '▲'} {Math.abs(delta).toFixed(1)}%
-          <span className="ml-2 text-txt-dim">vs baseline · estimate</span>
+          <span className="ml-2" style={{ color: '#5b616b' }}>vs baseline · estimate</span>
         </div>
       )}
     </div>

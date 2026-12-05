@@ -1,0 +1,45 @@
+{
+"result": {
+"title": "Green Oakville: Low-Cost Mode Shift with Low-Income Fare Relief",
+"summary": "Pair modest, targeted supply improvements (GO frequency on the Lakeshore West line and a bus headway cut on one trunk corridor) with parking pricing at GO stations and downtown. Offset low-income impacts with free transit for low-income riders. Add a remote-work program and bike lanes, which are cheap per tonne of CO2 avoided. The package is sized to stay under $5M per year, using parking revenue to offset costs.",
+"rationale": "The first attempt cut CO2 by 27.7% but cost $17.1M, and the second was cheap but raised low-income cost by 62% with only a 2.3% CO2 cut; this package keeps spending near $5M by dropping expensive new routes and adding parking revenue, remote work and bike lanes, while free low-income fares remove the equity penalty.",
+"levers": [
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 6
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 8
+},
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar Road",
+"headway_min": 12
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore Road",
+"Kerr Street"
+]
+},
+{
+"type": "remote_work",
+"days_per_week": 1
+}
+]
+}
+}

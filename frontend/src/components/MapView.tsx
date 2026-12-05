@@ -12,7 +12,46 @@ import { MODE_COLORS, type Mode } from '../lib/types';
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const OAKVILLE = { center: [-79.672, 43.447] as [number, number], zoom: 15.0, pitch: 66, bearing: -22 };
 const N_VEHICLES = 1400;
-const SPEED = 0.00022;   // lng/lat units advanced per frame (constant world speed)
+const SPEED = 0.00058;   // lng/lat units advanced per frame (believable city speed)
+
+const KEEP_LABELS = new Set(['label_city', 'label_town', 'label_village', 'highway-name-major']);
+
+/* Turn the default OpenFreeMap style into a golden-hour architectural city model:
+   strip POIs/clutter labels, recolor to a warm palette, warm sun + atmospheric sky. */
+function styleCity(map: maplibregl.Map) {
+  const H = 3.0;
+  const set = (id: string, prop: string, val: unknown) => { try { map.setPaintProperty(id, prop, val as never); } catch { /* layer absent */ } };
+  try {
+    map.setLayerZoomRange('building-3d', 13, 24);
+    map.setPaintProperty('building-3d', 'fill-extrusion-height', ['*', H, ['coalesce', ['get', 'render_height'], 8]] as never);
+    map.setPaintProperty('building-3d', 'fill-extrusion-base', ['*', H, ['coalesce', ['get', 'render_min_height'], 0]] as never);
+    map.setPaintProperty('building-3d', 'fill-extrusion-color', '#e4ddcc');
+    map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.98);
+    map.setPaintProperty('building-3d', 'fill-extrusion-vertical-gradient', true);
+  } catch { /* style may vary */ }
+  // strip every POI / clutter symbol; keep only city + neighbourhood + major-street names
+  for (const l of map.getStyle().layers || []) {
+    if (l.type === 'symbol' && !KEEP_LABELS.has(l.id)) { try { map.removeLayer(l.id); } catch { /* */ } }
+  }
+  set('background', 'background-color', '#efe8da');
+  set('water', 'fill-color', '#1c3c59');
+  set('waterway_river', 'line-color', '#2a5278');
+  for (const p of ['park', 'landcover_wood', 'landcover_grass']) set(p, 'fill-color', '#a9bd9b');
+  set('landuse_residential', 'fill-color', '#eae3d4');
+  for (const l of map.getStyle().layers || []) {
+    if (l.type === 'line' && (l.id.startsWith('road_') || l.id.startsWith('bridge_') || l.id.startsWith('tunnel_'))) {
+      set(l.id, 'line-color', l.id.includes('casing') ? '#d8d1c2' : '#efe9dc');
+    }
+  }
+  try { map.setLight({ anchor: 'map', color: '#ffe6c2', intensity: 0.5, position: [1.4, 210, 34] }); } catch { /* */ }
+  try {
+    (map as unknown as { setSky: (o: unknown) => void }).setSky({
+      'sky-color': '#8fb3dd', 'horizon-color': '#f1d7a6', 'fog-color': '#efe6d4',
+      'sky-horizon-blend': 0.7, 'horizon-fog-blend': 0.8, 'fog-ground-blend': 0.6,
+      'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 13, 0.4, 16, 0.15],
+    });
+  } catch { /* older maplibre */ }
+}
 
 interface Vehicle {
   id: number;
@@ -85,25 +124,7 @@ export default function MapView() {
     map.addControl(overlay);
     overlayRef.current = overlay;
 
-    map.on('load', () => {
-      // OpenFreeMap liberty ships a 'building-3d' extrusion layer. Oakville is low-rise,
-      // so exaggerate heights ~2.8x and warm the facades for a dramatic model-city look.
-      const H = 2.8;
-      try {
-        map.setLayerZoomRange('building-3d', 13, 24);
-        map.setPaintProperty('building-3d', 'fill-extrusion-height',
-          ['*', H, ['coalesce', ['get', 'render_height'], 8]]);
-        map.setPaintProperty('building-3d', 'fill-extrusion-base',
-          ['*', H, ['coalesce', ['get', 'render_min_height'], 0]]);
-        map.setPaintProperty('building-3d', 'fill-extrusion-color', '#dcd5c6');
-        map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.97);
-        map.setPaintProperty('building-3d', 'fill-extrusion-vertical-gradient', true);
-      } catch (e) { /* style may vary */ }
-      try { (map as unknown as { setSky: (o: unknown) => void }).setSky({ 'sky-color': '#9ec4e8', 'horizon-color': '#dfe9f2', 'fog-color': '#eef2f6', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.5 }); } catch (e) { /* older maplibre */ }
-
-      const animate = () => { step(); rafRef.current = requestAnimationFrame(animate); };
-      rafRef.current = requestAnimationFrame(animate);
-    });
+    map.on('load', () => { styleCity(map); const animate = () => { step(); rafRef.current = requestAnimationFrame(animate); }; rafRef.current = requestAnimationFrame(animate); });
 
     return () => { cancelAnimationFrame(rafRef.current); map.remove(); mapRef.current = null; overlayRef.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps

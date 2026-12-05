@@ -33,11 +33,7 @@ export default function App() {
       <AnimatePresence>
         {live && (
           <div key="ui" className="pointer-events-none absolute inset-0">
-            {/* legibility scrims over the bright 3D city (centre stays clear) */}
-            <div className="absolute inset-x-0 top-0 h-44" style={{ background: 'linear-gradient(to bottom, rgba(6,8,12,0.55), transparent)' }} />
-            <div className="absolute inset-x-0 bottom-0 h-60" style={{ background: 'linear-gradient(to top, rgba(6,8,12,0.65), transparent)' }} />
-
-            {/* hero CO2, top-left, no box */}
+            {/* hero CO2, top-left, dark on the light golden scene */}
             <motion.div
               initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -46,16 +42,26 @@ export default function App() {
               <HeroCO2 />
             </motion.div>
 
-            {/* quiet top-right controls, text only */}
+            {/* top-right controls, light pill with dark text */}
             <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
-              className="pointer-events-auto absolute right-7 top-7 flex items-center gap-5 text-[13px]"
+              className="pointer-events-auto absolute right-7 top-7 flex items-center gap-1 rounded-full px-1.5 py-1 text-[13px]"
+              style={{ background: 'rgba(255,255,255,0.72)', backdropFilter: 'blur(10px)', boxShadow: '0 2px 10px rgba(30,30,40,0.14)' }}
             >
-              <button onClick={() => setAutopilotOpen(!autopilotOpen)} className="text-txt-secondary ease-shift hover:text-txt-primary">Autopilot</button>
-              <button onClick={() => setTownhallOpen(true)} disabled={!policy}
-                className="ease-shift disabled:opacity-40" style={{ color: policy ? 'var(--text-secondary)' : 'var(--text-dim)' }}>Town Hall</button>
-              {policy && <button onClick={resetToBaseline} className="text-txt-secondary ease-shift hover:text-txt-primary">Reset</button>}
-              <button onClick={() => setDrawer(true)} className="text-txt-secondary ease-shift hover:text-txt-primary">Details</button>
+              {([
+                ['Autopilot', () => setAutopilotOpen(!autopilotOpen), true],
+                ['Town Hall', () => setTownhallOpen(true), !!policy],
+                ...(policy ? [['Reset', resetToBaseline, true] as const] : []),
+                ['Details', () => setDrawer(true), true],
+              ] as [string, () => void, boolean][]).map(([label, fn, enabled]) => (
+                <button key={label} onClick={fn} disabled={!enabled}
+                  className="rounded-full px-3 py-1 font-medium ease-shift disabled:opacity-40"
+                  style={{ color: '#2a2e35' }}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(30,34,42,0.08)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}>
+                  {label}
+                </button>
+              ))}
             </motion.div>
 
             {/* result card, top-centre (clear of the bottom controls) */}

@@ -1,0 +1,55 @@
+{
+"result": {
+"title": "Green Oakville: Transit-First Package with Equity Protections",
+"summary": "Combines better bus and GO service with free fares for low-income riders, targeted parking pricing at GO stations and downtown, protected bike lanes, and an e-bike subsidy. Parking revenue helps offset service costs so the package stays within the $5M annual budget without raising generalized cost for low-income residents.",
+"rationale": "This is the first attempt, so it sets a balanced baseline: it pairs push measures (parking pricing) with pull measures (frequency, free low-income fares, bike lanes) to cut car trips and CO2 while keeping low-income residents better off.",
+"levers": [
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 10
+},
+{
+"type": "bus_headway",
+"corridor": "Dundas",
+"headway_min": 10
+},
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 6
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 8
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Kerr",
+"Trafalgar"
+]
+},
+{
+"type": "ebike_subsidy",
+"amount_dollars": 400
+},
+{
+"type": "remote_work",
+"days_per_week": 1
+}
+]
+}
+}
