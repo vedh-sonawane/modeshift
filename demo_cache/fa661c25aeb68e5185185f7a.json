@@ -1,0 +1,50 @@
+{
+"result": {
+"title": "Oakville Balanced Mode-Shift: GO Access, Targeted Fares, and Active Travel",
+"summary": "A combined package that makes transit cheaper and more frequent for low-income residents, raises the cost of driving to GO stations and employment areas, and builds active-travel options. Parking revenue helps offset the cost of service improvements and subsidies.",
+"rationale": "With no prior attempts, this opens with a balanced combination of push (parking pricing) and pull (frequency, low-income fare relief, bike lanes, e-bike subsidy) levers, with parking revenue offsetting spending to stay under $5M while protecting low-income residents.",
+"levers": [
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 6
+},
+{
+"type": "parking_price",
+"location": "employment",
+"price_per_day": 4
+},
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar Road",
+"headway_min": 10
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore Road",
+"Kerr Street",
+"Cornwall Road"
+]
+},
+{
+"type": "ebike_subsidy",
+"amount_dollars": 300
+},
+{
+"type": "remote_work",
+"days_per_week": 1
+}
+]
+}
+}

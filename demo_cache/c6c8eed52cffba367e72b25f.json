@@ -1,0 +1,23 @@
+{
+"result": {
+"title": "Calmer GO Station Trips",
+"summary": "Run Lakeshore West GO trains every 15 minutes and add more frequent feeder buses on Kerr and Trafalgar, so the station is less crowded and fewer people have to fight for parking.",
+"levers": [
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "bus_headway",
+"corridor": "Kerr",
+"headway_min": 10
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 10
+}
+]
+}
+}

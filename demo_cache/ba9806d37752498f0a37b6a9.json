@@ -1,0 +1,40 @@
+{
+"result": {
+"title": "Oakville Lean Mode-Shift: Low-Income Free Transit, Parking Pricing, and Remote Work",
+"summary": "A lower-cost package that funds itself partly through parking revenue. Transit is free for low-income riders so their generalized cost falls. Parking prices at GO stations and employment areas push drivers toward transit. Two remote-work days and one targeted bike corridor add emissions cuts with little public spend. The expensive GO frequency and broad bus expansion from the previous attempt are dropped.",
+"rationale": "The last attempt cut CO2 by 25.6% but cost $14.85M and raised low-income costs by 56.8%; this version drops the costliest levers, adds parking revenue and a free low-income fare, and aims to keep about a 20% CO2 cut within the $5M budget.",
+"levers": [
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 8
+},
+{
+"type": "parking_price",
+"location": "employment",
+"price_per_day": 6
+},
+{
+"type": "remote_work",
+"days_per_week": 2
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore Rd",
+"Trafalgar Rd"
+]
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar Rd",
+"headway_min": 15
+}
+]
+}
+}
