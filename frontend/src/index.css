@@ -1,249 +1,178 @@
 /* ============================================================================
-   MODESHIFT - design system
-   Dark cinematic mission-control. Tokens are the single source of truth and
-   mirror BUILD_CONTRACT.md "DESIGN TOKENS" + schemas.py MODE_COLORS verbatim.
-   Fonts bundled via @fontsource (NO external CDN - demo must run offline).
+   MODESHIFT - design system  ("Civic Editorial")
+   A real, premium civic-analytics product: neutral near-black, one indigo accent,
+   flat opaque surfaces, typography-driven hierarchy. No glass, no glow, no ticks,
+   no scanlines, no neon. Grounded in Linear / Stripe / Vercel / Palantir and
+   NYT/FT data-viz colour discipline (see research/design-language.md).
+   Type: Hanken Grotesk (UI) + Fraunces (display serif, hero numbers) + Geist Mono.
+   Fonts bundled via @fontsource (no CDN - runs offline).
    ========================================================================== */
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/geist-mono';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* ---- surfaces ---------------------------------------------------------- */
-  --base: #05070a;
-  --panel: rgba(14, 18, 24, 0.72);
-  --panel-solid: #0e1218;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-strong: rgba(255, 255, 255, 0.14);
+  /* ---- neutrals (95% of the UI) ---------------------------------------- */
+  --bg: #0a0b0d;
+  --surface-1: #121316;
+  --surface-2: #1a1c20;
+  --surface-3: #232529;
+  --hairline: #2a2d33;
+  --hairline-strong: #3a3e45;
 
-  /* ---- text -------------------------------------------------------------- */
-  --text-primary: #e6edf3;
-  --text-secondary: #8b98a8;
-  --text-dim: #55606e;
+  /* ---- text ramp (paper-white down to muted) --------------------------- */
+  --text-1: #f2f3f5;
+  --text-2: #b4b8c0;
+  --text-3: #7d828c;
+  --text-4: #565a62;
 
-  /* ---- mode palette (identical everywhere) ------------------------------- */
-  --mode-car: #ff8a4c; /* warm amber */
-  --mode-bus: #3cdcf0; /* cyan */
-  --mode-go: #a878ff; /* violet */
-  --mode-bike: #b0f050; /* acid lime */
-  --mode-walk: #e2e8f0; /* soft white */
+  /* ---- the ONE accent (interaction only) ------------------------------- */
+  --accent: #5b6cff;
+  --accent-hover: #6e7dff;
+  --accent-weak: rgba(91, 108, 255, 0.12);
+  --accent-text: #a7b1ff;
 
-  /* ---- semantic ---------------------------------------------------------- */
-  --good: #3cdcf0;
-  --warn: #ff8a4c;
-  --co2-down: #b0f050;
+  /* ---- semantic (data deltas only) ------------------------------------- */
+  --positive: #4fb477;
+  --negative: #d96c6c;
+  --caution: #d7a04b;
 
-  /* ---- glow -------------------------------------------------------------- */
-  --glow-cyan: rgba(60, 220, 240, 0.1);
+  /* ---- refined mode palette (muted, not neon; identical to schemas) ----- */
+  --mode-car: #e08a5b;
+  --mode-bus: #56a8c9;
+  --mode-go: #8e7bc4;
+  --mode-bike: #9dbe63;
+  --mode-walk: #c9cdd6;
 
-  /* ---- motion ------------------------------------------------------------ */
-  --ease-shift: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 180ms;
-  --dur-mid: 280ms;
-  --dur-slow: 420ms;
+  /* ---- radius / elevation --------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 8px 32px -8px rgba(0, 0, 0, 0.7);
 
-  /* ---- type -------------------------------------------------------------- */
-  --font-ui: 'Space Grotesk Variable', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  /* ---- motion ---------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 260ms;
+
+  /* ---- type ------------------------------------------------------------ */
+  --font-ui: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', 'Hanken Grotesk Variable', Georgia, serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', monospace;
+
+  /* ---- back-compat aliases (older components still read these) ---------- */
+  --base: var(--bg);
+  --panel: var(--surface-1);
+  --panel-solid: var(--surface-1);
+  --text-primary: var(--text-1);
+  --text-secondary: var(--text-2);
+  --text-dim: var(--text-3);
+  --good: var(--accent);
+  --warn: var(--negative);
+  --co2-down: var(--positive);
+  --ease-shift: var(--ease-out);
 
   color-scheme: dark;
 }
 
-/* ---- base ---------------------------------------------------------------- */
 @layer base {
-  * {
-    box-sizing: border-box;
-  }
-  html,
-  body,
-  #root {
-    height: 100%;
-  }
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; }
   body {
     margin: 0;
-    background: var(--base);
-    color: var(--text-primary);
+    background: var(--bg);
+    color: var(--text-1);
     font-family: var(--font-ui);
-    font-feature-settings: 'ss01' on, 'cv01' on;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    overflow: hidden; /* full-bleed map app */
+    overflow: hidden;
   }
-  h1,
-  h2,
-  h3 {
-    letter-spacing: -0.02em;
-    font-weight: 600;
-    margin: 0;
-  }
-  /* numeric data is always tabular mono */
-  .num,
-  tt {
+  h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.015em; }
+  .num, tt {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
   }
-  ::selection {
-    background: rgba(60, 220, 240, 0.25);
-    color: #fff;
-  }
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--hairline-strong);
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
+  ::selection { background: var(--accent-weak); color: #fff; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  a { color: inherit; text-decoration: none; }
 }
 
-/* ---- components / utilities --------------------------------------------- */
 @layer components {
-  /* Glass HUD panel - thin hairline, blur, soft depth. */
-  .glass {
-    background: var(--panel);
+  /* Flat, opaque panel. No blur, no glow. Depth from one subtle shadow. */
+  .panel {
+    background: var(--surface-1);
     border: 1px solid var(--hairline);
-    border-radius: 14px;
-    backdrop-filter: blur(18px) saturate(1.2);
-    -webkit-backdrop-filter: blur(18px) saturate(1.2);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.04),
-      0 24px 60px -20px rgba(0, 0, 0, 0.8);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-panel);
   }
-  .glass-active {
-    border-color: rgba(60, 220, 240, 0.22);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 0 0 1px rgba(60, 220, 240, 0.14),
-      0 24px 60px -20px rgba(0, 0, 0, 0.85),
-      0 0 40px -8px var(--glow-cyan);
-  }
+  /* legacy alias: .glass is now a flat panel (glass deleted) */
+  .glass { background: var(--surface-1); border: 1px solid var(--hairline);
+    border-radius: var(--radius-md); box-shadow: var(--shadow-panel); }
+  .glass-active { border-color: var(--accent); box-shadow: var(--shadow-panel); }
+  .tick-frame { position: relative; }  /* ticks removed */
 
-  /* HUD section label - 11px uppercase tracked dim caps. */
+  /* Calm label: sentence case, no tracking, muted. */
   .hud-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--text-dim);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    line-height: 1.33;
     font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-3);
   }
 
-  /* Big tabular readout number. */
+  /* Editorial hero number (Fraunces). The one distinctive display moment. */
+  .hero-number {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-variation-settings: 'opsz' 144, 'SOFT' 24, 'WONK' 0;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+  }
+
+  /* Mono data readout. */
   .readout {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
-    color: var(--text-primary);
-  }
-
-  /* Fine corner tick decoration for HUD frames. */
-  .tick-frame {
-    position: relative;
-  }
-  .tick-frame::before,
-  .tick-frame::after {
-    content: '';
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    border-color: var(--hairline-strong);
-    border-style: solid;
-    border-width: 0;
-    pointer-events: none;
-  }
-  .tick-frame::before {
-    top: 7px;
-    left: 7px;
-    border-top-width: 1px;
-    border-left-width: 1px;
-  }
-  .tick-frame::after {
-    bottom: 7px;
-    right: 7px;
-    border-bottom-width: 1px;
-    border-right-width: 1px;
+    letter-spacing: 0;
   }
 }
 
 @layer utilities {
-  .tabular {
-    font-variant-numeric: tabular-nums;
-  }
-  .ease-shift {
-    transition-timing-function: var(--ease-shift);
-  }
-  .text-dim {
-    color: var(--text-dim);
-  }
-  .text-secondary {
-    color: var(--text-secondary);
-  }
-  /* faint scanline/grid overlay used behind the boot sequence */
-  .scanlines {
-    background-image: repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.025) 0px,
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-  }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .ease-shift { transition-timing-function: var(--ease-out); }
+  .text-dim { color: var(--text-3); }
+  .text-secondary { color: var(--text-2); }
+  .scanlines { background-image: none; }  /* scanlines removed */
+  .font-display { font-family: var(--font-display); }
 }
 
-/* ---- keyframes ----------------------------------------------------------- */
-@keyframes shift-pulse {
-  0%,
-  100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-@keyframes shift-sweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-@keyframes shift-flicker {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  48% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
-  52% {
-    opacity: 1;
-  }
+/* The single permitted continuous UI cue: a quiet "computing" pulse. */
+@keyframes ms-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.anim-pulse { animation: ms-pulse 1.8s var(--ease-out) infinite; }
+.anim-flicker { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
-.anim-pulse {
-  animation: shift-pulse 2.4s var(--ease-shift) infinite;
-}
-.anim-flicker {
-  animation: shift-flicker 4s steps(1) infinite;
-}
-
-/* MapLibre attribution - keep required, style to match the HUD. */
-.maplibregl-ctrl-attrib,
-.maplibregl-ctrl-attrib a {
-  background: rgba(5, 7, 10, 0.55) !important;
-  color: var(--text-dim) !important;
+/* MapLibre attribution - required; make it quiet and on-brand. */
+.maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a {
+  background: rgba(10, 11, 13, 0.6) !important;
+  color: var(--text-4) !important;
   font-family: var(--font-mono);
   font-size: 10px;
 }
+.maplibregl-ctrl-attrib-button { filter: invert(0.6); }

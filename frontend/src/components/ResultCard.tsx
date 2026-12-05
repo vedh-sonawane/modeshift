@@ -35,25 +35,24 @@ export default function ResultCard() {
     <AnimatePresence>
       <motion.div
         key={rippleSeq}
-        initial={{ opacity: 0, y: 10, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 10 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="w-[520px] rounded-2xl px-5 py-4"
-        style={{ background: 'rgba(10,13,18,0.9)', backdropFilter: 'blur(24px)', boxShadow: '0 24px 60px -16px rgba(0,0,0,0.85)' }}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 8 }}
+        transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
+        className="panel w-[520px] px-5 py-4"
       >
         <div className="flex items-start justify-between">
-          <div className="text-[15px] font-semibold">{policy!.title}</div>
+          <div className="text-[15px] font-semibold text-txt-primary">{policy!.title}</div>
           <button onClick={() => setDismissedAt(rippleSeq)} className="text-[12px] text-txt-dim ease-shift hover:text-txt-secondary">Dismiss</button>
         </div>
-        <div className="mt-3 flex items-center gap-6">
-          <Stat value={`${switched.toLocaleString()}`} label={`residents switched (${pct}%)`} />
+        <div className="mt-3 flex items-center gap-7">
+          <Stat value={switched.toLocaleString()} label={`switched · ${pct}%`} />
           <Stat value={`${sim!.co2_change_pct > 0 ? '+' : ''}${sim!.co2_change_pct.toFixed(1)}%`}
-                label="commute CO2" color={sim!.co2_change_pct <= 0 ? 'var(--co2-down)' : 'var(--warn)'} />
-          <Stat value={`$${(sim!.annual_cost_dollars / 1_000_000).toFixed(1)}M`} label="per year, est." />
-          {sim!.cost_per_tonne != null && <Stat value={`$${Math.round(sim!.cost_per_tonne).toLocaleString()}`} label="per tonne CO2" />}
+                label="commute CO₂" color={sim!.co2_change_pct <= 0 ? 'var(--positive)' : 'var(--negative)'} />
+          <Stat value={`$${(sim!.annual_cost_dollars / 1_000_000).toFixed(1)}M`} label="per year · est." />
+          {sim!.cost_per_tonne != null && <Stat value={`$${Math.round(sim!.cost_per_tonne).toLocaleString()}`} label="per tonne" />}
         </div>
-        {equityLine && <div className="mt-3 text-[12px] text-txt-secondary">{equityLine}</div>}
+        {equityLine && <div className="mt-3 border-t border-hairline pt-3 text-[12px] text-txt-secondary">{equityLine}</div>}
       </motion.div>
     </AnimatePresence>
   );
@@ -62,8 +61,8 @@ export default function ResultCard() {
 function Stat({ value, label, color }: { value: string; label: string; color?: string }) {
   return (
     <div>
-      <div className="tabular-nums text-xl font-semibold" style={{ color: color ?? 'var(--text-primary)' }}>{value}</div>
-      <div className="mt-0.5 text-[11px] text-txt-dim">{label}</div>
+      <div className="num text-xl" style={{ color: color ?? 'var(--text-1)' }}>{value}</div>
+      <div className="mt-1 text-[11px] text-txt-dim">{label}</div>
     </div>
   );
 }

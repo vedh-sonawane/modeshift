@@ -9,26 +9,27 @@ export default function ModeBar() {
   const shares = sim?.mode_shares ?? {};
 
   return (
-    <div className="px-6 pb-3 pt-6" style={{ background: 'linear-gradient(to top, rgba(3,4,6,0.85), transparent)' }}>
-      <div className="mx-auto flex max-w-5xl items-center gap-4">
-        <div className="flex h-2.5 flex-1 overflow-hidden rounded-full" style={{ boxShadow: '0 0 0 1px rgba(255,255,255,0.06)' }}>
+    <div className="border-t border-hairline px-6 py-3" style={{ background: 'rgba(10,11,13,0.82)' }}>
+      <div className="mx-auto flex max-w-5xl items-center gap-5">
+        <span className="hud-label shrink-0">Mode share</span>
+        <div className="flex h-2 flex-1 gap-px overflow-hidden rounded-sm">
           {MODES.map((m) => {
             const v = shares[m] ?? 0;
             return (
               <motion.div
                 key={m}
                 animate={{ width: `${Math.max(v * 100, 0)}%` }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.26, ease: [0.2, 0, 0, 1] }}
                 style={{ background: MODE_HEX[m] }}
               />
             );
           })}
         </div>
-        <div className="flex items-center gap-3 text-[11px] text-txt-secondary">
+        <div className="flex shrink-0 items-center gap-4 text-[12px] text-txt-secondary">
           {MODES.map((m) => (
             <span key={m} className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full" style={{ background: MODE_HEX[m] }} />
-              {MODE_LABEL[m]} <span className="tabular-nums text-txt-dim">{((shares[m] ?? 0) * 100).toFixed(0)}</span>
+              <span className="h-2 w-2 rounded-sm" style={{ background: MODE_HEX[m] }} />
+              {MODE_LABEL[m]} <span className="num text-txt-dim">{((shares[m] ?? 0) * 100).toFixed(0)}</span>
             </span>
           ))}
         </div>

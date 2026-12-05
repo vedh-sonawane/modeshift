@@ -104,10 +104,11 @@ export default function MapView() {
       layers.push(new GeoJsonLayer({
         id: 'zones', data: zonesRef.current as never, extruded: false, filled: true, stroked: true,
         getFillColor: (f: { properties?: Record<string, unknown> }) => {
+          // muted sequential CO2 ramp (neutral -> ochre), low alpha. No neon.
           const v = (zco2[String(f.properties?.zone ?? '')] ?? 0) / maxc;
-          return [60, 220, 240, 8 + v * 20];
+          return [160 + v * 55, 130 + v * 30, 90 - v * 20, 10 + v * 26];
         },
-        getLineColor: [60, 220, 240, 70], lineWidthMinPixels: 1, pickable: false,
+        getLineColor: [124, 130, 140, 55], lineWidthMinPixels: 1, pickable: false,
         updateTriggers: { getFillColor: [sim?.label, maxc] },
       }) as never);
     }
@@ -118,25 +119,25 @@ export default function MapView() {
       getPath: (d: Trip) => d.path, getTimestamps: (d: Trip) => d.timestamps,
       getColor: (d: Trip) => {
         const m = (modes[d.id] ?? 'car') as Mode; const c = MODE_COLORS[m] ?? [255, 255, 255];
-        if (active && modes[d.id] === base[d.id]) return [c[0], c[1], c[2], 45];     // unchanged: dim
-        return [c[0], c[1], c[2], active ? 255 : 220];                               // switched / baseline
+        if (active && modes[d.id] === base[d.id]) return [c[0], c[1], c[2], 55];     // unchanged: recede
+        return [c[0], c[1], c[2], active ? 255 : 205];                               // switched / baseline
       },
-      getWidth: (d: Trip) => (active && modes[d.id] !== base[d.id] ? 5 : 1.9),
-      currentTime: t, trailLength: TRAIL, widthUnits: 'pixels', widthMinPixels: 1.9,
+      getWidth: (d: Trip) => (active && modes[d.id] !== base[d.id] ? 4.5 : 1.8),
+      currentTime: t, trailLength: TRAIL, widthUnits: 'pixels', widthMinPixels: 1.8,
       capRounded: true, jointRounded: true, fadeTrail: true, pickable: true,
       onClick: (info: { object?: Trip }) => { if (info.object) selectResident(info.object.id); },
       updateTriggers: { getColor: [rippleRef.current], getWidth: [rippleRef.current] },
-      parameters: { depthTest: false, blend: true, blendColorSrcFactor: 'src-alpha', blendColorDstFactor: 'one', blendColorOperation: 'add' },
+      parameters: { depthTest: false },   // normal alpha blend (no additive neon glow)
     }) as never);
 
     // GO stations: small crisp glowing points
     layers.push(new ScatterplotLayer({
       id: 'go', data: goRef.current,
       getPosition: (s: { lng: number; lat: number }) => [s.lng, s.lat],
-      getFillColor: [168, 120, 255, 255], getRadius: 90, radiusUnits: 'meters',
-      radiusMinPixels: 3, radiusMaxPixels: 5, stroked: true, getLineColor: [210, 185, 255, 255],
-      lineWidthMinPixels: 1.2,
-      parameters: { depthTest: false, blend: true, blendColorSrcFactor: 'src-alpha', blendColorDstFactor: 'one', blendColorOperation: 'add' },
+      getFillColor: [142, 123, 196, 255], getRadius: 80, radiusUnits: 'meters',
+      radiusMinPixels: 3, radiusMaxPixels: 5, stroked: true, getLineColor: [190, 178, 224, 255],
+      lineWidthMinPixels: 1,
+      parameters: { depthTest: false },
     }) as never);
 
     // recolour shockwave
@@ -147,7 +148,7 @@ export default function MapView() {
       else layers.push(new ScatterplotLayer({
         id: 'ripple', data: [OAKVILLE.center], getPosition: (c: [number, number]) => c,
         getRadius: 400 + prog * 11000, radiusUnits: 'meters', filled: false, stroked: true,
-        getLineColor: [176, 240, 80, Math.round(170 * (1 - prog))], lineWidthMinPixels: 2,
+        getLineColor: [91, 108, 255, Math.round(150 * (1 - prog))], lineWidthMinPixels: 1.5,
         parameters: { depthTest: false },
       }) as never);
     }

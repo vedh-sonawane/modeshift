@@ -8,22 +8,22 @@
 export type Mode = 'car' | 'bus' | 'go' | 'bike' | 'walk';
 export const ALL_MODES: Mode[] = ['car', 'bus', 'go', 'bike', 'walk'];
 
-/** Identical to schemas.py MODE_COLORS (RGB 0-255). */
+/** Identical to schemas.py MODE_COLORS (RGB 0-255). Muted, not neon. */
 export const MODE_COLORS: Record<Mode, [number, number, number]> = {
-  car: [255, 138, 76],
-  bus: [60, 220, 240],
-  go: [168, 120, 255],
-  bike: [176, 240, 80],
-  walk: [226, 232, 240],
+  car: [224, 138, 91],
+  bus: [86, 168, 201],
+  go: [142, 123, 196],
+  bike: [157, 190, 99],
+  walk: [201, 205, 214],
 };
 
 /** CSS hex convenience, derived from the same palette. */
 export const MODE_HEX: Record<Mode, string> = {
-  car: '#FF8A4C',
-  bus: '#3CDCF0',
-  go: '#A878FF',
-  bike: '#B0F050',
-  walk: '#E2E8F0',
+  car: '#E08A5B',
+  bus: '#56A8C9',
+  go: '#8E7BC4',
+  bike: '#9DBE63',
+  walk: '#C9CDD6',
 };
 
 export const MODE_LABEL: Record<Mode, string> = {

@@ -1,0 +1,40 @@
+{
+"result": {
+"title": "Bike Uptake Boost v4: Lean E-bike Subsidy + Expanded Protected Lanes + Low-Income Free Transit + Light Remote Work",
+"summary": "Keeps the v3 structure that worked (free transit for low-income residents, a modest e-bike subsidy, protected lanes) and adds a modest downtown parking price to fund and nudge more mode shift. It also adds one remote work day to cut commuting trips. Parking pricing is kept moderate so low-income generalized cost stays below baseline thanks to the free-transit offset.",
+"rationale": "v3 was the best at $4.8M with CO2 -20.5% and a -38.7% low-income cost change; adding downtown and employment parking charges plus a remote work day should push CO2 down further and add headroom for a slightly larger e-bike subsidy, while free low-income transit keeps that group protected within the $5M budget.",
+"levers": [
+{
+"type": "ebike_subsidy",
+"amount_dollars": 400
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"downtown",
+"lakeshore",
+"trafalgar"
+]
+},
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 8
+},
+{
+"type": "parking_price",
+"location": "employment",
+"price_per_day": 5
+},
+{
+"type": "remote_work",
+"days_per_week": 1
+}
+]
+}
+}

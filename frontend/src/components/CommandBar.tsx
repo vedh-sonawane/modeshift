@@ -52,14 +52,14 @@ export default function CommandBar() {
       <AnimatePresence>
         {focused && !busy && (
           <motion.div
-            initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
-            className="mb-2 flex flex-col gap-1"
+            initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+            className="panel mb-2 overflow-hidden p-1"
           >
             {EXAMPLES.map((ex) => (
               <button
                 key={ex} onMouseDown={(e) => { e.preventDefault(); setText(ex); submit(ex); }}
-                className="rounded-xl px-4 py-2 text-left text-[13px] text-txt-secondary ease-shift hover:text-txt-primary"
-                style={{ background: 'rgba(10,13,18,0.82)', backdropFilter: 'blur(20px)' }}
+                className="block w-full rounded-sm px-3 py-2 text-left text-[13px] text-txt-secondary ease-shift hover:bg-surface-2 hover:text-txt-primary"
               >
                 {ex}
               </button>
@@ -69,13 +69,14 @@ export default function CommandBar() {
       </AnimatePresence>
 
       <div
-        className="flex items-center gap-3 rounded-2xl px-5 py-3.5"
+        className="flex items-center gap-3 rounded-md border px-4 py-3"
         style={{
-          background: 'rgba(12,15,20,0.9)', backdropFilter: 'blur(28px)',
-          boxShadow: focused ? '0 0 0 1px rgba(60,220,240,0.35), 0 24px 60px -16px rgba(0,0,0,0.85)' : '0 20px 50px -16px rgba(0,0,0,0.8)',
+          background: 'var(--surface-1)',
+          borderColor: focused ? 'var(--accent)' : 'var(--hairline)',
+          boxShadow: focused ? '0 0 0 3px var(--accent-weak), var(--shadow-panel)' : 'var(--shadow-panel)',
         }}
       >
-        <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: busy ? 'var(--good)' : 'var(--text-dim)' }} />
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: busy ? 'var(--accent)' : 'var(--text-4)' }} />
         <input
           ref={inputRef} value={text}
           onChange={(e) => setText(e.target.value)}
@@ -85,13 +86,15 @@ export default function CommandBar() {
           disabled={busy}
           className="flex-1 bg-transparent text-[15px] text-txt-primary outline-none placeholder:text-txt-dim"
         />
-        <span className="shrink-0 text-[11px] text-txt-dim">{busy ? '' : '⌘K'}</span>
+        <span className="num shrink-0 rounded-sm border border-hairline-strong bg-surface-2 px-1.5 py-0.5 text-[10px] text-txt-dim">
+          {busy ? '···' : 'Ctrl K'}
+        </span>
       </div>
 
-      <div className="mt-1.5 h-4 pl-5 text-[12px]">
-        {compiling && <span style={{ color: 'var(--good)' }}>Claude is compiling the policy...</span>}
-        {simulating && <span style={{ color: 'var(--good)' }}>Re-deciding 4,000 commutes...</span>}
-        {error && <span style={{ color: 'var(--warn)' }}>{error}</span>}
+      <div className="mt-1.5 h-4 pl-4 text-[12px]">
+        {compiling && <span className="anim-pulse" style={{ color: 'var(--accent-text)' }}>Claude is compiling the policy</span>}
+        {simulating && <span className="anim-pulse" style={{ color: 'var(--accent-text)' }}>Re-deciding 4,000 commutes</span>}
+        {error && <span style={{ color: 'var(--negative)' }}>{error}</span>}
       </div>
     </div>
   );

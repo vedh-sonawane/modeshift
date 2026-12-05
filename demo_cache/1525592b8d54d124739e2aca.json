@@ -1,0 +1,37 @@
+{
+"result": {
+"title": "Oakville Bike Uptake Boost: E-bike Subsidy + Protected Lanes + Parking Pricing",
+"summary": "Combine a targeted e-bike purchase subsidy with protected bike lanes on key corridors to make cycling safer and cheaper. Modest parking charges at GO stations and downtown discourage short car trips, while a low-income transit fare discount keeps generalized cost from rising for vulnerable residents. Remote work is left out to keep the focus on bike purchases and stay under budget.",
+"rationale": "This is the first attempt, so it builds a balanced baseline: a direct purchase incentive (e-bike subsidy), safer infrastructure (bike lanes) and a car-cost nudge (parking), offset by a low-income fare cut so the equity constraint holds within $5M.",
+"levers": [
+{
+"type": "ebike_subsidy",
+"amount_dollars": 500
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore Road",
+"Trafalgar Road",
+"Kerr Street",
+"Dundas Street"
+]
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 4
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 3
+},
+{
+"type": "transit_fare",
+"delta_dollars": -1,
+"group": "low_income"
+}
+]
+}
+}

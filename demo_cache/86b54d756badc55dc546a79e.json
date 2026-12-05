@@ -1,0 +1,40 @@
+{
+"result": {
+"title": "Bike Uptake Boost v2: Targeted E-bike Subsidy + Protected Lanes + Low-Income Transit Relief",
+"summary": "Pair a $600 e-bike subsidy and protected bike lanes on key corridors with free transit for low-income riders and better bus frequency. Parking charges are limited to the GO station and are modest. Remote work is supported by a light 1 day per week. The aim is to raise bike purchases and cut CO2 without raising generalized cost for low-income residents, all within the $5M budget.",
+"rationale": "Both prior attempts raised low-income generalized cost by 50-62%, mainly through parking pricing and a lack of offsetting relief, so removing broad parking charges and adding free low-income transit while keeping the e-bike subsidy and lanes should cut that penalty and still lower CO2.",
+"levers": [
+{
+"type": "ebike_subsidy",
+"amount_dollars": 600
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore Road",
+"Kerr Street",
+"Trafalgar Road"
+]
+},
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar Road",
+"headway_min": 15
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 4
+},
+{
+"type": "remote_work",
+"days_per_week": 1
+}
+]
+}
+}

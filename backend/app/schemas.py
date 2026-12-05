@@ -23,11 +23,11 @@ class Mode(str, Enum):
 ALL_MODES: list[Mode] = [Mode.CAR, Mode.BUS, Mode.GO, Mode.BIKE, Mode.WALK]
 
 MODE_COLORS: dict[str, list[int]] = {
-    "car": [255, 138, 76],    # warm amber
-    "bus": [60, 220, 240],    # cyan
-    "go": [168, 120, 255],    # violet
-    "bike": [176, 240, 80],   # acid lime
-    "walk": [226, 232, 240],  # soft white
+    "car": [224, 138, 91],    # terracotta (muted, not safety orange)
+    "bus": [86, 168, 201],    # steel cyan
+    "go": [142, 123, 196],    # dusty violet
+    "bike": [157, 190, 99],   # olive lime (not acid)
+    "walk": [201, 205, 214],  # soft warm grey
 }
 
 

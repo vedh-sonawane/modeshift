@@ -1,0 +1,12 @@
+{
+"result": {
+"title": "Cheaper Transit Fares",
+"summary": "Your request didn't say what to make cheaper, so this assumes Oakville transit fares and models a $1.00 cut per ride for all riders.",
+"levers": [
+{
+"type": "transit_fare",
+"delta_dollars": -1.0
+}
+]
+}
+}

@@ -1,0 +1,24 @@
+{
+"result": {
+"title": "Free Transit for Low-Income Residents + Lakeshore Bike Lanes",
+"summary": "Transit fares are waived for low-income residents and protected bike lanes are added along Lakeshore Road.",
+"levers": [
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore"
+],
+"zones_affected": [
+"Lakeshore",
+"Downtown Oakville",
+"Bronte"
+]
+}
+]
+}
+}

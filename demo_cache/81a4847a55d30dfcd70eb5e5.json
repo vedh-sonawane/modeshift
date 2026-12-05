@@ -1,0 +1,30 @@
+{
+"result": {
+"title": "Bike Uptake Boost v3: Lean E-bike Subsidy + Protected Lanes + Low-Income Free Transit",
+"summary": "Keeps the winning v2 structure (e-bike subsidy, protected bike lanes, low-income transit relief) but trims cost below the $5M budget. The e-bike subsidy is reduced to a moderate level and spread more widely. Transit relief stays targeted at low-income riders. Parking pricing is dropped because earlier attempts show it raised low-income costs. Remote work is added as a low-cost lever to cut CO2 further.",
+"rationale": "v2 had the best score but exceeded the $5M budget, so trimming the subsidy amount and fare relief scope while adding low-cost remote work should keep the CO2 gain and low-income protection while getting under budget.",
+"levers": [
+{
+"type": "ebike_subsidy",
+"amount_dollars": 400
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore Road",
+"Trafalgar Road",
+"Dundas Street"
+]
+},
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "remote_work",
+"days_per_week": 1
+}
+]
+}
+}

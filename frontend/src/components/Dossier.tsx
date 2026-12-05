@@ -137,8 +137,8 @@ export default function Dossier() {
             <span
               className="inline-block max-w-[85%] rounded-lg px-2.5 py-1.5 text-[12px]"
               style={{
-                background: m.role === 'user' ? 'rgba(60,220,240,0.1)' : 'rgba(255,255,255,0.04)',
-                color: m.role === 'user' ? 'var(--good)' : 'var(--text-primary)',
+                background: m.role === 'user' ? 'var(--accent-weak)' : 'var(--surface-2)',
+                color: m.role === 'user' ? 'var(--accent-text)' : 'var(--text-primary)',
               }}
             >
               {m.content || (streaming ? '...' : '')}

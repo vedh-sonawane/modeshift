@@ -1,0 +1,23 @@
+{
+"result": {
+"title": "Boost Bike Uptake with E-Bike Subsidy",
+"summary": "Increase bike purchases and use in Oakville by offering a $500 e-bike purchase subsidy paired with protected bike lanes on Lakeshore and Speers (mapped from the vague 'sell more bikes' goal to the closest supported levers).",
+"levers": [
+{
+"type": "ebike_subsidy",
+"amount_dollars": 500
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Speers"
+],
+"zones_affected": [
+"downtown",
+"go_station"
+]
+}
+]
+}
+}

@@ -1,58 +1,54 @@
 import type { Config } from 'tailwindcss';
 
-// MODESHIFT design tokens (see BUILD_CONTRACT.md "DESIGN TOKENS").
-// Mode palette is identical to schemas.py MODE_COLORS. Never diverge.
+// MODESHIFT "Civic Editorial" tokens. Flat, neutral, one accent.
+// Mode palette mirrors schemas.py MODE_COLORS (muted, not neon). Never diverge.
 const config: Config = {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        // base surfaces
-        base: '#05070A',
-        panel: 'rgba(14,18,24,0.72)',
-        'panel-solid': '#0E1218',
-        hairline: 'rgba(255,255,255,0.08)',
-        // text
+        base: '#0A0B0D',
+        surface: { 1: '#121316', 2: '#1A1C20', 3: '#232529' },
+        hairline: '#2A2D33',
+        'hairline-strong': '#3A3E45',
         txt: {
-          primary: '#E6EDF3',
-          secondary: '#8B98A8',
-          dim: '#55606E',
+          primary: '#F2F3F5',
+          secondary: '#B4B8C0',
+          dim: '#7D828C',
+          faint: '#565A62',
         },
-        // mode palette (map + charts + legend)
+        accent: { DEFAULT: '#5B6CFF', hover: '#6E7DFF', text: '#A7B1FF' },
+        positive: '#4FB477',
+        negative: '#D96C6C',
+        caution: '#D7A04B',
+        // semantic aliases used across components
+        good: '#5B6CFF',
+        warn: '#D96C6C',
+        'co2-down': '#4FB477',
+        // refined mode palette (identical to schemas.py)
         mode: {
-          car: '#FF8A4C',
-          bus: '#3CDCF0',
-          go: '#A878FF',
-          bike: '#B0F050',
-          walk: '#E2E8F0',
+          car: '#E08A5B',
+          bus: '#56A8C9',
+          go: '#8E7BC4',
+          bike: '#9DBE63',
+          walk: '#C9CDD6',
         },
-        // semantic
-        good: '#3CDCF0',
-        warn: '#FF8A4C',
-        'co2-down': '#B0F050',
       },
       fontFamily: {
-        sans: ['"Space Grotesk Variable"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'monospace'],
+        sans: ['"Hanken Grotesk Variable"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Fraunces Variable"', '"Hanken Grotesk Variable"', 'Georgia', 'serif'],
+        mono: ['"Geist Mono Variable"', 'ui-monospace', 'monospace'],
       },
-      letterSpacing: {
-        tightest: '-0.02em',
-        label: '0.12em',
-      },
-      fontSize: {
-        label: ['11px', { lineHeight: '1', letterSpacing: '0.12em' }],
-      },
-      backdropBlur: {
-        panel: '18px',
+      borderRadius: {
+        sm: '6px',
+        md: '8px',
       },
       transitionTimingFunction: {
-        shift: 'cubic-bezier(0.22,1,0.36,1)',
+        shift: 'cubic-bezier(0.2,0,0,1)',
       },
       boxShadow: {
-        panel:
-          'inset 0 1px 0 rgba(255,255,255,0.04), 0 24px 60px -20px rgba(0,0,0,0.8)',
-        'panel-active':
-          'inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(60,220,240,0.14), 0 24px 60px -20px rgba(0,0,0,0.85), 0 0 40px -8px rgba(60,220,240,0.1)',
+        panel: '0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -12px rgba(0,0,0,0.6)',
+        pop: '0 8px 32px -8px rgba(0,0,0,0.7)',
       },
     },
   },

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../store';
 
-function useRoll(target: number, dur = 700): number {
+function useRoll(target: number, dur = 600): number {
   const [v, setV] = useState(target);
   const from = useRef(target);
   const raf = useRef(0);
@@ -29,21 +29,18 @@ export default function HeroCO2() {
   const down = delta <= 0;
 
   return (
-    <div style={{ textShadow: '0 2px 30px rgba(0,0,0,0.9)' }}>
-      <div className="text-[13px] font-medium tracking-tight text-txt-secondary">Oakville annual commute CO2</div>
-      <div className="mt-1 flex items-baseline gap-3">
-        <span
-          className="tabular-nums leading-none"
-          style={{ fontSize: 86, fontWeight: 600, letterSpacing: '-0.03em' }}
-        >
+    <div>
+      <div className="hud-label">Oakville annual commute CO₂</div>
+      <div className="mt-2 flex items-end gap-3">
+        <span className="hero-number text-txt-primary" style={{ fontSize: 84 }}>
           {Math.round(rolled).toLocaleString()}
         </span>
-        <span className="text-xl text-txt-dim">t / yr</span>
+        <span className="num mb-2 text-sm text-txt-dim">t CO₂ / yr</span>
       </div>
       {delta !== 0 && (
-        <div className="mt-1 text-lg font-medium" style={{ color: down ? 'var(--co2-down)' : 'var(--warn)' }}>
-          {down ? '↓' : '↑'} {Math.abs(delta).toFixed(1)}% vs baseline
-          <span className="ml-2 align-middle text-[11px] text-txt-dim">estimate</span>
+        <div className="num mt-2 text-[15px]" style={{ color: down ? 'var(--positive)' : 'var(--negative)' }}>
+          {down ? '▼' : '▲'} {Math.abs(delta).toFixed(1)}%
+          <span className="ml-2 text-txt-dim">vs baseline · estimate</span>
         </div>
       )}
     </div>

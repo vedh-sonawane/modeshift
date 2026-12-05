@@ -1,0 +1,32 @@
+{
+"result": {
+"title": "Bike Uptake Boost v5: Lean E-bike Subsidy + Expanded Protected Lanes + Low-Income Free Transit (No Remote Work)",
+"summary": "Keep the v3 recipe that scored best (lean e-bike subsidy, protected lanes, free transit for low-income residents) and add a few more protected lane corridors to build on v4's CO2 gains. Drop the remote work lever, which looks like the cause of v4's +90.3% low-income cost spike. Add a modest downtown parking charge to fund the extra lanes and cut driving further. The package should stay under $5M.",
+"rationale": "v4 showed that expanded lanes cut CO2 more (-25.9%), but remote work seems to have pushed low-income costs up 90%. Restoring v3's free low-income transit while keeping the expanded lanes should combine v3's protection (-38.7%) with v4's deeper CO2 cut for a score above 20.5.",
+"levers": [
+{
+"type": "ebike_subsidy",
+"amount_dollars": 400
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore Road",
+"Trafalgar Road",
+"Dundas Street",
+"Kerr Street"
+]
+},
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 6
+}
+]
+}
+}
