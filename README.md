@@ -7,12 +7,16 @@ synthetic residents, calibrated to the 2021 Census, re-decide how they get to wo
 3D map. Pollution drops in real time, you can click any commuter and talk to them, and an
 autonomous planning agent searches for the best policy on its own.
 
-![MODESHIFT boot](docs/boot.png)
+![MODESHIFT hero](imgs/01_hero.png)
 
 > Built in one day at Hack the Ridge 2026 (Iroquois Ridge High School, Oakville). Theme: *City
 > Sustainability - build something that creates a greener future for our communities.*
 
-![MODESHIFT live](docs/live.png)
+![MODESHIFT policy applied](imgs/04_policy_applied.png)
+
+A policy applied live: the real Oakville commute rebuilt on Google Photorealistic 3D Tiles, the
+CO2 counter rolling down, equity and cost updating, and a GPU-painted environment projection in
+the corner. More screenshots in [`imgs/`](imgs/).
 
 ---
 

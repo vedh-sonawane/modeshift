@@ -145,5 +145,10 @@
     "file": "policy_ebike.png",
     "w": 768,
     "h": 768
+  },
+  "policy_remote": {
+    "file": "policy_remote.png",
+    "w": 768,
+    "h": 768
   }
 }
