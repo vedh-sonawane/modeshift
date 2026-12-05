@@ -54,27 +54,31 @@ export default function App() {
               <button onClick={() => setDrawer(true)} className="text-txt-secondary ease-shift hover:text-txt-primary">Details</button>
             </motion.div>
 
-            {/* result card, above the command bar */}
-            <div className="pointer-events-auto absolute bottom-28 left-1/2 -translate-x-1/2">
-              <ResultCard />
-            </div>
+            {/* result card, top-centre (clear of the bottom controls) */}
+            {!autopilotOpen && (
+              <div className="pointer-events-auto absolute left-1/2 top-5 -translate-x-1/2">
+                <ResultCard />
+              </div>
+            )}
 
-            {/* single command input, bottom-centre */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-              className="pointer-events-auto absolute bottom-12 left-1/2 -translate-x-1/2"
-            >
-              <CommandBar />
-            </motion.div>
+            {/* single command input, bottom-centre (hidden while Autopilot is open) */}
+            {!autopilotOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+                className="pointer-events-auto absolute bottom-14 left-1/2 -translate-x-1/2"
+              >
+                <CommandBar />
+              </motion.div>
+            )}
 
             {/* one thin mode-share bar along the bottom edge */}
             <div className="pointer-events-auto absolute inset-x-0 bottom-0">
               <ModeBar />
             </div>
 
-            {/* resident dossier, pinned right */}
-            <div className="pointer-events-auto absolute right-7 top-28 w-[330px]">
+            {/* resident dossier, pinned on the empty left side */}
+            <div className="pointer-events-auto absolute left-6 top-40 w-[360px]">
               <Dossier />
             </div>
 

@@ -61,6 +61,7 @@ export default function MapView() {
       container: containerRef.current, style: CARTO_DARK,
       center: OAKVILLE.center, zoom: OAKVILLE.zoom, pitch: OAKVILLE.pitch,
       bearing: OAKVILLE.bearing, antialias: true,
+      attributionControl: { compact: true },
     });
     const overlay = new MapboxOverlay({ interleaved: true, layers: [] });
     map.addControl(overlay);

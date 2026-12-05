@@ -39,7 +39,7 @@ export default function ResultCard() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 10 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="w-[560px] rounded-2xl px-5 py-4"
+        className="w-[520px] rounded-2xl px-5 py-4"
         style={{ background: 'rgba(10,13,18,0.9)', backdropFilter: 'blur(24px)', boxShadow: '0 24px 60px -16px rgba(0,0,0,0.85)' }}
       >
         <div className="flex items-start justify-between">

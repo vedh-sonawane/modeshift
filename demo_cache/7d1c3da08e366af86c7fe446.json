@@ -1,0 +1,22 @@
+{
+"result": {
+"title": "Drive-Friendly Policy to Raise QEW Traffic",
+"summary": "The twin has no direct lever for adding QEW traffic, so this maps to the closest interventions: free parking at employment sites and GO stations and no remote work, which make driving more attractive and should push more trips onto the QEW.",
+"levers": [
+{
+"type": "parking_price",
+"location": "employment",
+"price_per_day": 0
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 0
+},
+{
+"type": "remote_work",
+"days_per_week": 0
+}
+]
+}
+}

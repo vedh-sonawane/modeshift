@@ -1,0 +1,17 @@
+{
+"result": {
+"title": "More Frequent Lakeshore West GO Trains",
+"summary": "Increase Lakeshore West GO train frequency to a 10-minute headway to give West Oak Trails / Palermo commuters to Toronto a faster, more convenient alternative to driving, with a park-and-ride option at Oakville GO to ease access to the added service.",
+"levers": [
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 10
+},
+{
+"type": "park_and_ride",
+"station": "Oakville GO"
+}
+]
+}
+}
