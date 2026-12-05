@@ -1,0 +1,28 @@
+{
+"result": {
+"title": "More Buses, Fewer Cars",
+"summary": "Increase bus frequency on major Oakville corridors (Dundas, Trafalgar, Lakeshore) and add a downtown congestion charge to discourage car trips, since removing cars outright is not a supported lever and is mapped to the closest intervention, a congestion charge.",
+"levers": [
+{
+"type": "bus_headway",
+"corridor": "Dundas",
+"headway_min": 10
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 10
+},
+{
+"type": "bus_headway",
+"corridor": "Lakeshore",
+"headway_min": 10
+},
+{
+"type": "congestion_charge",
+"charge_dollars": 10,
+"location": "downtown"
+}
+]
+}
+}

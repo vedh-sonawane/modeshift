@@ -1,0 +1,13 @@
+{
+"result": {
+"title": "No policy detected (placeholder)",
+"summary": "No transport policy was described, so this placeholder models a modest bus frequency improvement on Dundas as the closest default; please describe a policy such as fares, parking, bike lanes, or GO service to replace it.",
+"levers": [
+{
+"type": "bus_headway",
+"corridor": "Dundas",
+"headway_min": 15
+}
+]
+}
+}

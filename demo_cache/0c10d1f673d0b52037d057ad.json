@@ -1,0 +1,23 @@
+{
+"result": {
+"title": "Better Airport Access (Aviation Proxy)",
+"summary": "Aeroplane service isn't a lever the model supports, so this is mapped to the closest options: more frequent Lakeshore West GO trains (15 min) and a new Dundas bus route (20 min) to improve connections toward Pearson Airport.",
+"levers": [
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "new_bus_route",
+"corridor": "Dundas",
+"headway_min": 20,
+"zones_served": [
+"Oakville GO",
+"Uptown Core",
+"Palermo"
+]
+}
+]
+}
+}

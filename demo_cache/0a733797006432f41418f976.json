@@ -1,0 +1,72 @@
+{
+"result": {
+"title": "Car-Free Oakville (Closest Approximation)",
+"summary": "A full car ban can't be modelled directly, so it is mapped to the closest levers: a prohibitive town-wide congestion charge, very high parking prices, free and frequent transit, GO upgrades, and active-transport investment.",
+"levers": [
+{
+"type": "congestion_charge",
+"charge_dollars": 50,
+"location": "all"
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 60
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 60
+},
+{
+"type": "parking_price",
+"location": "employment",
+"price_per_day": 60
+},
+{
+"type": "transit_fare",
+"delta_dollars": -999
+},
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 5
+},
+{
+"type": "bus_headway",
+"corridor": "Dundas",
+"headway_min": 5
+},
+{
+"type": "bus_headway",
+"corridor": "Lakeshore",
+"headway_min": 5
+},
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 10
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Dundas",
+"Trafalgar",
+"Lakeshore",
+"Speers",
+"Kerr"
+],
+"zones_affected": [
+"all"
+]
+},
+{
+"type": "walkability",
+"corridor": "Lakeshore",
+"zones_affected": [
+"all"
+]
+}
+]
+}
+}
