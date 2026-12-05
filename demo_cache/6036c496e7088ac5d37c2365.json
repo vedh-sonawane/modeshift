@@ -1,0 +1,17 @@
+{
+"result": {
+"title": "Calmer GO Trains with Fare Discount",
+"summary": "Run Lakeshore West GO trains every 15 minutes to reduce crowding and wait stress, and cut transit fares by $1.50 to make riding cheaper.",
+"levers": [
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+},
+{
+"type": "transit_fare",
+"delta_dollars": -1.5
+}
+]
+}
+}

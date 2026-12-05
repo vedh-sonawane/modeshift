@@ -1,0 +1,13 @@
+{
+"result": {
+"title": "Downtown Congestion Charge",
+"summary": "Introduce a congestion charge downtown, modeled as a $15/day downtown parking price, while the wide sidewalks in Old Oakville can't be modeled because no available lever covers pedestrian infrastructure.",
+"levers": [
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 15
+}
+]
+}
+}

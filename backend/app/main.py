@@ -104,6 +104,7 @@ async def bootstrap() -> dict:
             "home": [r.home[1], r.home[0]],
             "work": [r.work[1], r.work[0]],
             "mode": mode,
+            "route": f"{r.home_zone}||{r.work_place}",
         })
 
     go = [{"name": s.get("name"), "lng": s.get("lng"), "lat": s.get("lat")}
@@ -112,6 +113,7 @@ async def bootstrap() -> dict:
     return {
         "zones": bundle.zones,
         "routes": bundle.routes,
+        "routePaths": bundle.routes_od,
         "goStations": go,
         "residents": particles,
         "baseline": app.state.baseline.model_dump(),

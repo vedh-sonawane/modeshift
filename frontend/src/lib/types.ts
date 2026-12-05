@@ -204,6 +204,7 @@ export interface ResidentParticle {
   home: LngLat;
   work: LngLat;
   mode: Mode;
+  route: string; // key into BootstrapPayload.routePaths ("zone||destination")
 }
 
 export interface SourceRef {
@@ -220,6 +221,7 @@ export type AssetManifest = Record<string, unknown>;
 export interface BootstrapPayload {
   zones: GeoJSONFeatureCollection;
   routes: RouteLine[];
+  routePaths: Record<string, LngLat[]>;
   goStations: GoStation[];
   residents: ResidentParticle[];
   baseline: SimResult;

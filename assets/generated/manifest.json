@@ -82,5 +82,23 @@
     "w": 768,
     "h": 768,
     "seed": 10063
+  },
+  "zone_glow": {
+    "file": "zone_glow.png",
+    "w": 1024,
+    "h": 1024,
+    "seed": 10070
+  },
+  "hud_noise": {
+    "file": "hud_noise.png",
+    "w": 1024,
+    "h": 1024,
+    "seed": 10077
+  },
+  "townhall_bg": {
+    "file": "townhall_bg.png",
+    "w": 1216,
+    "h": 704,
+    "seed": 10084
   }
 }

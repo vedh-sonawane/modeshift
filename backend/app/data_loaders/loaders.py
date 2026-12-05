@@ -36,6 +36,7 @@ class DataBundle:
     census: dict[str, Any] = field(default_factory=dict)
     emissions: dict[str, Any] = field(default_factory=dict)
     headways: dict[str, Any] = field(default_factory=dict)       # route_id -> peak headway min
+    routes_od: dict[str, Any] = field(default_factory=dict)      # "zone||dest" -> road polyline [[lng,lat]]
     warnings: list[str] = field(default_factory=list)            # graceful-degradation notes
 
 
@@ -136,6 +137,12 @@ def _load_emissions(bundle: DataBundle) -> None:
         "is_estimate": True}
 
 
+def _load_routes(bundle: DataBundle) -> None:
+    """Road-following commute polylines keyed "zone||dest" (osmnx precompute)."""
+    raw = _read_json(config.DATA_DIR / "routes_oakville.json", bundle.warnings, "Road routes")
+    bundle.routes_od = (raw or {}).get("routes", {}) if isinstance(raw, dict) else {}
+
+
 def load_all() -> DataBundle:
     """Load every dataset into a typed DataBundle. Degrades gracefully; records
     anything missing/approximate in `bundle.warnings` instead of fabricating data."""
@@ -145,4 +152,5 @@ def load_all() -> DataBundle:
     _load_zones(bundle)
     _load_census(bundle)
     _load_emissions(bundle)
+    _load_routes(bundle)
     return bundle

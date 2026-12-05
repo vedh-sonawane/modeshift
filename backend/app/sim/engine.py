@@ -68,6 +68,12 @@ class Simulator:
         self.commuter_total = 54_320.0
         self.scale = self.commuter_total / max(self.n, 1)
 
+        # One fixed uniform draw per resident. Modes are assigned by inverse-CDF of
+        # each resident's choice probabilities against this draw (a deterministic Monte
+        # Carlo realization of the logit), so a policy that shifts shares by a few
+        # percent visibly flips a few percent of individuals, not just a handful.
+        self._u_draw = np.random.default_rng(777).random(self.n)
+
         self.asc = {m: 0.0 for m in MODES}
         self._baseline = None  # cached (SimResult, modes)
         self._base_logsum = None
@@ -172,6 +178,12 @@ class Simulator:
         e = np.where(u <= _NEG / 2, 0.0, e)
         return e / e.sum(axis=1, keepdims=True)
 
+    def _assign(self, p):
+        """Assign each resident a single mode by inverse-CDF against their fixed draw."""
+        c = np.cumsum(p, axis=1)
+        idx = np.clip((c < self._u_draw[:, None]).sum(axis=1), 0, 4)
+        return [MODES[int(i)] for i in idx]
+
     def _logsum(self, u):
         m = u.max(axis=1, keepdims=True)
         e = np.where(u <= _NEG / 2, 0.0, np.exp(u - m))
@@ -254,10 +266,11 @@ class Simulator:
         co2, vkt, exp_pkm = self._co2_and_vkt(p, 1.0)
         self._base_zone_co2 = self._zone_co2(exp_pkm)
         self._base_co2 = co2
-        # write per-resident baseline probabilities for the dossier/chat
+        # write per-resident baseline probabilities + assigned mode for dossier/chat/map
+        assigned = self._assign(p)
         for i, r in enumerate(self.residents):
             r.base_probs = {m: round(float(p[i, j]), 4) for j, m in enumerate(MODES)}
-            r.base_mode = MODES[int(p[i].argmax())]
+            r.base_mode = assigned[i]
         shares = {m: round(float(p[:, j].mean()), 4) for j, m in enumerate(MODES)}
         result = SimResult(
             label="baseline", mode_shares=shares, co2_tonnes_yr=round(co2, 1),
@@ -267,7 +280,7 @@ class Simulator:
             equity=[EquityRow(income_band=b, gen_cost_change_pct=0.0, co2_change_pct=0.0)
                     for b in IncomeBand],
             annual_cost_dollars=0.0, cost_per_tonne=None, is_estimate=True)
-        modes = [(r.id, r.base_mode) for r in self.residents]
+        modes = [(r.id, assigned[i]) for i, r in enumerate(self.residents)]
         self._baseline = (result, modes)
 
     def _policy_cost(self, policy: Policy) -> float:
@@ -339,7 +352,8 @@ class Simulator:
         saved = base_co2 - co2
         cost_per_tonne = round(annual_cost / saved, 0) if saved > 1 and annual_cost > 0 else None
 
-        modes = [(self.residents[i].id, MODES[int(p[i].argmax())]) for i in range(self.n)]
+        assigned = self._assign(p)
+        modes = [(self.residents[i].id, assigned[i]) for i in range(self.n)]
         result = SimResult(
             label=policy.title or "policy", mode_shares=shares,
             co2_tonnes_yr=round(co2, 1), co2_change_pct=round(co2_change, 1),
