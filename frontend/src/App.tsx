@@ -14,6 +14,7 @@ import TownHall from './components/TownHall';
 import Autopilot from './components/Autopilot';
 import PolicyFlash from './components/PolicyFlash';
 import EnviroPanel from './components/EnviroPanel';
+import ResidentList from './components/ResidentList';
 
 export default function App() {
   const phase = useStore((s) => s.phase);
@@ -109,6 +110,9 @@ export default function App() {
 
             {/* GPU-painted policy flash (centre, pops + fades on apply) */}
             <PolicyFlash />
+
+            {/* reliable resident picker (no need to click a tiny moving vehicle) */}
+            <ResidentList />
 
             {/* autopilot slides up when opened */}
             <Autopilot />
