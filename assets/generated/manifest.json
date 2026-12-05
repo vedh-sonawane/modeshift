@@ -110,5 +110,10 @@
     "file": "env_after.png",
     "w": 1216,
     "h": 704
+  },
+  "policy_bike": {
+    "file": "policy_bike.png",
+    "w": 768,
+    "h": 768
   }
 }
