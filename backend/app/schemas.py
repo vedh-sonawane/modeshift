@@ -137,8 +137,9 @@ class Policy(BaseModel):
 # ---- Simulation outputs ----------------------------------------------------
 class EquityRow(BaseModel):
     income_band: IncomeBand
-    gen_cost_change_pct: float       # % change in avg generalized cost (negative = better off)
-    co2_change_pct: float
+    gen_cost_week_dollars: float = 0.0   # change in weekly commute cost ($/week; +=pays more)
+    gen_cost_change_pct: float = 0.0     # legacy % (kept for reference; $/week is the shown metric)
+    co2_change_pct: float = 0.0
 
 class ZoneResult(BaseModel):
     zone: str
@@ -153,8 +154,11 @@ class SimResult(BaseModel):
     vkt_km_yr: float                         # annual vehicle-km travelled
     per_zone: list[ZoneResult] = Field(default_factory=list)
     equity: list[EquityRow] = Field(default_factory=list)
-    annual_cost_dollars: float = 0.0         # estimated annual policy cost
+    annual_cost_dollars: float = 0.0         # estimated annual policy cost (negative = net revenue)
     cost_per_tonne: Optional[float] = None   # $ / tonne CO2 saved (None if no saving)
+    mode_shift_pct: float = 0.0              # % of commuters who changed main mode (sanity metric)
+    high_shift_flag: bool = False            # True if mode shift exceeds a realistic single-policy bound
+    co_benefit_dollars_yr: float = 0.0       # annual social value: health + air quality + safety ($/yr)
     is_estimate: bool = True                 # cost/emissions are estimates - show label
 
 

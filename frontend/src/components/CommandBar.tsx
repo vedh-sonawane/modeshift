@@ -48,7 +48,7 @@ export default function CommandBar() {
   };
 
   return (
-    <div className="w-[620px]">
+    <div className="w-[min(620px,94vw)]">
       <AnimatePresence>
         {focused && !busy && (
           <motion.div

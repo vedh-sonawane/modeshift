@@ -75,16 +75,28 @@ def select_participants(residents, before_after: dict) -> list[dict]:
     return [pack(r, "helped") for r in helped] + [pack(r, "hurt") for r in hurt]
 
 
+_MODE_WORD = {"car": "drive", "bus": "take the bus", "go": "take the GO train",
+              "bike": "bike", "walk": "walk"}
+
+
 def _turn_system(p: dict, policy: Policy) -> str:
-    role = ("This policy helps you: you are switching off driving." if p["role"] == "helped"
-            else "This policy does not win you over: you keep driving and may bear new costs.")
+    before, after = p.get("base_mode", "car"), p.get("after_mode", p.get("base_mode", "car"))
+    bw, aw = _MODE_WORD.get(before, before), _MODE_WORD.get(after, after)
+    if after != before:
+        move = (f"Before this policy you used to {bw}; under it you now {aw}, and you are glad you "
+                f"made the switch. You must speak as someone who now {aw}s - never claim you still {bw}.")
+    elif before == "car":
+        move = ("You drive, and under this policy you are STILL driving - it did not win you over and "
+                "you may be paying more. Never claim you switched to transit or biking.")
+    else:
+        move = f"You {bw}, and that does not change under this policy. Stay consistent with that."
     return (
         f"You are {p['name']}, a synthetic Oakville resident at a live town-hall meeting. "
-        f"You are {p['income_band']} income, live in {p['home_zone']}, commute to {p['work_place']}, "
-        f"and currently drive. {role} "
-        f'The policy on the table is "{policy.title}": {policy.summary}. '
+        f"You are {p['income_band']} income, live in {p['home_zone']}, commute to {p['work_place']}. "
+        f"{move} The policy on the table is \"{policy.title}\": {policy.summary}. "
         "Speak in first person, ONE or TWO sentences, specific and natural, reacting to the debate so "
-        "far. Do not repeat others verbatim. No emojis, no statistics you cannot know.")
+        "far. Stay 100% consistent with your own commute above for the whole debate. No emojis, no "
+        "statistics you cannot know.")
 
 
 async def stream_townhall(participants: list[dict], policy: Policy) -> AsyncIterator[dict]:
@@ -105,7 +117,6 @@ async def stream_townhall(participants: list[dict], policy: Policy) -> AsyncIter
     transcript: list[str] = []
     for idx, p in enumerate(turns):
         speaker = {"id": p["id"], "name": p["name"]}
-        yield {"speaker": speaker, "delta": ""}
         context = "\n".join(transcript[-6:]) or "(You are opening the discussion.)"
         user = f"Debate so far:\n{context}\n\nIt is your turn, {p['name']}. Respond now."
         said: list[str] = []
@@ -113,9 +124,14 @@ async def stream_townhall(participants: list[dict], policy: Policy) -> AsyncIter
                                        [{"role": "user", "content": user}],
                                        max_tokens=220,
                                        cache_tag=f"townhall-{policy.title}-{idx}-{p['id']}"):
+            if not delta:
+                continue
             said.append(delta)
+            # speaker travels with every delta; the first non-empty delta registers the turn,
+            # so a turn that produces nothing never shows up as an empty bubble.
             yield {"speaker": speaker, "delta": delta}
-        transcript.append(f"{p['name']}: {''.join(said).strip()}")
+        if said:
+            transcript.append(f"{p['name']}: {''.join(said).strip()}")
 
 
 _GRIEVANCE_SCHEMA = {

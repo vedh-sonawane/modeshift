@@ -42,7 +42,7 @@ export default function Autopilot() {
         <motion.div
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
-          className="panel pointer-events-auto absolute bottom-14 left-1/2 w-[780px] -translate-x-1/2 p-5"
+          className="panel pointer-events-auto absolute bottom-14 left-1/2 w-[min(780px,94vw)] -translate-x-1/2 p-5"
         >
           <div className="flex items-center justify-between">
             <div>

@@ -147,6 +147,7 @@ export interface Policy {
 /* ---- Simulation outputs ------------------------------------------------- */
 export interface EquityRow {
   income_band: IncomeBand;
+  gen_cost_week_dollars: number;
   gen_cost_change_pct: number;
   co2_change_pct: number;
 }
@@ -165,6 +166,9 @@ export interface SimResult {
   equity: EquityRow[];
   annual_cost_dollars: number;
   cost_per_tonne: number | null;
+  mode_shift_pct: number;
+  high_shift_flag: boolean;
+  co_benefit_dollars_yr?: number;
   is_estimate: boolean;
 }
 

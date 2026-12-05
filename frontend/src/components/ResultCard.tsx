@@ -23,13 +23,13 @@ export default function ResultCard() {
   const total = Object.keys(modesById).length || 1;
   const pct = Math.round((switched / total) * 100);
   const low = sim!.equity.find((e) => (e.income_band as IncomeBand) === 'low');
-  const equityLine = low
-    ? low.gen_cost_change_pct < -0.5
-      ? `Low-income residents better off (${low.gen_cost_change_pct.toFixed(1)}%)`
-      : low.gen_cost_change_pct > 0.5
-        ? `Low-income residents pay more (+${low.gen_cost_change_pct.toFixed(1)}%)`
-        : 'Roughly neutral across income bands'
-    : '';
+  const wk = low?.gen_cost_week_dollars ?? 0;
+  const equityLine = Math.abs(wk) < 1
+    ? 'Roughly neutral across income bands'
+    : wk > 0
+      ? `Low-income drivers pay about +$${Math.round(wk)}/week`
+      : `Low-income residents save about $${Math.round(-wk)}/week`;
+  const cost = sim!.annual_cost_dollars;
 
   return (
     <AnimatePresence>
@@ -39,7 +39,7 @@ export default function ResultCard() {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 8 }}
         transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
-        className="panel w-[520px] px-5 py-4"
+        className="panel w-[min(520px,94vw)] px-5 py-4"
       >
         <div className="flex items-start justify-between">
           <div className="text-[15px] font-semibold text-txt-primary">{policy!.title}</div>
@@ -49,10 +49,17 @@ export default function ResultCard() {
           <Stat value={switched.toLocaleString()} label={`switched · ${pct}%`} />
           <Stat value={`${sim!.co2_change_pct > 0 ? '+' : ''}${sim!.co2_change_pct.toFixed(1)}%`}
                 label="commute CO₂" color={sim!.co2_change_pct <= 0 ? 'var(--positive)' : 'var(--negative)'} />
-          <Stat value={`$${(sim!.annual_cost_dollars / 1_000_000).toFixed(1)}M`} label="per year · est." />
-          {sim!.cost_per_tonne != null && <Stat value={`$${Math.round(sim!.cost_per_tonne).toLocaleString()}`} label="per tonne" />}
+          <Stat value={`${cost < 0 ? '+' : ''}$${Math.abs(cost / 1_000_000).toFixed(1)}M`}
+                label={cost < 0 ? 'revenue / yr · est.' : 'cost / yr · est.'}
+                color={cost < 0 ? 'var(--positive)' : undefined} />
+          {sim!.cost_per_tonne != null && sim!.cost_per_tonne > 0 && <Stat value={`$${Math.round(sim!.cost_per_tonne).toLocaleString()}`} label="per tonne" />}
         </div>
         {equityLine && <div className="mt-3 border-t border-hairline pt-3 text-[12px] text-txt-secondary">{equityLine}</div>}
+        {sim!.high_shift_flag && (
+          <div className="mt-2 text-[11px]" style={{ color: 'var(--caution)' }}>
+            Large modelled shift ({sim!.mode_shift_pct.toFixed(0)}%) — treat as an upper bound.
+          </div>
+        )}
       </motion.div>
     </AnimatePresence>
   );

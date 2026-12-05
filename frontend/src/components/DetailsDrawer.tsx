@@ -76,18 +76,21 @@ export default function DetailsDrawer({ open, onClose }: { open: boolean; onClos
               <Section title="Equity by income band">
                 <div className="flex flex-col gap-2 text-[12px]">
                   {sim.equity.map((e) => {
-                    const good = e.gen_cost_change_pct <= 0;
+                    const good = e.gen_cost_week_dollars <= 0;
                     return (
                       <div key={e.income_band} className="flex items-center justify-between">
                         <span className="text-txt-secondary">{INCOME_LABEL[e.income_band as IncomeBand]}</span>
                         <span className="num" style={{ color: good ? 'var(--positive)' : 'var(--negative)' }}>
-                          {e.gen_cost_change_pct > 0 ? '+' : ''}{e.gen_cost_change_pct.toFixed(1)}%
+                          {e.gen_cost_week_dollars > 0 ? '+' : ''}${Math.abs(e.gen_cost_week_dollars).toFixed(0)}/wk
                         </span>
                       </div>
                     );
                   })}
                 </div>
-                <div className="mt-2 text-[10px] text-txt-faint">Change in generalized travel cost. Negative is better off.</div>
+                <div className="mt-2 text-[10px] leading-snug text-txt-faint">
+                  Change in a typical commuter&apos;s weekly travel cost (fares, parking, and the dollar value
+                  of time), by household income band. Positive means they pay more; negative means they save.
+                </div>
               </Section>
             )}
 

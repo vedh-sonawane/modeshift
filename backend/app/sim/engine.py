@@ -27,7 +27,10 @@ _GO_EAST = {"mississauga", "toronto"}
 B_IVT = -0.035     # per minute in-vehicle
 B_WAIT = -0.055    # per minute waiting (valued worse than in-vehicle)
 B_ACC = -0.045     # per minute walking/access
-B_COST = -0.18     # per dollar, divided by an income scale so higher income is less cost-sensitive
+# Cost coefficient set so value of time = B_IVT/B_COST ~ $21/hr (mid income), within the
+# standard commuter VOT range. Lower magnitude than a naive fit => realistic (not hyper-elastic)
+# response to parking/congestion charges. See research/model-realism.md.
+B_COST = -0.13     # per dollar (per one-way trip), divided by income scale
 
 # Baseline level-of-service assumptions.
 CAR_SPEED, BUS_SPEED, GO_SPEED, BIKE_SPEED, WALK_SPEED = 38.0, 22.0, 55.0, 15.0, 4.8  # km/h
@@ -52,6 +55,7 @@ class Simulator:
         self.income_scale = np.array([r.income_scale for r in residents])
         self.has_car = np.array([r.has_car for r in residents])
         self.ext_east = np.array([r.work_place in _GO_EAST for r in residents])
+        self.workplace = np.array([r.work_place for r in residents])
         self.stop_walk = np.array([r.nearest_stop_walk_min for r in residents])
         self.go_walk = np.array([r.nearest_go_walk_min for r in residents])
         self.zone = np.array([r.home_zone for r in residents])
@@ -125,14 +129,14 @@ class Simulator:
                 else:
                     bus_fare[mask] = np.maximum(bus_fare[mask] + d, 0.0)
             elif t == "parking_price":
-                price = max(float(lev.price_per_day), 0.0)
+                per_trip = max(float(lev.price_per_day), 0.0) / 2.0   # daily charge -> per one-way trip
                 loc = (lev.location or "").lower()
                 if "employment" in loc or "all" in loc:
-                    car_parking += price                      # workplace parking charge everywhere
-                else:
-                    # GO-station / downtown parking charge hits the commuters who would
-                    # park there: the GO catchment heading east (Toronto / Mississauga).
-                    car_parking += np.where(self.ext_east, price, 0.0)
+                    car_parking += per_trip                           # workplace parking: all drivers pay
+                elif "downtown" in loc:
+                    car_parking += np.where(self.workplace == "oakville", per_trip, 0.0)
+                else:   # go_station: only the GO park-and-ride catchment (eastbound) pays
+                    car_parking += np.where(self.ext_east, per_trip, 0.0)
             elif t == "bike_lanes":
                 bike_bonus_min += 6.0      # safer, more direct routes feel ~6 min shorter
                 bike_max = np.full(n, BIKE_MAX_KM + 3.0)
@@ -140,7 +144,9 @@ class Simulator:
                 bike_bonus_min += 8.0      # e-bike effort/speed boost
                 bike_max = np.full(n, BIKE_MAX_KM + 8.0)
             elif t == "remote_work":
-                remote_factor = max(0.0, 1.0 - float(lev.days_per_week) / 5.0)
+                # only the ~40% of commute jobs that can realistically go remote are affected
+                WFH_SHARE = 0.40
+                remote_factor = max(0.0, 1.0 - WFH_SHARE * float(lev.days_per_week) / 5.0)
             elif t == "walkability":
                 zs = set(getattr(lev, "zones_affected", []) or [])
                 if zs:
@@ -151,7 +157,12 @@ class Simulator:
                     walk_bonus_min = walk_bonus_min + 3.0
                     walk_max = walk_max + 0.8
             elif t == "congestion_charge":
-                car_parking += max(float(getattr(lev, "charge_dollars", 0.0)), 0.0)
+                per_trip = max(float(getattr(lev, "charge_dollars", 0.0)), 0.0) / 2.0
+                cloc = (getattr(lev, "location", "") or "").lower()
+                if "all" in cloc:
+                    car_parking += per_trip
+                else:   # downtown / core cordon: only trips driving INTO the core pay
+                    car_parking += np.where(self.workplace == "oakville", per_trip, 0.0)
             elif t == "park_and_ride":
                 go_walk = np.where(self.ext_east, go_walk * 0.6, go_walk)  # lot shortens GO access
             elif t == "carpool_hov":
@@ -286,6 +297,7 @@ class Simulator:
         co2, vkt, exp_pkm = self._co2_and_vkt(p, 1.0)
         self._base_zone_co2 = self._zone_co2(exp_pkm)
         self._base_co2 = co2
+        self._base_pkm = exp_pkm.sum(axis=0)   # annual pkm per mode at baseline
         # write per-resident baseline probabilities + assigned mode for dossier/chat/map
         assigned = self._assign(p)
         for i, r in enumerate(self.residents):
@@ -355,19 +367,19 @@ class Simulator:
         # equity: change in generalized cost (money-metric of the logsum) by income
         # band, expressed as a percent of the town-wide baseline generalized cost so
         # the metric is bounded and comparable across bands. Negative = better off.
-        ec_after = -logsum / abs(B_COST)
+        ec_after = -logsum / abs(B_COST)          # $ per one-way trip (money-metric of logsum)
         ec_before = -self._base_logsum / abs(B_COST)
         denom = float(np.mean(ec_before)) or 1.0
+        TRIPS_PER_WEEK = 10                        # 5 commute days x round trip
         equity = []
         for b in IncomeBand:
             mask = self.band == b.value
-            if mask.any():
-                delta = float(ec_after[mask].mean() - ec_before[mask].mean())
-                gc_pct = delta / denom * 100.0
-            else:
-                gc_pct = 0.0
-            equity.append(EquityRow(income_band=b, gen_cost_change_pct=round(gc_pct, 2),
-                                    co2_change_pct=round(co2_change, 1)))
+            delta = float(ec_after[mask].mean() - ec_before[mask].mean()) if mask.any() else 0.0
+            equity.append(EquityRow(
+                income_band=b,
+                gen_cost_week_dollars=round(delta * TRIPS_PER_WEEK, 1),
+                gen_cost_change_pct=round(delta / denom * 100.0, 2),
+                co2_change_pct=round(co2_change, 1)))
 
         annual_cost = self._policy_cost(policy)
         saved = base_co2 - co2
@@ -375,11 +387,26 @@ class Simulator:
 
         assigned = self._assign(p)
         modes = [(self.residents[i].id, assigned[i]) for i in range(self.n)]
+        # sanity metric: share of commuters who changed main mode (half the L1 share change)
+        base_shares = self._baseline[0].mode_shares if self._baseline else shares
+        mode_shift = 0.5 * sum(abs(shares.get(m, 0.0) - base_shares.get(m, 0.0)) for m in MODES)
+
+        # social co-benefits ($/yr): health value of new active travel + avoided-car air quality
+        # and collision/safety savings. Per-km factors from VTPI / NACTO / public-health valuations.
+        idx = {m: i for i, m in enumerate(MODES)}
+        pkm_now = exp_pkm.sum(axis=0)
+        bp = self._base_pkm
+        active_gain = max((pkm_now[idx["bike"]] + pkm_now[idx["walk"]]) - (bp[idx["bike"]] + bp[idx["walk"]]), 0.0)
+        car_avoided = max(bp[idx["car"]] - pkm_now[idx["car"]], 0.0)
+        co_benefit = active_gain * 1.30 + car_avoided * 0.33   # $/km (health; air quality + safety)
+
         result = SimResult(
             label=policy.title or "policy", mode_shares=shares,
             co2_tonnes_yr=round(co2, 1), co2_change_pct=round(co2_change, 1),
             vkt_km_yr=round(vkt, 1), per_zone=per_zone, equity=equity,
             annual_cost_dollars=round(annual_cost, 0), cost_per_tonne=cost_per_tonne,
+            mode_shift_pct=round(mode_shift * 100.0, 1), high_shift_flag=bool(mode_shift > 0.15),
+            co_benefit_dollars_yr=round(co_benefit, 0),
             is_estimate=True)
         return result, modes
 
