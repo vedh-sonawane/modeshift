@@ -159,3 +159,10 @@ async def tiles_token() -> dict:
 # Serve the AI-painted assets (and manifest) at /assets.
 config.ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/assets", StaticFiles(directory=str(config.ASSETS_DIR)), name="assets")
+
+# In production, serve the built frontend from the same origin so /api and /assets need no proxy
+# or CORS. This mount is last, so the /api routes and /assets above always take precedence. The
+# bundle lives under /static (vite build.assetsDir), which never collides with /assets.
+FRONTEND_DIST = config.REPO_DIR / "frontend" / "dist"
+if FRONTEND_DIST.exists():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIST), html=True), name="frontend")

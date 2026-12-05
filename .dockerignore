@@ -1,0 +1,18 @@
+# keep the build context small and never bake secrets or build output into the image
+**/node_modules
+frontend/dist
+backend/.env
+**/.env
+**/__pycache__
+**/*.pyc
+.git
+.venv
+backend/.venv
+data/raw
+imgs
+research
+demo_cache/*.log
+demo_cache/*.output
+demo_cache/pup*
+demo_cache/edge*
+demo_cache/*.png

@@ -1,17 +1,15 @@
-# Render blueprint for the MODESHIFT backend (long-running FastAPI server).
-# Render dashboard: New > Blueprint > pick this repo. Then set the secret env vars.
+# Render blueprint: one Docker web service that builds the frontend and serves it from the
+# FastAPI backend. Render dashboard: New > Blueprint > pick this repo, then set the secret env vars.
 services:
   - type: web
-    name: modeshift-backend
-    runtime: python
-    rootDir: backend
+    name: modeshift
+    runtime: docker
     plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: CESIUM_ION_TOKEN
         sync: false
-      # Optional: set DEMO_MODE=1 to replay cached responses for the scripted demo only.
+      # Optional: DEMO_MODE=1 replays cached Claude responses for the scripted demo only.
       # Leave unset for a live, fully interactive public deploy.
