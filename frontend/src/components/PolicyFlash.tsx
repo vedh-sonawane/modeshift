@@ -43,13 +43,17 @@ export default function PolicyFlash() {
           transition={{ duration: 0.4, ease: [0.2, 0, 0, 1] }}
           className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
         >
-          <div className="overflow-hidden rounded-2xl" style={{ boxShadow: '0 30px 80px -20px rgba(0,0,0,0.8)', border: '1px solid rgba(255,255,255,0.14)' }}>
+          <div className="relative overflow-hidden rounded-2xl"
+            style={{ background: '#f5f2ea', boxShadow: '0 30px 90px -20px rgba(0,0,0,0.85)', border: '1px solid rgba(255,255,255,0.18)' }}>
             <img src={`/assets/${shown.key}.png`} alt="" width={300} height={300}
               onError={(e) => { (e.currentTarget.closest('[class*=pointer-events]') as HTMLElement).style.display = 'none'; }}
-              style={{ display: 'block', width: 300, height: 300, objectFit: 'cover' }} />
-            <div className="absolute inset-x-0 bottom-0 px-4 py-3 text-[14px] font-semibold text-white"
-              style={{ background: 'linear-gradient(to top, rgba(6,9,14,0.85), transparent)', textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
-              {LABEL[shown.key] ?? 'Policy applied'}
+              style={{ display: 'block', width: 300, height: 264, objectFit: 'contain', padding: 14 }} />
+            <div className="flex items-center justify-between px-4 py-2.5"
+              style={{ borderTop: '1px solid rgba(20,24,30,0.10)' }}>
+              <span className="text-[14px] font-semibold" style={{ color: '#171a1f', letterSpacing: '-0.01em' }}>
+                {LABEL[shown.key] ?? 'Policy applied'}
+              </span>
+              <span className="num text-[10px]" style={{ color: 'rgba(23,26,31,0.45)' }}>AI SKETCH</span>
             </div>
           </div>
         </motion.div>
