@@ -255,6 +255,7 @@ export interface BootstrapPayload {
   palette: Record<string, [number, number, number]>;
   sources: SourceRef[];
   assets: AssetManifest;
+  cesiumToken?: string;
 }
 
 /* ---- Chat ---------------------------------------------------------------- */

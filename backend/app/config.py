@@ -32,3 +32,7 @@ N_RESIDENTS = int(os.getenv("MODESHIFT_N_RESIDENTS", "4000"))
 RANDOM_SEED = 42  # synthetic population is deterministic for reproducible demos
 
 HAS_KEY = bool(ANTHROPIC_API_KEY)
+
+# ---- Cesium ion (optional): Google Photorealistic 3D Tiles basemap ---------
+# Browser-side token used by deck.gl in the client. backend/.env is gitignored.
+CESIUM_ION_TOKEN = os.getenv("CESIUM_ION_TOKEN", "")

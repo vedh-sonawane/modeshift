@@ -121,6 +121,7 @@ async def bootstrap() -> dict:
         "palette": MODE_COLORS,
         "sources": _curated_sources(),
         "assets": _load_manifest(),
+        "cesiumToken": config.CESIUM_ION_TOKEN,
         "warnings": bundle.warnings,
     }
 
