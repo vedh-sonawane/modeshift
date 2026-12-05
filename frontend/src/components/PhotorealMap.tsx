@@ -133,6 +133,7 @@ export default function PhotorealMap({ url }: { url: string }) {
       const modes = modesRef.current, base = baseRef.current, active = policyRef.current != null;
       const vehs = vehRef.current;
       const buckets: Record<string, unknown[]> = { car: [], bus: [], go: [] }; const small: unknown[] = [];
+      const hits: { position: [number, number]; id: number }[] = [];   // big flat pick targets
       let waveR = Infinity; const wv = waveRef.current;
       if (wv) { const prog = (now - wv.t0) / 1900; waveR = prog * 0.12; if (prog > 1.5) waveRef.current = null; }
       const cx = OAKVILLE.longitude, cy = OAKVILLE.latitude;
@@ -147,20 +148,31 @@ export default function PhotorealMap({ url }: { url: string }) {
         const row = { position: pos, heading, color: [c[0], c[1], c[2], 255], id: v.id };
         if (m === 'car' || m === 'bus' || m === 'go') buckets[m].push(row);
         else small.push({ position: pos, color: MODE_COLORS[m] ?? [200, 200, 200], id: v.id });
+        hits.push({ position: pos, id: v.id });
       }
       const onClick = (info: { object?: { id: number } }) => { if (info.object) selectResident(info.object.id); };
+      // the 3D meshes are purely visual; picking is done by the flat hit-target layer below
       const vehLayer = (mode: string, data: unknown[]) => new ScenegraphLayer({
         id: `veh-${mode}`, data, scenegraph: MODEL[mode], sizeScale: 1, sizeMinPixels: mode === 'car' ? 3.5 : mode === 'bus' ? 4 : 5,
         _lighting: 'pbr', _animations: { '*': { playing: false } },
         getPosition: (d: { position: [number, number] }) => d.position,
         getOrientation: (d: { heading: number }) => [0, bearingToYaw(d.heading), 90],
         getColor: (d: { color: number[] }) => d.color, getScale: [SIZE[mode], SIZE[mode], SIZE[mode]],
-        pickable: true, onClick, updateTriggers: { getPosition: now, getOrientation: now, getColor: now },
+        pickable: false, updateTriggers: { getPosition: now, getOrientation: now, getColor: now },
         parameters: { depthTest: true }, extensions: [terrainExt],
       } as never);
       setVehLayers([
         vehLayer('car', buckets.car), vehLayer('bus', buckets.bus), vehLayer('go', buckets.go),
         new ScatterplotLayer({ id: 'go-stations', data: goRef.current, getPosition: (s: { lng: number; lat: number }) => [s.lng, s.lat], getFillColor: [142, 123, 196, 255], getRadius: 55, radiusUnits: 'meters', radiusMinPixels: 4, radiusMaxPixels: 9, stroked: true, getLineColor: [255, 255, 255, 255], lineWidthMinPixels: 1.5, parameters: { depthTest: true }, extensions: [terrainExt] } as never),
+        // generous, nearly-invisible flat circles that follow each vehicle: an easy click target
+        new ScatterplotLayer({
+          id: 'veh-hit', data: hits,
+          getPosition: (d: { position: [number, number] }) => d.position,
+          getRadius: 12, radiusUnits: 'pixels', radiusMinPixels: 12, radiusMaxPixels: 30,
+          getFillColor: [255, 255, 255, 2],
+          pickable: true, onClick, updateTriggers: { getPosition: now },
+          parameters: { depthTest: false }, extensions: [terrainExt],
+        } as never),
       ]);
       raf = requestAnimationFrame(step);
     };
