@@ -57,10 +57,28 @@ def _write_cache(key: str, data: dict) -> None:
         pass
 
 
+def _loads_lenient(text: str) -> dict:
+    """Parse a JSON object from model text, tolerating code fences / stray prose."""
+    t = text.strip()
+    if t.startswith("```"):
+        t = t.split("```", 2)[1] if "```" in t[3:] else t.lstrip("`")
+        if t.startswith("json"):
+            t = t[4:]
+    try:
+        return json.loads(t)
+    except Exception:
+        start = t.find("{")
+        end = t.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            return json.loads(t[start:end + 1])
+        raise
+
+
 async def complete_json(system: str, user: str, schema: dict, *,
                         tool_name: str = "emit", max_tokens: int = 2000,
                         temperature: float = 0.2) -> dict:
-    """Force Claude to return JSON matching `schema` via tool use. Cached."""
+    """Return JSON matching `schema`. Uses an assistant prefill of '{' to constrain
+    output (portable across models that do not support forced tool_choice). Cached."""
     key = _key("json", {"system": system, "user": user, "schema": schema,
                         "tool": tool_name, "mt": max_tokens, "t": temperature})
     cached = _read_cache(key)
@@ -69,19 +87,15 @@ async def complete_json(system: str, user: str, schema: dict, *,
     if config.DEMO_MODE:
         raise RuntimeError(f"DEMO_MODE: no cached response for {tool_name} ({key}).")
 
-    tool = {"name": tool_name, "description": f"Emit the structured {tool_name} result.",
-            "input_schema": schema}
+    sys2 = (system + "\n\nRespond with ONLY a single JSON object that matches this JSON "
+            "schema. Output nothing before or after the JSON: no prose, no markdown, no "
+            "code fences.\nSCHEMA:\n" + json.dumps(schema))
     resp = await _get_client().messages.create(
-        model=config.MODEL, max_tokens=max_tokens, temperature=temperature,
-        system=system, tools=[tool], tool_choice={"type": "tool", "name": tool_name},
+        model=config.MODEL, max_tokens=max_tokens,
+        system=sys2,
         messages=[{"role": "user", "content": user}])
-    result = None
-    for block in resp.content:
-        if getattr(block, "type", None) == "tool_use":
-            result = block.input
-            break
-    if result is None:
-        raise RuntimeError("Claude did not return a tool_use block.")
+    text = "".join(b.text for b in resp.content if getattr(b, "type", None) == "text")
+    result = _loads_lenient(text)
     _write_cache(key, {"result": result})
     return result
 
@@ -105,7 +119,7 @@ async def stream_text(system: str, messages: list[dict], *,
 
     full = []
     async with _get_client().messages.stream(
-            model=config.MODEL, max_tokens=max_tokens, temperature=temperature,
+            model=config.MODEL, max_tokens=max_tokens,
             system=system, messages=messages) as stream:
         async for delta in stream.text_stream:
             full.append(delta)

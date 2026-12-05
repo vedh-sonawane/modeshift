@@ -1,0 +1,24 @@
+{
+"result": {
+"title": "Free Transit for Low-Income Residents + Protected Bike Lanes",
+"summary": "Eliminate transit fares for low-income residents and build protected bike lanes along the Lakeshore and Trafalgar corridors.",
+"levers": [
+{
+"type": "transit_fare",
+"delta_dollars": -999,
+"group": "low_income"
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Trafalgar"
+],
+"zones_affected": [
+"Lakeshore",
+"Trafalgar"
+]
+}
+]
+}
+}

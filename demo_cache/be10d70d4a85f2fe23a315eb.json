@@ -1,0 +1,16 @@
+{
+"result": {
+"title": "E-Bike Rebate and 3-Day Remote Work",
+"summary": "Offer every resident a $600 e-bike rebate and enable remote work three days per week to reduce commuting demand.",
+"levers": [
+{
+"type": "ebike_subsidy",
+"amount_dollars": 600
+},
+{
+"type": "remote_work",
+"days_per_week": 3
+}
+]
+}
+}
