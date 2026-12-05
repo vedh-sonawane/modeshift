@@ -12,6 +12,8 @@ import ResultCard from './components/ResultCard';
 import Dossier from './components/Dossier';
 import TownHall from './components/TownHall';
 import Autopilot from './components/Autopilot';
+import PolicyFlash from './components/PolicyFlash';
+import EnviroPanel from './components/EnviroPanel';
 
 export default function App() {
   const phase = useStore((s) => s.phase);
@@ -33,7 +35,11 @@ export default function App() {
       <AnimatePresence>
         {live && (
           <div key="ui" className="pointer-events-none absolute inset-0">
-            {/* hero CO2, top-left, dark on the light golden scene */}
+            {/* top scrim so the hero + menu read clearly over the photoreal city */}
+            <div className="absolute inset-x-0 top-0 h-44" style={{ background: 'linear-gradient(to bottom, rgba(6,9,14,0.62), rgba(6,9,14,0.12) 60%, transparent)' }} />
+            <div className="absolute inset-x-0 bottom-0 h-24" style={{ background: 'linear-gradient(to top, rgba(6,9,14,0.5), transparent)' }} />
+
+            {/* hero CO2, top-left */}
             <motion.div
               initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -91,6 +97,14 @@ export default function App() {
             <div className="pointer-events-auto absolute left-6 top-40 w-[360px]">
               <Dossier />
             </div>
+
+            {/* GPU-painted environment projection, bottom-left */}
+            <div className="pointer-events-auto absolute bottom-20 left-6">
+              <EnviroPanel />
+            </div>
+
+            {/* GPU-painted policy flash (centre, pops + fades on apply) */}
+            <PolicyFlash />
 
             {/* autopilot slides up when opened */}
             <Autopilot />

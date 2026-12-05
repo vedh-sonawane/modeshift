@@ -1,0 +1,23 @@
+{
+"result": {
+"title": "Expand Bike Lane Network",
+"summary": "Add new protected bike lanes along major Oakville corridors (Lakeshore, Trafalgar, Dundas, and Kerr) to extend the cycling network and encourage more bike trips.",
+"levers": [
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Trafalgar",
+"Dundas",
+"Kerr"
+],
+"zones_affected": [
+"Downtown Oakville",
+"Kerr Village",
+"Bronte",
+"Uptown Core"
+]
+}
+]
+}
+}

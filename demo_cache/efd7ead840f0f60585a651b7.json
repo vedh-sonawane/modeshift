@@ -1,0 +1,12 @@
+{
+"result": {
+"title": "Cheap Fast E-Bikes",
+"summary": "Offer a $1,000 purchase subsidy to make higher-speed e-bikes much cheaper to buy; e-bike top speed isn't a separate lever, so this is mapped to the closest one, an e-bike subsidy.",
+"levers": [
+{
+"type": "ebike_subsidy",
+"amount_dollars": 1000
+}
+]
+}
+}

@@ -1,0 +1,12 @@
+{
+"result": {
+"title": "$1,000 E-Bike Subsidy",
+"summary": "Reduce the effective purchase price of e-bikes by $1,000 for Oakville residents through a subsidy, modeled with the ebike_subsidy lever.",
+"levers": [
+{
+"type": "ebike_subsidy",
+"amount_dollars": 1000
+}
+]
+}
+}

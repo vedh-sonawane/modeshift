@@ -100,5 +100,15 @@
     "w": 1216,
     "h": 704,
     "seed": 10084
+  },
+  "env_before": {
+    "file": "env_before.png",
+    "w": 1216,
+    "h": 704
+  },
+  "env_after": {
+    "file": "env_after.png",
+    "w": 1216,
+    "h": 704
   }
 }

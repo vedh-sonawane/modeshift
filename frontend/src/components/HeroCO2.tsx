@@ -31,28 +31,28 @@ export default function HeroCO2() {
   const rolledBen = useRoll(benefit);
   const down = delta <= 0;
 
-  // dark text with a soft white halo so it reads over sky, buildings or water
-  const halo = '0 1px 1px rgba(255,255,255,0.9), 0 2px 18px rgba(255,255,255,0.75)';
+  // light text on the top scrim so it reads over any part of the photoreal city
+  const halo = '0 1px 2px rgba(0,0,0,0.85), 0 2px 16px rgba(0,0,0,0.55)';
   return (
     <div style={{ textShadow: halo }}>
-      <div className="text-[13px] font-medium" style={{ color: '#3a3f47' }}>Oakville annual commute CO₂</div>
+      <div className="text-[13px] font-semibold" style={{ color: '#cfd4db' }}>Oakville annual commute CO₂</div>
       <div className="mt-1 flex items-end gap-3">
-        <span className="hero-number" style={{ fontSize: 'clamp(52px, 6.4vw, 88px)', color: '#15181d' }}>
+        <span className="hero-number" style={{ fontSize: 'clamp(54px, 6.6vw, 92px)', color: '#f6f7f9' }}>
           {Math.round(rolled).toLocaleString()}
         </span>
-        <span className="num mb-2 text-sm" style={{ color: '#5b616b' }}>t CO₂ / yr</span>
+        <span className="num mb-2 text-sm" style={{ color: '#aeb4bd' }}>t CO₂ / yr</span>
       </div>
       {delta !== 0 && (
-        <div className="num mt-1.5 text-[15px] font-medium" style={{ color: down ? '#2f7d52' : '#b4473f' }}>
+        <div className="num mt-1.5 text-[16px] font-semibold" style={{ color: down ? '#5fd39a' : '#ff9a8f' }}>
           {down ? '▼' : '▲'} {Math.abs(delta).toFixed(1)}%
-          <span className="ml-2" style={{ color: '#5b616b' }}>vs baseline · estimate</span>
+          <span className="ml-2" style={{ color: '#aeb4bd' }}>vs baseline · estimate</span>
         </div>
       )}
       {benefit > 0 && (
         <div className="mt-3">
-          <div className="text-[12px] font-medium" style={{ color: '#3a3f47' }}>Social co-benefit · health, air, safety</div>
-          <div className="num text-2xl font-semibold" style={{ color: '#2f7d52' }}>
-            +${(rolledBen / 1_000_000).toFixed(1)}M<span className="ml-1 text-sm" style={{ color: '#5b616b' }}>/ yr</span>
+          <div className="text-[12px] font-semibold" style={{ color: '#cfd4db' }}>Social co-benefit · health, air, safety</div>
+          <div className="num text-2xl font-semibold" style={{ color: '#5fd39a' }}>
+            +${(rolledBen / 1_000_000).toFixed(1)}M<span className="ml-1 text-sm" style={{ color: '#aeb4bd' }}>/ yr</span>
           </div>
         </div>
       )}

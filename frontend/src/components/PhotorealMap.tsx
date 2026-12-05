@@ -4,12 +4,14 @@ import { MapView, AmbientLight, DirectionalLight, LightingEffect, FlyToInterpola
 import { Tile3DLayer } from '@deck.gl/geo-layers';
 import { ScenegraphLayer } from '@deck.gl/mesh-layers';
 import { ScatterplotLayer } from '@deck.gl/layers';
+import { _TerrainExtension as TerrainExtension } from '@deck.gl/extensions';
 import { useStore } from '../store';
 import { MODE_COLORS, type Mode } from '../lib/types';
 
 const OAKVILLE = { longitude: -79.672, latitude: 43.447, zoom: 16.4, pitch: 60, bearing: -22 };
 const STREET = { zoom: 17.6, pitch: 66 };
 const N_VEHICLES = 900;
+const terrainExt = new TerrainExtension();   // drape vehicles onto the real 3D-tile surface
 
 const MODEL: Record<string, string> = { car: '/models/car.glb', bus: '/models/bus.glb', go: '/models/train.glb' };
 const SIZE: Record<string, number> = { car: 1.07, bus: 0.0764, go: 0.226 };   // true metres (getScale)
@@ -134,17 +136,17 @@ export default function PhotorealMap({ url }: { url: string }) {
       }
       const onClick = (info: { object?: { id: number } }) => { if (info.object) selectResident(info.object.id); };
       const vehLayer = (mode: string, data: unknown[]) => new ScenegraphLayer({
-        id: `veh-${mode}`, data, scenegraph: MODEL[mode], sizeScale: 1, sizeMinPixels: mode === 'car' ? 3 : 4,
+        id: `veh-${mode}`, data, scenegraph: MODEL[mode], sizeScale: 1, sizeMinPixels: mode === 'car' ? 6 : 9,
         _lighting: 'pbr', _animations: { '*': { playing: false } },
         getPosition: (d: { position: [number, number] }) => d.position,
         getOrientation: (d: { heading: number }) => [0, bearingToYaw(d.heading), 90],
         getColor: (d: { color: number[] }) => d.color, getScale: [SIZE[mode], SIZE[mode], SIZE[mode]],
         pickable: true, onClick, updateTriggers: { getPosition: now, getOrientation: now, getColor: now },
-        parameters: { depthTest: true },
+        parameters: { depthTest: true }, extensions: [terrainExt],
       } as never);
       setVehLayers([
         vehLayer('car', buckets.car), vehLayer('bus', buckets.bus), vehLayer('go', buckets.go),
-        new ScatterplotLayer({ id: 'go-stations', data: goRef.current, getPosition: (s: { lng: number; lat: number }) => [s.lng, s.lat], getFillColor: [142, 123, 196, 255], getRadius: 55, radiusUnits: 'meters', radiusMinPixels: 4, radiusMaxPixels: 9, stroked: true, getLineColor: [255, 255, 255, 255], lineWidthMinPixels: 1.5, parameters: { depthTest: true } } as never),
+        new ScatterplotLayer({ id: 'go-stations', data: goRef.current, getPosition: (s: { lng: number; lat: number }) => [s.lng, s.lat], getFillColor: [142, 123, 196, 255], getRadius: 55, radiusUnits: 'meters', radiusMinPixels: 4, radiusMaxPixels: 9, stroked: true, getLineColor: [255, 255, 255, 255], lineWidthMinPixels: 1.5, parameters: { depthTest: true }, extensions: [terrainExt] } as never),
       ]);
       raf = requestAnimationFrame(step);
     };
