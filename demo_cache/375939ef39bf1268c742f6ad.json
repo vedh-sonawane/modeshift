@@ -1,0 +1,23 @@
+{
+"result": {
+"title": "$10 Daily Parking Fee Citywide",
+"summary": "Introduce a $10 per day parking fee at GO stations, downtown, and employment areas across Oakville.",
+"levers": [
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 10
+},
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 10
+},
+{
+"type": "parking_price",
+"location": "employment",
+"price_per_day": 10
+}
+]
+}
+}

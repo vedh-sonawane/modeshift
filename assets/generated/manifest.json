@@ -52,5 +52,29 @@
     "w": 768,
     "h": 768,
     "seed": 10028
+  },
+  "avatar_07": {
+    "file": "avatar_07.png",
+    "w": 768,
+    "h": 768,
+    "seed": 10035
+  },
+  "avatar_08": {
+    "file": "avatar_08.png",
+    "w": 768,
+    "h": 768,
+    "seed": 10042
+  },
+  "avatar_09": {
+    "file": "avatar_09.png",
+    "w": 768,
+    "h": 768,
+    "seed": 10049
+  },
+  "avatar_10": {
+    "file": "avatar_10.png",
+    "w": 768,
+    "h": 768,
+    "seed": 10056
   }
 }
