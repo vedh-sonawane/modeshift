@@ -1,0 +1,18 @@
+{
+"result": {
+"title": "Frequent Dundas Bus + GO Station Parking Charge",
+"summary": "Run buses on the Dundas corridor every 10 minutes and charge $10 per day for parking at Oakville GO station.",
+"levers": [
+{
+"type": "bus_headway",
+"corridor": "Dundas",
+"headway_min": 10
+},
+{
+"type": "parking_price",
+"location": "go_station",
+"price_per_day": 10
+}
+]
+}
+}
