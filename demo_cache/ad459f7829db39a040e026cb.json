@@ -1,0 +1,20 @@
+{
+"result": {
+"title": "Old Oakville Sidewalks + Downtown Congestion Charge",
+"summary": "Upgrade to wide sidewalks and pedestrian infrastructure in Old Oakville (modelled as a walkability lever, since sidewalks map to walkability) and introduce a $10 daily congestion charge in the downtown area.",
+"levers": [
+{
+"type": "walkability",
+"corridor": "Lakeshore",
+"zones_affected": [
+"Old Oakville"
+]
+},
+{
+"type": "congestion_charge",
+"charge_dollars": 10,
+"location": "downtown"
+}
+]
+}
+}

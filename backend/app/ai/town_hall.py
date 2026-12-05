@@ -111,7 +111,7 @@ async def stream_townhall(participants: list[dict], policy: Policy) -> AsyncIter
         said: list[str] = []
         async for delta in stream_text(_turn_system(p, policy),
                                        [{"role": "user", "content": user}],
-                                       max_tokens=120,
+                                       max_tokens=220,
                                        cache_tag=f"townhall-{policy.title}-{idx}-{p['id']}"):
             said.append(delta)
             yield {"speaker": speaker, "delta": delta}

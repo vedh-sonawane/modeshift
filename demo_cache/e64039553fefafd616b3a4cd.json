@@ -1,0 +1,23 @@
+{
+"result": {
+"title": "GO Access for West Oak Trails / Palermo",
+"summary": "Since a new GO station can't be modeled directly, this approximates one by adding a frequent feeder bus from West Oak Trails and Palermo to Lakeshore West GO and increasing Lakeshore West train frequency for car commuters heading to Toronto.",
+"levers": [
+{
+"type": "new_bus_route",
+"corridor": "Dundas",
+"headway_min": 10,
+"zones_served": [
+"West Oak Trails",
+"Palermo",
+"Oakville GO"
+]
+},
+{
+"type": "go_frequency",
+"line": "Lakeshore West",
+"headway_min": 15
+}
+]
+}
+}

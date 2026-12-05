@@ -97,6 +97,10 @@ class Simulator:
         bike_bonus_min = np.zeros(n)     # negative minutes = more attractive cycling
         bike_max = np.full(n, BIKE_MAX_KM)
         stop_walk = self.stop_walk.copy()
+        go_walk = self.go_walk.copy()
+        walk_bonus_min = np.zeros(n)
+        walk_max = np.full(n, WALK_MAX_KM)
+        car_emis_mult = 1.0
         remote_factor = 1.0
 
         for lev in (policy.levers if policy else []):
@@ -137,6 +141,21 @@ class Simulator:
                 bike_max = np.full(n, BIKE_MAX_KM + 8.0)
             elif t == "remote_work":
                 remote_factor = max(0.0, 1.0 - float(lev.days_per_week) / 5.0)
+            elif t == "walkability":
+                zs = set(getattr(lev, "zones_affected", []) or [])
+                if zs:
+                    m = np.isin(self.zone, list(zs))
+                    walk_bonus_min = np.where(m, walk_bonus_min + 4.0, walk_bonus_min)
+                    walk_max = np.where(m, walk_max + 1.2, walk_max)
+                else:
+                    walk_bonus_min = walk_bonus_min + 3.0
+                    walk_max = walk_max + 0.8
+            elif t == "congestion_charge":
+                car_parking += max(float(getattr(lev, "charge_dollars", 0.0)), 0.0)
+            elif t == "park_and_ride":
+                go_walk = np.where(self.ext_east, go_walk * 0.6, go_walk)  # lot shortens GO access
+            elif t == "carpool_hov":
+                car_emis_mult *= 0.82      # higher occupancy lowers per-commuter car emissions
 
         # car
         ivt[:, 0] = dist / CAR_SPEED * 60.0
@@ -150,7 +169,7 @@ class Simulator:
         # go (only east-bound commuters)
         ivt[:, 2] = dist / GO_SPEED * 60.0
         wait[:, 2] = go_headway / 2.0
-        acc[:, 2] = self.go_walk
+        acc[:, 2] = go_walk
         cost[:, 2] = go_fare
         avail[:, 2] = self.ext_east
         # bike
@@ -159,13 +178,13 @@ class Simulator:
         ivt[:, 3] = np.maximum(ivt[:, 3], 1.0)
         avail[:, 3] = dist <= bike_max
         # walk
-        ivt[:, 4] = dist / WALK_SPEED * 60.0
-        avail[:, 4] = dist <= WALK_MAX_KM
+        ivt[:, 4] = np.maximum(dist / WALK_SPEED * 60.0 - walk_bonus_min, 1.0)
+        avail[:, 4] = dist <= walk_max
 
-        return ivt, wait, acc, cost, avail, remote_factor
+        return ivt, wait, acc, cost, avail, remote_factor, car_emis_mult
 
     def _utilities(self, los):
-        ivt, wait, acc, cost, avail, _ = los
+        ivt, wait, acc, cost, avail = los[:5]
         asc = np.array([self.asc[m] for m in MODES])
         u = (asc[None, :] + B_IVT * ivt + B_WAIT * wait + B_ACC * acc
              + B_COST * (cost / self.income_scale[:, None]))
@@ -242,9 +261,10 @@ class Simulator:
         # scaled from the sample to the full Oakville commuter population
         return self.dist * TRIPS * WORKDAYS * remote_factor * self.scale
 
-    def _co2_and_vkt(self, p, remote_factor):
+    def _co2_and_vkt(self, p, remote_factor, car_emis_mult=1.0):
         pkm = self._annual_pkm(remote_factor)
         factors = np.array([self._factors.get(m, 0.0) for m in MODES])
+        factors = factors.copy(); factors[0] *= car_emis_mult   # carpool/HOV occupancy
         exp_pkm = p * pkm[:, None]                       # (n,5)
         co2_t = float((exp_pkm * factors[None, :]).sum()) / 1000.0
         vkt = float(exp_pkm[:, 0].sum())                 # car passenger-km ~ vehicle-km
@@ -314,10 +334,11 @@ class Simulator:
 
         los = self._los(policy)
         remote_factor = los[5]
+        car_emis_mult = los[6]
         u = self._utilities(los)
         p = self._probs(u)
         logsum = self._logsum(u)
-        co2, vkt, exp_pkm = self._co2_and_vkt(p, remote_factor)
+        co2, vkt, exp_pkm = self._co2_and_vkt(p, remote_factor, car_emis_mult)
         base_co2 = self._base_co2
 
         shares = {m: round(float(p[:, j].mean()), 4) for j, m in enumerate(MODES)}

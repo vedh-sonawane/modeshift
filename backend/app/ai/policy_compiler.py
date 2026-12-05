@@ -14,12 +14,14 @@ from .. import config
 from .claude_client import complete_json
 from ..schemas import (
     Policy, BusHeadwayLever, TransitFareLever, ParkingPriceLever, BikeLanesLever,
-    GoFrequencyLever, EbikeSubsidyLever, RemoteWorkLever,
+    GoFrequencyLever, EbikeSubsidyLever, RemoteWorkLever, WalkabilityLever,
+    CongestionChargeLever, ParkAndRideLever, CarpoolHovLever,
 )
 
 _LEVER_TYPES = [
     "bus_headway", "new_bus_route", "transit_fare", "parking_price",
     "bike_lanes", "go_frequency", "ebike_subsidy", "remote_work",
+    "walkability", "congestion_charge", "park_and_ride", "carpool_hov",
 ]
 
 _SCHEMA = {
@@ -46,6 +48,8 @@ _SCHEMA = {
                     "line": {"type": "string"},
                     "amount_dollars": {"type": "number"},
                     "days_per_week": {"type": "number"},
+                    "charge_dollars": {"type": "number"},
+                    "station": {"type": "string"},
                 },
                 "required": ["type"],
             },
@@ -62,10 +66,15 @@ _SYSTEM = (
     "use -999 for free, optional group like low_income or students), parking_price "
     "(location one of go_station/downtown/employment + price_per_day), bike_lanes "
     "(corridors + zones_affected), go_frequency (line + headway_min), ebike_subsidy "
-    "(amount_dollars), remote_work (days_per_week). Pick realistic Oakville corridors "
-    "(Dundas, Trafalgar, Lakeshore, Speers, Kerr) and the Lakeshore West GO line when "
-    "implied. Give a short title and a one-sentence summary. Only include levers the "
-    "policy actually calls for."
+    "(amount_dollars), remote_work (days_per_week), walkability (sidewalks / pedestrian "
+    "upgrades, zones_affected or corridor), congestion_charge (charge_dollars, location "
+    "downtown/core/all), park_and_ride (station), carpool_hov (HOV or carpool lane, "
+    "corridor). Pick realistic Oakville corridors (Dundas, Trafalgar, Lakeshore, Speers, "
+    "Kerr) and the Lakeshore West GO line when implied. Give a short title and a "
+    "one-sentence summary. If the request is not directly supported, map it to the CLOSEST "
+    "lever (sidewalks to walkability, a road toll or cordon to congestion_charge, an HOV or "
+    "carpool lane to carpool_hov, a commuter lot to park_and_ride) and note that mapping in "
+    "the summary. Never return an empty lever list; always model the closest intervention."
 )
 
 
@@ -104,6 +113,14 @@ def _compile_keywords(text: str) -> Policy:
         levers.append(EbikeSubsidyLever(amount_dollars=600.0))
     if "remote" in t or "work from home" in t or "wfh" in t:
         levers.append(RemoteWorkLever(days_per_week=2.0))
+    if "sidewalk" in t or "walkab" in t or "pedestrian" in t:
+        levers.append(WalkabilityLever(zones_affected=[], corridor="Old Oakville"))
+    if "congestion" in t or "toll" in t or "cordon" in t or "road charge" in t or "road pricing" in t:
+        levers.append(CongestionChargeLever(charge_dollars=5.0, location="downtown"))
+    if "carpool" in t or "hov" in t or "car pool" in t or "ride share" in t or "rideshare" in t:
+        levers.append(CarpoolHovLever(corridor="QEW"))
+    if "park and ride" in t or "park-and-ride" in t or "commuter lot" in t:
+        levers.append(ParkAndRideLever(station="Oakville GO"))
     if not levers:
         levers.append(BusHeadwayLever(corridor="Dundas", headway_min=10.0))
         levers.append(ParkingPriceLever(location="go_station", price_per_day=10.0))

@@ -100,9 +100,28 @@ class RemoteWorkLever(BaseModel):
     type: Literal["remote_work"] = "remote_work"
     days_per_week: float                                  # reduces commute trips
 
+class WalkabilityLever(BaseModel):
+    type: Literal["walkability"] = "walkability"          # sidewalks / pedestrian upgrades
+    zones_affected: list[str] = Field(default_factory=list)
+    corridor: Optional[str] = None
+
+class CongestionChargeLever(BaseModel):
+    type: Literal["congestion_charge"] = "congestion_charge"
+    charge_dollars: float                                 # $/day to drive into the priced area
+    location: str = "downtown"                            # downtown | core | all
+
+class ParkAndRideLever(BaseModel):
+    type: Literal["park_and_ride"] = "park_and_ride"      # new lot improves GO access
+    station: Optional[str] = None
+
+class CarpoolHovLever(BaseModel):
+    type: Literal["carpool_hov"] = "carpool_hov"          # HOV lane + higher car occupancy
+    corridor: Optional[str] = None
+
 Lever = Annotated[
     Union[BusHeadwayLever, NewBusRouteLever, TransitFareLever, ParkingPriceLever,
-          BikeLanesLever, GoFrequencyLever, EbikeSubsidyLever, RemoteWorkLever],
+          BikeLanesLever, GoFrequencyLever, EbikeSubsidyLever, RemoteWorkLever,
+          WalkabilityLever, CongestionChargeLever, ParkAndRideLever, CarpoolHovLever],
     Field(discriminator="type"),
 ]
 

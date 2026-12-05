@@ -102,6 +102,24 @@ export interface RemoteWorkLever {
   type: 'remote_work';
   days_per_week: number;
 }
+export interface WalkabilityLever {
+  type: 'walkability';
+  zones_affected: string[];
+  corridor: string | null;
+}
+export interface CongestionChargeLever {
+  type: 'congestion_charge';
+  charge_dollars: number;
+  location: string;
+}
+export interface ParkAndRideLever {
+  type: 'park_and_ride';
+  station: string | null;
+}
+export interface CarpoolHovLever {
+  type: 'carpool_hov';
+  corridor: string | null;
+}
 
 export type Lever =
   | BusHeadwayLever
@@ -111,7 +129,11 @@ export type Lever =
   | BikeLanesLever
   | GoFrequencyLever
   | EbikeSubsidyLever
-  | RemoteWorkLever;
+  | RemoteWorkLever
+  | WalkabilityLever
+  | CongestionChargeLever
+  | ParkAndRideLever
+  | CarpoolHovLever;
 
 export type LeverType = Lever['type'];
 
