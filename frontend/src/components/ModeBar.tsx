@@ -25,9 +25,9 @@ export default function ModeBar() {
             );
           })}
         </div>
-        <div className="flex shrink-0 items-center gap-4 text-[12px] text-txt-secondary">
+        <div className="hidden min-w-0 shrink items-center gap-x-4 gap-y-1 text-[12px] text-txt-secondary sm:flex sm:flex-wrap">
           {MODES.map((m) => (
-            <span key={m} className="flex items-center gap-1.5">
+            <span key={m} className="flex items-center gap-1.5 whitespace-nowrap">
               <span className="h-2 w-2 rounded-sm" style={{ background: MODE_HEX[m] }} />
               {MODE_LABEL[m]} <span className="num text-txt-dim">{((shares[m] ?? 0) * 100).toFixed(0)}</span>
             </span>

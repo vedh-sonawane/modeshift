@@ -27,7 +27,7 @@ export default function App() {
   const live = phase === 'live';
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-base text-txt-primary">
+    <div className="fixed inset-0 overflow-hidden bg-base text-txt-primary">
       <MapView />
 
       <AnimatePresence>

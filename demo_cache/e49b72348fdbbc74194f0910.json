@@ -1,0 +1,26 @@
+{
+"result": {
+"title": "Expand Cycling Infrastructure and E-Bike Uptake",
+"summary": "Increase bike use in Oakville by adding protected bike lanes on key corridors (Lakeshore, Trafalgar, Speers) and offering a $500 e-bike subsidy, interpreting 'more bikes' as both more cycling capacity and more bikes in circulation.",
+"levers": [
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Trafalgar",
+"Speers"
+],
+"zones_affected": [
+"downtown",
+"Kerr Village",
+"Bronte",
+"Oakville GO"
+]
+},
+{
+"type": "ebike_subsidy",
+"amount_dollars": 500
+}
+]
+}
+}

@@ -1,0 +1,19 @@
+{
+"result": {
+"title": "Waterfront Boat Shuttle (Modeled as Bus Route)",
+"summary": "Boat or ferry service isn't a supported lever, so it is mapped to the closest option, a new frequent Lakeshore waterfront shuttle bus route (30-minute headway) linking Bronte Harbour, Downtown Oakville and Oakville GO.",
+"levers": [
+{
+"type": "new_bus_route",
+"corridor": "Lakeshore",
+"headway_min": 30,
+"zones_served": [
+"Bronte Harbour",
+"Downtown Oakville",
+"Oakville Harbour",
+"Oakville GO"
+]
+}
+]
+}
+}

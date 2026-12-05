@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,560&family=Geist+Mono:wght@400;500&display=swap');
+  * { box-sizing: border-box; margin: 0; }
+  :root{ --bg:#0a0b0d; --s1:#121316; --s2:#1a1c20; --hair:#2a2d33; --t1:#f2f3f5; --t2:#b4b8c0; --t3:#7d828c; --ac:#5b6cff; --car:#e08a5b; --bus:#56a8c9; --go:#8e7bc4; --pos:#4fb477; }
+  html,body{ width:1680px; height:1120px; background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(91,108,255,0.10), transparent 60%),
+    radial-gradient(900px 500px at 100% 110%, rgba(224,138,91,0.08), transparent 60%), var(--bg);
+    color:var(--t1); font-family:'Hanken Grotesk',sans-serif; overflow:hidden; }
+  .wrap{ padding:64px 72px; height:100%; display:flex; flex-direction:column; }
+  h1{ font-family:'Fraunces',serif; font-weight:560; font-size:52px; letter-spacing:-0.02em; }
+  .sub{ color:var(--t3); font-size:17px; margin-top:8px; }
+  .mono{ font-family:'Geist Mono',monospace; }
+  .grid{ flex:1; display:grid; grid-template-columns: 1fr 1fr 1fr; gap:34px; margin-top:44px; align-items:stretch; }
+  .col{ display:flex; flex-direction:column; gap:22px; }
+  .coltitle{ font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--t3); font-weight:600; }
+  .card{ background:var(--s1); border:1px solid var(--hair); border-radius:12px; padding:20px 22px; box-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -22px rgba(0,0,0,.6); }
+  .card h3{ font-size:19px; font-weight:600; display:flex; align-items:center; gap:10px; }
+  .card p{ color:var(--t2); font-size:14px; line-height:1.5; margin-top:8px; }
+  .dot{ width:9px; height:9px; border-radius:3px; }
+  .tag{ display:inline-block; font-family:'Geist Mono',monospace; font-size:11px; color:var(--t3); border:1px solid var(--hair); border-radius:5px; padding:2px 7px; margin:10px 6px 0 0; }
+  .flowlabel{ position:absolute; font-family:'Geist Mono',monospace; font-size:12px; color:var(--ac); background:var(--bg); padding:2px 8px; }
+  .foot{ margin-top:30px; display:flex; gap:28px; color:var(--t3); font-size:13px; }
+  .foot b{ color:var(--t2); font-weight:600; }
+  .accentbar{ height:3px; width:46px; background:var(--ac); border-radius:2px; margin:14px 0 4px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <h1>Modeshift</h1>
+      <div class="sub mono">System architecture · an AI digital twin of Oakville's commute · $0 infrastructure, server-side Claude key only</div>
+      <div class="accentbar"></div>
+    </div>
+    <div class="grid">
+      <div class="col">
+        <div class="coltitle">Frontend · the living city</div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--car)"></span>3D Oakville</h3>
+          <p>MapLibre GL + OpenFreeMap vector tiles, real extruded buildings, golden-hour lighting. deck.gl renders real glTF cars, buses and GO trains moving along true road routes.</p>
+          <span class="tag">MapLibre</span><span class="tag">deck.gl</span><span class="tag">glTF vehicles</span>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--bus)"></span>Mission HUD</h3>
+          <p>Live CO₂ counter, social co-benefit ledger, mode-share, equity in $/week, calibration table, resident dossier + chat, Town Hall, Autopilot.</p>
+          <span class="tag">React + TS</span><span class="tag">Zustand</span><span class="tag">Framer Motion</span>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="coltitle">Backend · FastAPI (/api)</div>
+        <div class="card" style="border-color:rgba(91,108,255,0.35)">
+          <h3><span class="dot" style="background:var(--pos)"></span>Simulation engine</h3>
+          <p>Vectorized multinomial-logit mode choice over 4,000 synthetic residents, calibrated exactly to the 2021 Census. Full town re-solves in ~60 ms. Emits CO₂, VKT, per-zone, equity, cost, co-benefits.</p>
+          <span class="tag">NumPy</span><span class="tag">discrete choice</span><span class="tag">&lt;300ms</span>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--go)"></span>Claude AI layer</h3>
+          <p>Policy compiler (English → levers), resident personas, 6-way Town Hall debate + grievances, and the Autopilot optimizer loop. Demo-cache replays offline.</p>
+          <span class="tag">Claude</span><span class="tag">SSE streaming</span><span class="tag">demo cache</span>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="coltitle">Engines & real data</div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--car)"></span>Intel Arc · ComfyUI</h3>
+          <p>Local FLUX diffusion pipeline on the Arc GPU pre-paints bespoke assets (boot art, resident avatars, textures). No stock imagery, no paid art.</p>
+          <span class="tag">FLUX</span><span class="tag">Intel XPU</span>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--bus)"></span>Open datasets</h3>
+          <p>Oakville Transit GTFS (35 routes, 1,163 stops), StatCan 2021 Census, GO stations, OSM zones, emission factors. Every figure sourced; synthetic residents only, no personal data.</p>
+          <span class="tag">GTFS</span><span class="tag">StatCan</span><span class="tag">OSM</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <div><b>Flow:</b> type a policy → Claude compiles → engine re-solves 4,000 commuters → city recolors in a wave → talk to residents → Autopilot converges on the best plan.</div>
+    </div>
+  </div>
+</body>
+</html>

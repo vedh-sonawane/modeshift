@@ -213,3 +213,8 @@ export const useStore = create<ModeshiftState>((set, get) => ({
     set({ autopilotNodes: [], autopilotBest: null, autopilotStatus: 'idle' });
   },
 }));
+
+// Dev-only hook so screenshot tooling can drive UI states deterministically.
+if (typeof window !== 'undefined') {
+  (window as unknown as { __ms?: typeof useStore }).__ms = useStore;
+}

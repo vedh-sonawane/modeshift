@@ -1,0 +1,26 @@
+{
+"result": {
+"title": "Downtown Parking, Bike Lanes & Remote Work Package",
+"summary": "Set downtown parking at $12 per day, add bike lanes along Lakeshore, and have people work from home 2 days a week.",
+"levers": [
+{
+"type": "parking_price",
+"location": "downtown",
+"price_per_day": 12
+},
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore"
+],
+"zones_affected": [
+"downtown"
+]
+},
+{
+"type": "remote_work",
+"days_per_week": 2
+}
+]
+}
+}

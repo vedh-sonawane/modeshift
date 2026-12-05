@@ -1,0 +1,23 @@
+{
+"result": {
+"title": "Expand Bike Lane Network",
+"summary": "Add protected bike lanes along major Oakville corridors (Lakeshore, Speers, Kerr and Trafalgar) to make cycling safer and more attractive for everyday trips.",
+"levers": [
+{
+"type": "bike_lanes",
+"corridors": [
+"Lakeshore",
+"Speers",
+"Kerr",
+"Trafalgar"
+],
+"zones_affected": [
+"Downtown Oakville",
+"Kerr Village",
+"Bronte",
+"Oakville GO Area"
+]
+}
+]
+}
+}

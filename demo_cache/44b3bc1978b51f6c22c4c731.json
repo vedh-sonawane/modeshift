@@ -1,0 +1,18 @@
+{
+"result": {
+"title": "Unclear Request: Default Bus Frequency Boost",
+"summary": "The request 'efrfv' could not be interpreted as a transport policy, so the closest default intervention is modeled: more frequent buses on Trafalgar and Dundas at 15-minute headways.",
+"levers": [
+{
+"type": "bus_headway",
+"corridor": "Trafalgar",
+"headway_min": 15
+},
+{
+"type": "bus_headway",
+"corridor": "Dundas",
+"headway_min": 15
+}
+]
+}
+}
